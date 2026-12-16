@@ -201,6 +201,10 @@ fn crawl(ops: &AdminOps, out: Option<&str>) -> Result<Value> {
             sections.push(json!({ "name": label, "pages": pages }));
         }
     }
+    // Leaf sections (Settings, B2B) hold their real pages inside the section
+    // page itself, not in the side menu. Read one level down for those.
+    deepen_leaf_sections(ops, &mut sections)?;
+
     let map = json!({
         "generatedAt": session::iso_now(),
         "store": ops.store(),
@@ -307,7 +311,56 @@ fn page_from(name: &str, href: &str) -> Option<Value> {
     if path.contains('#') || path.contains("legacy") || path == "/manage/dashboard" {
         return None;
     }
-    Some(json!({ "name": name, "path": path }))
+    // Card links read "Store profile Basic information about your store"; keep
+    // enough of it to recognise, not the whole paragraph.
+    let label: String = name.chars().take(60).collect();
+    Some(json!({ "name": label.trim_end(), "path": path }))
+}
+
+/// For a section the side navigation only links to (Settings), read the page it
+/// lands on and record what it links to. One level, capped, no recursion.
+fn deepen_leaf_sections(ops: &AdminOps, sections: &mut [Value]) -> Result<()> {
+    for section in sections.iter_mut() {
+        let pages = section.get("pages").and_then(Value::as_array).cloned().unwrap_or_default();
+        if pages.len() > 1 {
+            continue;
+        }
+        let Some(path) = pages.first().and_then(|p| p.get("path")).and_then(Value::as_str) else { continue };
+        let path = path.to_string();
+        if ops.goto(&path).is_err() {
+            continue;
+        }
+        let scan = ops_snapshot(ops)?;
+        let mut found: Vec<Value> = pages.clone();
+        for e in &scan {
+            if e.get("f").and_then(Value::as_u64) == Some(0) {
+                continue;
+            }
+            if e.get("role").and_then(Value::as_str) != Some("link") {
+                continue;
+            }
+            let Some(href) = e.get("href").and_then(Value::as_str) else { continue };
+            let Some(page) = page_from(e.get("name").and_then(Value::as_str).unwrap_or(""), href) else { continue };
+            // Settings pages live under /manage/microapps/, not under the
+            // section path the menu links to.
+            let found_path = page.get("path").and_then(Value::as_str).unwrap_or("");
+            if !found_path.starts_with(path.as_str()) && !found_path.starts_with("/manage/microapps/") {
+                continue;
+            }
+            if found.iter().any(|p| p.get("path") == page.get("path")) {
+                continue;
+            }
+            found.push(page);
+            if found.len() >= 40 {
+                break;
+            }
+        }
+        if let Some(obj) = section.as_object_mut() {
+            obj.insert("pages".into(), Value::Array(found));
+        }
+    }
+    let _ = ops.goto("/manage/dashboard");
+    Ok(())
 }
 
 fn ops_snapshot(ops: &AdminOps) -> Result<Vec<Value>> {

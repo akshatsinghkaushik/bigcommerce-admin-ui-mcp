@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T04:09:46Z",
+  "generatedAt": "2026-12-16T04:16:29Z",
   "sections": [
     {
       "name": "Orders",
@@ -370,7 +370,7 @@
         },
         {
           "name": "Feedonomics Surface",
-          "path": "/manage/app/58914?expressInstallUrl=aHR0cHM6Ly9sb2dpbi5iaWdjb21tZXJjZS5jb20vb2F1dGgyL2F1dGhvcml6ZT9qd3RfdG9rZW49ZXlKMGVYQWlPaUpLVjFRaUxDSmhiR2NpT2lKSVV6STFOaUo5LmV5SmxlSEFpT2pFM09UY3pPVFV3TVRjc0ltNXZibU5sSWpvaVNVNUtjR2M0YVhwclMydFBibGhxVkdWQmNURjNVVWhFZDBGelVYVnFPVk5XY0dWWGRrWnplbmRwWXowaUxDSmpiR2xsYm5SZmFXUWlPaUp2YkhsbGMyNDVkbmMzY1RZd01HMXJOelYwTlRSNWVIUTNlbVF3Ym5SdElpd2ljMk52Y0dVaU9pSnpkRzl5WlY5amFHRnVibVZzWDJ4cGMzUnBibWR6SUhOMGIzSmxYMk5vWVc1dVpXeGZjMlYwZEdsdVozTWdjM1J2Y21WZmFXNTJaVzUwYjNKNVgzSmxZV1JmYjI1c2VTQnpkRzl5WlY5c2IyTmhkR2x2Ym5OZmNtVmhaRjl2Ym14NUlITjBiM0psWDNOcGRHVnpYM0psWVdSZmIyNXNlU0J6ZEc5eVpWOTJNbDlqZFhOMGIyMWxjbk5mY21WaFpGOXZibXg1SUhOMGIzSmxYM1l5WDJSbFptRjFiSFFnYzNSdmNtVmZkakpmYVc1bWIzSnRZWFJwYjI1ZmNtVmhaRjl2Ym14NUlITjBiM0psWDNZeVgyOXlaR1Z5Y3lCemRHOXlaVjkyTWw5d2NtOWtkV04wY3lCemRHOXlaVjkyTWw5MGNtRnVjMkZqZEdsdmJuTWlMQ0pqYjI1MFpYaDBJam9pYzNSdmNtVnpMMmN5YURWcE5YUnFlV2dpZlEuOXA3N19uaVNTd2pCRnVEc2xHUTBkVThjeVNiLUxsY0lxelgwZWZtbGYwbyZyZWRpcmVjdF91cmk9aHR0cHMlM0ElMkYlMkZmZHgtYmMuZ2FkZ2V0LmFwcCUyRmFwaSUyRmJpZ2NvbW1lcmNlJTJGaW5zdGFsbCZyZXNwb25zZV90eXBlPWNvZGU%3D"
+          "path": "/manage/app/58914?expressInstallUrl=aHR0cHM6Ly9sb2dpbi5iaWdjb21tZXJjZS5jb20vb2F1dGgyL2F1dGhvcml6ZT9qd3RfdG9rZW49ZXlKMGVYQWlPaUpLVjFRaUxDSmhiR2NpT2lKSVV6STFOaUo5LmV5SmxlSEFpT2pFM09UY3pPVFV6T1RNc0ltNXZibU5sSWpvaVIyWkVkRkpCVkd0ak5rSXhhemxpV0ZOa2NHaGtkMGR4SzNKbFVqUnpRV3hNWkRoRmMxRnJRa2x5YXowaUxDSmpiR2xsYm5SZmFXUWlPaUp2YkhsbGMyNDVkbmMzY1RZd01HMXJOelYwTlRSNWVIUTNlbVF3Ym5SdElpd2ljMk52Y0dVaU9pSnpkRzl5WlY5amFHRnVibVZzWDJ4cGMzUnBibWR6SUhOMGIzSmxYMk5vWVc1dVpXeGZjMlYwZEdsdVozTWdjM1J2Y21WZmFXNTJaVzUwYjNKNVgzSmxZV1JmYjI1c2VTQnpkRzl5WlY5c2IyTmhkR2x2Ym5OZmNtVmhaRjl2Ym14NUlITjBiM0psWDNOcGRHVnpYM0psWVdSZmIyNXNlU0J6ZEc5eVpWOTJNbDlqZFhOMGIyMWxjbk5mY21WaFpGOXZibXg1SUhOMGIzSmxYM1l5WDJSbFptRjFiSFFnYzNSdmNtVmZkakpmYVc1bWIzSnRZWFJwYjI1ZmNtVmhaRjl2Ym14NUlITjBiM0psWDNZeVgyOXlaR1Z5Y3lCemRHOXlaVjkyTWw5d2NtOWtkV04wY3lCemRHOXlaVjkyTWw5MGNtRnVjMkZqZEdsdmJuTWlMQ0pqYjI1MFpYaDBJam9pYzNSdmNtVnpMMmN5YURWcE5YUnFlV2dpZlEuZ1FMWXJpdjFZLWg2RXplV1NQdDRtb2hiTVREVUk0NW9oendIWnJndE5DayZyZWRpcmVjdF91cmk9aHR0cHMlM0ElMkYlMkZmZHgtYmMuZ2FkZ2V0LmFwcCUyRmFwaSUyRmJpZ2NvbW1lcmNlJTJGaW5zdGFsbCZyZXNwb25zZV90eXBlPWNvZGU%3D"
         },
         {
           "name": "Financing",
@@ -397,6 +397,74 @@
         {
           "name": "Settings",
           "path": "/manage/settings-list"
+        },
+        {
+          "name": "Store profile Basic information about your business",
+          "path": "/manage/microapps/store-profile-ui"
+        },
+        {
+          "name": "Localization Languages and regional settings for your storef",
+          "path": "/manage/microapps/localization-settings-ui"
+        },
+        {
+          "name": "Currencies Currencies customers will see and be charged in a",
+          "path": "/manage/microapps/ng-currencies"
+        },
+        {
+          "name": "Payments Payment methods for the currencies you support in y",
+          "path": "/manage/microapps/payments-settings-ui"
+        },
+        {
+          "name": "Locations Locations represent the physical places where you",
+          "path": "/manage/microapps/inventory-locations-app"
+        },
+        {
+          "name": "Pick up methods Create and edit in-person pick up methods fo",
+          "path": "/manage/microapps/pickup-methods"
+        },
+        {
+          "name": "Shipping Store's origin address, shipping zones, and shippin",
+          "path": "/manage/microapps/ng-shipping-manager"
+        },
+        {
+          "name": "Tax Your own tax rules and recommended services",
+          "path": "/manage/microapps/tax"
+        },
+        {
+          "name": "Statuses Order statuses and order status descriptions",
+          "path": "/manage/microapps/ng-order-statuses"
+        },
+        {
+          "name": "Inventory What shoppers will see when a product is out of st",
+          "path": "/manage/microapps/inventory-settings-ui"
+        },
+        {
+          "name": "Promotions and coupons Promotion calculation rules and coupo",
+          "path": "/manage/microapps/promotions-settings-ui"
+        },
+        {
+          "name": "301 Redirects 301 redirect tells search engines that a page",
+          "path": "/manage/microapps/redirects?page&limit&sort&direction"
+        },
+        {
+          "name": "Data solutions Web analytics, data warehouses, business inte",
+          "path": "/manage/microapps/data-solutions-ui"
+        },
+        {
+          "name": "Early access Try new tools, beta functionality, and upcoming",
+          "path": "/manage/microapps/ai-labs-ui"
+        },
+        {
+          "name": "Store-level API accounts Create specific permissions for som",
+          "path": "/manage/microapps/api-accounts-ui"
+        },
+        {
+          "name": "Storefront API tokens View and revoke tokens used to access",
+          "path": "/manage/microapps/api-accounts-ui/storefront-tokens"
+        },
+        {
+          "name": "MCP NEW Enable and configure Model Context Protocol endpoint",
+          "path": "/manage/microapps/ai-labs-ui/mcp-settings"
         }
       ]
     }
