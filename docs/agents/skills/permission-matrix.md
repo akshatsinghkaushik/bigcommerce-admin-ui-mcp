@@ -79,6 +79,29 @@ They are embedded in the binary at build time, so each rebuild needs a
    Update `docs/features/roles/matrix/README.md` with the measured rows, and
    `docs/features/roles/content-editor.md` with the reachability table.
 
+## Two directions, and you need both
+
+The forward pass answers "which permission does this page need". It says nothing
+about the other 120 permission labels, and a permission that gates a button
+rather than a page looks inert from that side. So run the reverse pass too:
+
+```bash
+python3 scripts/permission-matrix.py --reverse              # every permission
+python3 scripts/permission-matrix.py --reverse --only "Refund Orders"
+python3 scripts/reverse-report.py > docs/features/roles/matrix/reverse.md
+```
+
+The reverse pass grants one permission, probes only the routes its name could
+plausibly touch (`TARGETS` in the harness), and records what opened. Its two
+useful outputs are the permissions that open a page and the permissions that open
+nothing, because the second list is the work queue: those gate actions, and
+proving an action needs a click that the page's own UI permits, which is a
+different test from loading.
+
+When the reverse list shows a permission that opens nothing the probe covers,
+either the probe set is missing the page (add the route to `TARGETS`) or the
+permission really is action-level (record that, do not guess).
+
 ## Rules that keep the numbers honest
 
 - **Probe, never read back.** `bc_check` reports a state whether or not its
@@ -93,7 +116,10 @@ They are embedded in the binary at build time, so each rebuild needs a
   question someone would ask: can a read-only products user edit? can an orders
   user refund without capture?
 - **Restore the account afterwards.** The grid changes a real account's
-  permissions. `content_editor` is the last configuration for that reason.
+  permissions. `--resume` skips a configuration that already has a result,
+  including the curated one, so a partial run can leave the account on whatever
+  ran last. Apply `--only content_editor` explicitly afterwards and verify by
+  probing: products loads, orders and settings/users are refused.
 
 ## When a new permission appears
 

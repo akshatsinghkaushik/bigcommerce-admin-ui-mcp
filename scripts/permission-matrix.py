@@ -206,6 +206,62 @@ ALL_PERMISSIONS = [
 ]
 
 # Configurations, by the labels the form actually shows.
+# Which routes a permission plausibly touches, by keyword. A reverse pass grants
+# one permission and probes only what it could possibly affect, which is what
+# makes 140 permissions affordable instead of 140 full sweeps.
+TARGETS = [
+    ("order", ["/manage/orders", "/manage/orders/add-order", "/manage/orders/search",
+               "/manage/orders/draft-orders", "/manage/orders/view-shipments",
+               "/manage/orders/tracking-numbers?step=1"]),
+    ("customer", ["/manage/customers", "/manage/customers/add", "/manage/customers/groups"]),
+    ("product", ["/manage/products", "/manage/products/add", "/manage/products/categories",
+                 "/manage/products/brands", "/manage/products/search"]),
+    ("page", ["/manage/content/pages"]),
+    ("image", ["/manage/content/image-manager"]),
+    ("banner", ["/manage/marketing/banners"]),
+    ("promotion", ["/manage/marketing/promotion-manager"]),
+    ("coupon", ["/manage/marketing/promotion-manager"]),
+    ("review", ["/manage/products/product-reviews"]),
+    ("gift", ["/manage/storefront-manager/gift-certificates"]),
+    ("analytics", ["/manage/analytics/overview", "/manage/reports/sales-tax"]),
+    ("report", ["/manage/analytics/overview", "/manage/reports/sales-tax"]),
+    ("statistics", ["/manage/analytics/overview"]),
+    ("tax", ["/manage/microapps/tax"]),
+    ("payment", ["/manage/microapps/payments-settings-ui"]),
+    ("shipping", ["/manage/microapps/ng-shipping-manager"]),
+    ("location", ["/manage/microapps/inventory-locations-app"]),
+    ("pickup", ["/manage/microapps/pickup-methods"]),
+    ("translation", ["/manage/microapps/localization-settings-ui"]),
+    ("setting", ["/manage/settings-list", "/manage/microapps/tax"]),
+    ("user", ["/manage/settings/users"]),
+    ("design", ["/manage/storefront-manager/my-themes", "/manage/marketplace/themes"]),
+    ("channel", ["/manage/channel-manager"]),
+    ("app", ["/manage/marketplace/apps/homepage"]),
+    ("import", ["/manage/products/import?step=1", "/manage/customers/import"]),
+    ("export", ["/manage/products/export", "/manage/orders/export"]),
+    ("script", ["/manage/script-manager"]),
+    ("log", ["/manage/settings-list"]),
+    ("webdav", ["/manage/settings-list"]),
+    ("api", ["/manage/settings-list"]),
+]
+
+# Always probed: the pages that need nothing, which is the baseline a permission
+# has to beat.
+BASELINE = ["/manage/settings-list", "/manage/marketplace/apps/homepage"]
+
+
+def routes_for(permission):
+    """The routes a single permission could plausibly reach, plus the baseline."""
+    low = permission.lower()
+    out = list(BASELINE)
+    for keyword, routes in TARGETS:
+        if keyword in low:
+            for route in routes:
+                if route not in out:
+                    out.append(route)
+    return [(route.strip("/").split("/")[1], route) for route in out]
+
+
 CONFIGS = {
     "none": [],
     "orders_view": ["Manage Orders"],
@@ -220,6 +276,18 @@ CONFIGS = {
     "analytics": ["Analytics Store Overview", "Search Statistics", "Order Statistics"],
     "settings": ["Manage Settings"],
     "users": ["Manage Users", "Add Users", "Edit Users"],
+    # The four permission groups the form shows, so a family can be screened
+    # before 140 single-permission passes are worth running.
+    "group_sales_staff": ALL_PERMISSIONS[
+        ALL_PERMISSIONS.index("Manage Orders"):ALL_PERMISSIONS.index("View Locations") + 1
+    ],
+    "group_sales_manager": ALL_PERMISSIONS[
+        ALL_PERMISSIONS.index("Manage Products"):ALL_PERMISSIONS.index("Delete Translations") + 1
+    ],
+    "group_system_admin": ALL_PERMISSIONS[
+        ALL_PERMISSIONS.index("Manage Users"):ALL_PERMISSIONS.index("View AI Settings") + 1
+    ],
+    "group_high_risk": ALL_PERMISSIONS[ALL_PERMISSIONS.index("View AI MCP Scopes Grants"):],
     "categories_only": ["Manage Products", "Manage Categories"],
     "analytics_reports": ["Analytics Store Overview Report", "Real Time Report", "Orders Report"],
     "design": ["Design Mode", "Store Design"],
@@ -322,6 +390,12 @@ def apply_permissions(session, perms):
     if clicked.startswith("ERR"):
         return f"edit: {clicked[:60]}"
     session.call("bc_wait", {"text": "Permissions", "timeoutMs": 15000})
+    # Every permission group starts collapsed, and a checkbox inside a collapsed
+    # group cannot be clicked. Expanding first is the difference between setting
+    # the set and setting the half of it that happened to be visible.
+    for _ in range(8):
+        if session.call("bc_click", {"text": "Expand"}).startswith("ERR"):
+            break
     # One pass for the whole set. A round trip per checkbox drifts: the list
     # re-renders under the clicks and the wrong boxes end up toggled.
     on = [p for p in ALL_PERMISSIONS if p in perms]
@@ -393,13 +467,50 @@ def probe(profile, routes):
     return results
 
 
+def reverse(args):
+    """One permission at a time: what page it opens, and what actions appear.
+
+    This is the direction that answers "what does this permission mean", rather
+    than "which permission does this page need".
+    """
+    out_dir = OUT / "reverse"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    perms = [p for p in ALL_PERMISSIONS if not (args.resume and (out_dir / f"{slug(p)}.json").exists())]
+    if args.only:
+        perms = [p for p in ALL_PERMISSIONS if p == args.only] or [args.only]
+    admin = Session(ADMIN_PROFILE)
+    for perm in perms:
+        routes = routes_for(perm)
+        applied = apply_permissions(admin, [perm])
+        failed = isinstance(applied, str) or str(applied.get("apply", "")).startswith("ERR")
+        if failed:
+            admin.close()
+            admin = Session(ADMIN_PROFILE)
+            applied = apply_permissions(admin, [perm])
+        results = probe(USER_PROFILE, routes)
+        opened = {path: r for path, r in results.items() if r["state"] == "reached" and path not in BASELINE}
+        print(f"{perm:<45} opened {len(opened)}: {', '.join(opened) or '-'}", flush=True)
+        (out_dir / f"{slug(perm)}.json").write_text(
+            json.dumps({"permission": perm, "routes": results, "opened": list(opened)}, indent=2)
+        )
+    admin.close()
+    return 0
+
+
+def slug(text):
+    return "".join(c.lower() if c.isalnum() else "-" for c in text).strip("-")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="run one configuration by name")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--login", action="store_true", help="sign the test profile in before probing")
     ap.add_argument("--resume", action="store_true", help="skip configurations already recorded")
+    ap.add_argument("--reverse", action="store_true", help="grant one permission at a time and record what it opens")
     args = ap.parse_args()
+    if args.reverse:
+        return reverse(args)
     if args.list:
         print("\n".join(f"{k}: {', '.join(v) or '(none)'}" for k, v in CONFIGS.items()))
         return 0

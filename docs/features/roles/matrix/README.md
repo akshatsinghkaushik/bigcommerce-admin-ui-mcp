@@ -19,6 +19,10 @@ mean, and where the probe set cannot tell two permissions apart, is in
 | `customers_modify` | Manage Customers, Edit Customers, Add a Customer | 4 of 16 |
 | `customers_view` | Manage Customers | 3 of 16 |
 | `design` | Design Mode, Store Design | 4 of 18 |
+| `group_high_risk` | View AI MCP Scopes Grants, Create AI MCP Scopes Grants, Create store-level API Accounts, List store-level API Accounts, Delete store-level API Accounts, Launch applications, Install applications, Uninstall applications, Create Channels, Edit Channels, Delete Channels, Grant high-risk permissions, Single Click Apps, Enable WebDAV, Yes, allow this user to use WebDAV | 8 of 18 |
+| `group_sales_manager` | Manage Products, Create Products, Edit Products, Delete Products, Download Digital Products, Export Catalog Entities, Product Options, Manage Categories, Create Categories, Edit Categories, Delete Categories, Export Orders, Delete Orders (Restorable), Delete Orders (Permanently), Restore Orders, Order Messages, Add a Customer, Delete Customers, Manage Customer Store Credit, Export Customers, Manage News, Google Shopping Feed, Google XML Sitemap, Manage Brands, Add Brands, Edit Brands, Delete Brands, Export Subscribers, Analytics Store Overview, Product Statistics, Abandoned Cart Save Attempts, Order Statistics, Customer Statistics, Search Statistics, Manage Export Templates, List Products on eBay, Manage Email Marketing Settings, Manage Abandoned Cart Notifications, List Products on Facebook, Manage Shopping Comparison Sites, View Inventory, Edit Inventory, Manage Price Lists, Analytics Store Overview Report, Real Time Report, Merchandising Report, Marketing Report, Orders Report, Customers Report, Purchase Funnel Report, Abandoned Carts Report, Insights Report, Carts Report, Read Translations, Edit Translations, Delete Translations | 8 of 18 |
+| `group_sales_staff` | Manage Orders, Edit Orders, Add Orders, Finalize Manual Orders using Manual Payments, Manage Returns, Capture Funds, Refund Orders, Manage Customers, Edit Customers, Manage Reviews, Edit Reviews, Delete Reviews, Approve Selected, Manage Legacy Coupons, Edit Legacy Coupons, Add Legacy Coupons, Delete Legacy Coupons, Manage Promotions, Edit Promotions, Add Promotions, Delete Promotions, Read Channels, Manage Pages, Create Pages, Edit Pages, Delete Pages, Manage Banners, Manage Gift Certificates, Use Image Manager, View Locations | 10 of 18 |
+| `group_system_admin` | Manage Users, Add Users, Edit Users, Delete Users, Manage Form Fields, Add Form Fields, Edit Form Fields, Delete Form Fields, Manage Settings, Manage Payments, Manage Shipping, Manage Tax Settings, Manage Order Settings, Manage Customer Privacy Settings, Manage Abandoned Cart Settings, Manage Cart Settings, Import Catalog Entities, Import Customers, Import Tracking Numbers, Store Design, Design Mode, Store Logs, Customer Groups, View Storefront During Maintenance, 301 Redirects, Manage DNS Records, Customize Order Statuses, Manage Web Analytics, Manage Data Warehouses, Manage Customer Data Platforms, Create Locations, Edit Locations, Delete Locations, Manage Pickup Methods, Read Webhooks, Use Script Manager, Manage Google Retail API accounts, Update AI Settings, View AI Settings | 8 of 18 |
 | `marketing` | Manage Promotions, Edit Promotions, Add Promotions, Manage Banners | 4 of 16 |
 | `none` | (none) | 2 of 16 |
 | `orders_modify` | Manage Orders, Edit Orders, Add Orders | 4 of 16 |
@@ -50,31 +54,31 @@ The smallest permission set that reaches the route, from the measured rows.
 | `/manage/products` | Manage Products |
 | `/manage/products/add` | Create Products, Edit Products, Manage Products |
 | `/manage/products/categories` | Manage Categories, Manage Products |
-| `/manage/reports/sales-tax` | not reached by any configuration |
+| `/manage/reports/sales-tax` | Create AI MCP Scopes Grants, Create Channels, Create store-level API Accounts, Delete Channels, Delete store-level API Accounts, Edit Channels, Enable WebDAV, Grant high-risk permissions, Install applications, Launch applications, List store-level API Accounts, Single Click Apps, Uninstall applications, View AI MCP Scopes Grants, Yes, allow this user to use WebDAV |
 | `/manage/settings-list` | nothing (loads with every permission off) |
 | `/manage/settings/users` | Add Users, Edit Users, Manage Users |
 | `/manage/storefront-manager/my-themes` | Design Mode, Store Design |
 
 ## Route by configuration
 
-| Route | analytics | analytics_reports | banners_only | categories_only | content | content_editor | customers_modify | customers_view | design | marketing | none | orders_modify | orders_refund | orders_view | products_modify | products_view | settings | tax_only | users |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/manage/analytics/overview` | no | yes | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/content/image-manager` | no | no | no | no | yes | yes | no | no | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/content/pages` | no | no | no | no | yes | yes | no | no | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/customers` | no | no | no | no | no | no | yes | yes | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/customers/add` | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/marketing/banners` | no | no | yes | no | yes | yes | no | no | no | yes | no | no | no | no | no | no | no | no | no |
-| `/manage/marketing/promotion-manager` | no | no | no | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no |
-| `/manage/marketplace/apps/homepage` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `/manage/microapps/tax` | ? | yes | yes | yes | ? | yes | ? | ? | yes | ? | ? | ? | ? | ? | ? | ? | yes | yes | yes |
-| `/manage/orders` | no | no | no | no | no | no | no | no | no | no | no | yes | yes | yes | no | no | no | no | no |
-| `/manage/orders/add-order` | no | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | no | no | no | no |
-| `/manage/products` | no | no | no | yes | no | yes | no | no | no | no | no | no | no | no | yes | yes | no | no | no |
-| `/manage/products/add` | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | yes | no | no | no | no |
-| `/manage/products/categories` | no | no | no | yes | no | yes | no | no | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/reports/sales-tax` | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/settings-list` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `/manage/settings/users` | ? | no | no | no | ? | no | ? | ? | no | ? | ? | ? | ? | ? | ? | ? | no | no | yes |
-| `/manage/storefront-manager/my-themes` | no | no | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no |
+| Route | analytics | analytics_reports | banners_only | categories_only | content | content_editor | customers_modify | customers_view | design | group_high_risk | group_sales_manager | group_sales_staff | group_system_admin | marketing | none | orders_modify | orders_refund | orders_view | products_modify | products_view | settings | tax_only | users |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/manage/analytics/overview` | no | yes | no | no | no | no | no | no | no | yes | yes | no | yes | no | no | no | no | no | no | no | no | no | no |
+| `/manage/content/image-manager` | no | no | no | no | yes | yes | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no |
+| `/manage/content/pages` | no | no | no | no | yes | yes | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no |
+| `/manage/customers` | no | no | no | no | no | no | yes | yes | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no |
+| `/manage/customers/add` | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no |
+| `/manage/marketing/banners` | no | no | yes | no | yes | yes | no | no | no | no | no | yes | no | yes | no | no | no | no | no | no | no | no | no |
+| `/manage/marketing/promotion-manager` | no | no | no | no | no | no | no | no | no | no | no | yes | no | yes | no | no | no | no | no | no | no | no | no |
+| `/manage/marketplace/apps/homepage` | yes | yes | yes | yes | yes | no | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `/manage/microapps/tax` | ? | yes | yes | yes | ? | yes | ? | ? | yes | yes | yes | yes | yes | ? | ? | ? | ? | ? | ? | ? | yes | yes | yes |
+| `/manage/orders` | no | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | yes | yes | yes | no | no | no | no | no |
+| `/manage/orders/add-order` | no | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | yes | no | no | no | no | no | no | no |
+| `/manage/products` | no | no | no | yes | no | yes | no | no | no | yes | yes | no | yes | no | no | no | no | no | yes | yes | no | no | no |
+| `/manage/products/add` | no | no | no | no | no | yes | no | no | no | yes | yes | no | yes | no | no | no | no | no | yes | no | no | no | no |
+| `/manage/products/categories` | no | no | no | yes | no | yes | no | no | no | yes | yes | no | yes | no | no | no | no | no | no | no | no | no | no |
+| `/manage/reports/sales-tax` | no | no | no | no | no | no | no | no | no | yes | yes | no | yes | no | no | no | no | no | no | no | no | no | no |
+| `/manage/settings-list` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `/manage/settings/users` | ? | no | no | no | ? | yes | ? | ? | no | no | no | no | no | ? | ? | ? | ? | ? | ? | ? | no | no | yes |
+| `/manage/storefront-manager/my-themes` | no | no | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no | no | no | no |
 

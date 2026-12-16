@@ -1,3 +1,11 @@
+> **Status, 2026-12-16: being re-measured.** The first forward run applied
+> permission sets while the form's groups were collapsed, so the "off" half of
+> each set silently failed and consecutive configurations inherited each other's
+> permissions. Three unrelated families produced identical reachability, which is
+> how it was caught. The apply now expands every group first. Every number below
+> predates that fix and is being re-generated; treat this page as the shape of
+> the analysis, not as current measurements.
+
 # What the permission numbers mean
 
 Nineteen configurations, the same test account with a different permission set
