@@ -1,0 +1,13 @@
+# Documentation
+
+| Page | What it covers |
+| --- | --- |
+| [Getting started](../README.md#quickstart) | install, sign in, connect an agent |
+| [features/](features/README.md) | every control panel page, what it offers, and whether the driver can act on it |
+| [operations/](operations/README.md) | task recipes: what to ask an agent, and the steps it takes |
+| [architecture.md](architecture.md) | how the driver works: browser, frames, input, screenshots |
+| [audit-and-reports.md](audit-and-reports.md) | the audit line, both reports, the network map, the video |
+| [maintaining.md](maintaining.md) | refreshing the map, the inventory and the changelog |
+
+The features inventory is generated, not hand written. Everything else here is
+prose that a person maintains.

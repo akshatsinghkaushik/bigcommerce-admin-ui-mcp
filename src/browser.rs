@@ -33,6 +33,26 @@ pub struct Browser {
     target: String,
     owns_target: bool,
     screencast: Option<Screencast>,
+    net_open: std::collections::HashMap<String, OpenCall>,
+    net_status: std::collections::HashMap<String, u16>,
+    net_done: Vec<NetCall>,
+}
+
+/// One request worth keeping: the operation's own call, not the page's assets.
+#[derive(Clone, Debug)]
+pub struct NetCall {
+    pub method: String,
+    pub path: String,
+    pub status: u16,
+    pub ms: u64,
+    pub kind: String,
+}
+
+struct OpenCall {
+    method: String,
+    path: String,
+    kind: String,
+    started: Instant,
 }
 
 struct Screencast {
@@ -108,6 +128,9 @@ impl Browser {
             target: String::new(),
             owns_target: false,
             screencast: None,
+            net_open: std::collections::HashMap::new(),
+            net_status: std::collections::HashMap::new(),
+            net_done: Vec::new(),
         };
 
         // Reuse the page the browser already has, so a second CLI call does not
@@ -135,6 +158,7 @@ impl Browser {
         }
         for (method, params) in [
             ("Runtime.enable", json!({})),
+            ("Network.enable", json!({})),
             (
                 "Emulation.setDeviceMetricsOverride",
                 json!({ "width": VIEWPORT.0, "height": VIEWPORT.1, "deviceScaleFactor": 1, "mobile": false }),
@@ -260,6 +284,10 @@ impl Browser {
 
     fn handle_event(&mut self, value: &Value) {
         let method = value.get("method").and_then(Value::as_str).unwrap_or("");
+        if method.starts_with("Network.") {
+            self.handle_network(value, method);
+            return;
+        }
         if method != "Page.screencastFrame" {
             return;
         }
@@ -296,6 +324,66 @@ impl Browser {
             "sessionId": self.session,
         });
         let _ = self.ws.send(Message::Text(ack.to_string().into()));
+    }
+
+    fn handle_network(&mut self, value: &Value, method: &str) {
+        let Some(params) = value.get("params") else { return };
+        let Some(id) = params.get("requestId").and_then(Value::as_str) else { return };
+        match method {
+            "Network.requestWillBeSent" => {
+                let request = params.get("request").cloned().unwrap_or(Value::Null);
+                let kind = params.get("type").and_then(Value::as_str).unwrap_or("Other").to_string();
+                let path = path_of(request.get("url").and_then(Value::as_str).unwrap_or(""));
+                if !relevant(&kind, &path) {
+                    return;
+                }
+                self.net_open.insert(
+                    id.to_string(),
+                    OpenCall {
+                        method: request.get("method").and_then(Value::as_str).unwrap_or("GET").to_string(),
+                        path,
+                        kind,
+                        started: Instant::now(),
+                    },
+                );
+            }
+            "Network.responseReceived" => {
+                let status = params
+                    .pointer("/response/status")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0) as u16;
+                self.net_status.insert(id.to_string(), status);
+            }
+            "Network.loadingFinished" => {
+                let Some(call) = self.net_open.remove(id) else { return };
+                let status = self.net_status.remove(id).unwrap_or(0);
+                // A beacon answering 204 did not change anything worth a line.
+                if status == 204 {
+                    return;
+                }
+                self.net_done.push(NetCall {
+                    method: call.method,
+                    path: call.path,
+                    status,
+                    ms: call.started.elapsed().as_millis() as u64,
+                    kind: call.kind,
+                });
+            }
+            _ => {}
+        }
+    }
+
+    /// The calls this operation caused, since the last take.
+    pub fn take_network(&mut self) -> Vec<NetCall> {
+        // Let the tail of the previous action land before handing it over.
+        self.pump(150);
+        let mut seen = std::collections::HashSet::new();
+        let calls = std::mem::take(&mut self.net_done);
+        // The same call repeated in one action is one line.
+        calls
+            .into_iter()
+            .filter(|c| seen.insert(format!("{} {} {}", c.method, c.path, c.status)))
+            .collect()
     }
 
     /* --------------------------------------------------------------- actions */
@@ -341,13 +429,24 @@ impl Browser {
         // Wait for the requested path, not just the host: every control panel
         // URL shares one host, so a host check returns on the page we left.
         let want = url.split(['?', '#']).next().unwrap_or(url).to_string();
-        let deadline = Instant::now() + Duration::from_secs(25);
+        let deadline = Instant::now() + Duration::from_secs(20);
+        let mut seen = String::new();
+        let mut since = Instant::now();
         while Instant::now() < deadline {
             if let Ok(sig) = self.sig() {
                 let current = sig.get("urls").and_then(Value::as_str).unwrap_or("");
                 let top = current.split('|').next().unwrap_or("");
                 let here = top.split(['?', '#']).next().unwrap_or(top);
                 if here == want || here.starts_with(&want) || top.starts_with("https://login.") {
+                    break;
+                }
+                // A redirect that lands somewhere else is still a landing: once
+                // a real URL has held still, stop waiting for the one we asked
+                // for rather than burning the whole timeout.
+                if !top.starts_with("about:") && !top.is_empty() && top != seen {
+                    seen = top.to_string();
+                    since = Instant::now();
+                } else if !seen.is_empty() && since.elapsed() > Duration::from_millis(1200) {
                     break;
                 }
             }
@@ -641,6 +740,53 @@ fn now_ms() -> u64 {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis() as u64)
         .unwrap_or(0)
+}
+
+/// Origin stripped, query kept only when it is short enough to read.
+fn path_of(url: &str) -> String {
+    let rest = match url.split("://").nth(1) {
+        Some(r) => r,
+        None => return url.to_string(),
+    };
+    match rest.find('/') {
+        Some(i) => {
+            let path = &rest[i..];
+            if path.len() > 120 {
+                path.split('?').next().unwrap_or(path).to_string()
+            } else {
+                path.to_string()
+            }
+        }
+        None => "/".to_string(),
+    }
+}
+
+/// Keep the operation, drop the render: documents, XHR and fetch on the store
+/// itself, minus the shell's own bootstrap and the beacons every page fires.
+fn relevant(kind: &str, path: &str) -> bool {
+    if !matches!(kind, "XHR" | "Fetch" | "Document") {
+        return false;
+    }
+    if !(path.starts_with("/manage") || path.starts_with("/api") || path.starts_with("/admin")) {
+        return false;
+    }
+    const NOISE: [&str; 14] = [
+        "envelope",        // error reporting, one per page action
+        "heartbeat",
+        "/remote.php",     // session keep alive
+        "/admin/iac/",     // installed apps, polled by the shell
+        "/admin/services/",// store metadata the shell wants
+        "store-token",
+        "analytics",
+        "telemetry",
+        "metrics",
+        "track",
+        "beacon",
+        "ping",
+        "favicon",
+        "manifest.json",
+    ];
+    !NOISE.iter().any(|n| path.contains(n))
 }
 
 pub fn sleep(ms: u64) {

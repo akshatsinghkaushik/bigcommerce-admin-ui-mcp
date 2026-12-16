@@ -147,14 +147,25 @@ impl AdminOps {
         f: impl FnOnce(&mut Self) -> Result<Value>,
     ) -> Result<Value> {
         self.ready()?;
+        // Drop whatever the previous action left behind, so this step's calls
+        // are its own.
+        if let Ok(browser) = self.browser() {
+            browser.take_network();
+        }
         let started = Instant::now();
         let outcome = f(self);
         self.touch();
+        let network = self.browser().map(|b| b.take_network()).unwrap_or_default();
+        let calls: Vec<Value> = network
+            .iter()
+            .map(|c| json!({ "method": c.method, "path": c.path, "status": c.status, "ms": c.ms, "kind": c.kind }))
+            .collect();
+        let out_network = Value::Array(calls.clone());
         let mut out = match outcome {
             Ok(v) => v,
             Err(err) => {
                 let shot = if is_mutating(tool) { self.shot(&label) } else { None };
-                self.record(tool, args, label, started, false, None, Some(err.to_string()), shot);
+                self.record(tool, args, label, started, false, None, Some(err.to_string()), shot, calls);
                 return Err(err);
             }
         };
@@ -163,7 +174,10 @@ impl AdminOps {
             .and_then(|obj| obj.remove("__summary"))
             .and_then(|v| v.as_str().map(str::to_string));
         let shot = if is_mutating(tool) { self.shot(&label) } else { None };
-        self.record(tool, args, label, started, true, summary, None, shot);
+        self.record(tool, args, label, started, true, summary, None, shot, calls);
+        if let Some(obj) = out.as_object_mut() {
+            obj.insert("network".into(), json!(out_network));
+        }
         Ok(out)
     }
 
@@ -178,6 +192,7 @@ impl AdminOps {
         summary: Option<String>,
         error: Option<String>,
         shot: Option<String>,
+        network: Vec<Value>,
     ) {
         let section = self.where_am_i();
         let url = self.last.url.clone();
@@ -193,6 +208,7 @@ impl AdminOps {
                 url,
                 summary,
                 error,
+                network,
             },
             shot,
         );

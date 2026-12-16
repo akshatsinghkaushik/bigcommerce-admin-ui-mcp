@@ -1,0 +1,3483 @@
+{
+  "generatedAt": "2026-12-16T06:10:39Z",
+  "pages": 102,
+  "sections": [
+    {
+      "file": "docs/features/analytics.md",
+      "pages": [
+        {
+          "actions": [
+            "toggle menu"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "combobox"
+            },
+            {
+              "name": "All channels",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Overview",
+          "notes": [],
+          "path": "/manage/analytics/overview",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Store overview",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/overview"
+        },
+        {
+          "actions": [],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Insights",
+          "notes": [],
+          "path": "/manage/analytics/insights",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Insights reports",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/insights-purchase"
+        },
+        {
+          "actions": [
+            "toggle menu"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "combobox"
+            },
+            {
+              "name": "All channels",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Real time",
+          "notes": [],
+          "path": "/manage/analytics/realtime",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Real time",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/realtime"
+        },
+        {
+          "actions": [
+            "toggle menu",
+            "Products",
+            "Product option SKUs"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "combobox"
+            },
+            {
+              "name": "All channels",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Merchandising",
+          "notes": [],
+          "path": "/manage/analytics/merchandising",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Merchandising",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/merchandising"
+        },
+        {
+          "actions": [
+            "New",
+            "toggle menu",
+            "Clear filters"
+          ],
+          "fields": [
+            {
+              "name": "All channels",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Dec 9, 2026 - Dec 15, 2026",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "UTM Source",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "UTM Medium",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "UTM Campaign",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Page type",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
+          "name": "Traffic NEW",
+          "notes": [],
+          "path": "/manage/analytics/traffic",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Traffic Analytics",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/traffic"
+        },
+        {
+          "actions": [
+            "toggle menu"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "combobox"
+            },
+            {
+              "name": "All channels",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Purchase funnel",
+          "notes": [],
+          "path": "/manage/analytics/purchase-funnel",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Purchase funnel",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/purchase-funnel"
+        },
+        {
+          "actions": [
+            "Customer",
+            "toggle menu",
+            "Unlock Insights report",
+            "Maybe later",
+            "Export",
+            "Abandoned carts",
+            "Carts converted on initial visit",
+            "Recovered carts",
+            "Live carts",
+            "All carts",
+            "0 of 0"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "All channels",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "December 16, 2026",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "All customers",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
+          "name": "Carts",
+          "notes": [],
+          "path": "/manage/analytics/carts",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Carts",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/carts"
+        },
+        {
+          "actions": [],
+          "fields": [
+            {
+              "name": "Calendar[DateType]",
+              "options": [
+                "Today",
+                "Yesterday",
+                "Last 24 Hours",
+                "Last 7 Days",
+                "Last 30 Days",
+                "This Month",
+                "Last Month",
+                "All Time",
+                "Custom"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "name": "In-Store search",
+          "notes": [
+            "8 links inside table rows"
+          ],
+          "path": "/manage/reports/in-store-search",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "In-Store search",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/reports/in-store-search"
+        },
+        {
+          "actions": [],
+          "fields": [
+            {
+              "name": "Calendar[DateType]",
+              "options": [
+                "Today",
+                "Yesterday",
+                "Last 24 Hours",
+                "Last 7 Days",
+                "Last 30 days",
+                "This Month",
+                "Last Month",
+                "All Time",
+                "Custom"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "TaxListBy",
+              "options": [
+                "Day",
+                "Month",
+                "Year"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "name": "Sales tax report",
+          "notes": [
+            "18 links inside table rows"
+          ],
+          "path": "/manage/reports/sales-tax",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Sales tax report",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/reports/sales-tax"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "Store profile Basic information about your business",
+            "Localization Languages and regional settings for your storefronts",
+            "Currencies Currencies customers will see and be charged in at your store",
+            "Payments Payment methods for the currencies you support in your store",
+            "Locations Locations represent the physical places where you stock inventory",
+            "Pick up methods Create and edit in-person pick up methods for online orders.",
+            "Shipping Store's origin address, shipping zones, and shipping services",
+            "Tax Your own tax rules and recommended services",
+            "Display Settings related to displaying products, categories, control panel etc.",
+            "Share Social sharing settings on product pages and blog posts",
+            "URL structure Product, category and web pages URL settings",
+            "Search NEW Default product sort, default content sort, search logic",
+            "Security & Privacy Security & privacy settings for storefront and control panel",
+            "Miscellaneous Email settings, advanced store settings, order settings, throttler",
+            "Returns Products return rules",
+            "Statuses Order statuses and order status descriptions",
+            "Inventory What shoppers will see when a product is out of stock, etc.",
+            "Gift wrapping Name your gift wrapping option, set a price, etc.",
+            "Comments Shoppers comments about products",
+            "Promotions and coupons Promotion calculation rules and coupon limits",
+            "Domain name Buy a new domain or add an existing one",
+            "Email & DNS records Manage your domain, subdomain, and email records",
+            "SSL certificates Encrypting Internet traffic and verifying server identity",
+            "Accounting Connecting accounting software",
+            "Checkout Features that minimize friction and smooth process of checkout",
+            "Account sign up form List of form fields for signup, addresses on checkout etc.",
+            "Export templates Orders, customers and products export settings",
+            "Store logs System logs and staff action logs rules",
+            "File access (WebDAV) Application that allows uploading files to store's server",
+            "Users Providing access to the administration area of your store",
+            "Storefront API Playground API queries examples and additional information",
+            "Storefront API tokens View and revoke tokens used to access the Storefront API",
+            "MCP NEW Enable and configure Model Context Protocol endpoints for AI agents"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Settings",
+          "notes": [],
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Analytics"
+    },
+    {
+      "file": "docs/features/apps.md",
+      "pages": [
+        {
+          "actions": [
+            "BigCommerce AI for Ecommerce Operations by Noibu",
+            "TaxCloud",
+            "Mailchimp",
+            "Feedonomics Surface",
+            "Yotpo Product Reviews",
+            "B2B Edition",
+            "ShipStation",
+            "ShipperHQ",
+            "BigCommerce Data Migration",
+            "Stand With Ukraine",
+            "Smart Search and Product Filters by Searchanise",
+            "PayFabric",
+            "Discover apps in the App Marketplace",
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "App marketplace",
+          "notes": [],
+          "path": "/manage/marketplace/apps/homepage",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Make your store even more powerful.",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/homepage"
+        },
+        {
+          "actions": [
+            "App Marketplace",
+            "Search",
+            "Using the App Marketplace",
+            "Help Center Community"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "search"
+            }
+          ],
+          "name": "My apps",
+          "notes": [
+            "1 links inside table rows"
+          ],
+          "path": "/manage/marketplace/apps/my-apps",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "My Apps",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/my-apps"
+        },
+        {
+          "actions": [
+            "Developer Portal",
+            "Search",
+            "Introduction to building apps",
+            "Guide: Getting started",
+            "Help Center Community"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "search"
+            }
+          ],
+          "name": "Develop",
+          "notes": [],
+          "path": "/manage/marketplace/apps/develop",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Develop",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/develop"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "B2B Dev",
+          "notes": [
+            "third-party app page: installed and managed by the app"
+          ],
+          "path": "/manage/app/57695",
+          "status": "[Todo]",
+          "tables": 0,
+          "title": "B2B Dev",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/app/57695"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "Store profile Basic information about your business",
+            "Localization Languages and regional settings for your storefronts",
+            "Currencies Currencies customers will see and be charged in at your store",
+            "Payments Payment methods for the currencies you support in your store",
+            "Locations Locations represent the physical places where you stock inventory",
+            "Pick up methods Create and edit in-person pick up methods for online orders.",
+            "Shipping Store's origin address, shipping zones, and shipping services",
+            "Tax Your own tax rules and recommended services",
+            "Display Settings related to displaying products, categories, control panel etc.",
+            "Share Social sharing settings on product pages and blog posts",
+            "URL structure Product, category and web pages URL settings",
+            "Search NEW Default product sort, default content sort, search logic",
+            "Security & Privacy Security & privacy settings for storefront and control panel",
+            "Miscellaneous Email settings, advanced store settings, order settings, throttler",
+            "Returns Products return rules",
+            "Statuses Order statuses and order status descriptions",
+            "Inventory What shoppers will see when a product is out of stock, etc.",
+            "Gift wrapping Name your gift wrapping option, set a price, etc.",
+            "Comments Shoppers comments about products",
+            "Promotions and coupons Promotion calculation rules and coupon limits",
+            "Domain name Buy a new domain or add an existing one",
+            "Email & DNS records Manage your domain, subdomain, and email records",
+            "SSL certificates Encrypting Internet traffic and verifying server identity",
+            "Accounting Connecting accounting software",
+            "Checkout Features that minimize friction and smooth process of checkout",
+            "Account sign up form List of form fields for signup, addresses on checkout etc.",
+            "Export templates Orders, customers and products export settings",
+            "Store logs System logs and staff action logs rules",
+            "File access (WebDAV) Application that allows uploading files to store's server",
+            "Users Providing access to the administration area of your store",
+            "Storefront API Playground API queries examples and additional information",
+            "Storefront API tokens View and revoke tokens used to access the Storefront API",
+            "MCP NEW Enable and configure Model Context Protocol endpoints for AI agents"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Settings",
+          "notes": [],
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Apps"
+    },
+    {
+      "file": "docs/features/b2b.md",
+      "pages": [
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        }
+      ],
+      "section": "B2B"
+    },
+    {
+      "file": "docs/features/channels.md",
+      "pages": [
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Close",
+            "See how it works",
+            "Create channel",
+            "Play the video",
+            "Enable Makeswift",
+            "Dismiss Makeswift banner",
+            "Add new",
+            "Learn more",
+            "sandbox",
+            "https://sandbox374.mybigcommerce.com"
+          ],
+          "fields": [],
+          "name": "Channel Manager",
+          "notes": [],
+          "path": "/manage/channel-manager",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Channels",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/channel-manager"
+        },
+        {
+          "actions": [
+            "Apps",
+            "Install",
+            "Terms of Service",
+            "privacy policy",
+            "terms of service"
+          ],
+          "fields": [],
+          "name": "Feedonomics Surface",
+          "notes": [
+            "third-party app page: installed and managed by the app"
+          ],
+          "path": "/manage/app/58914",
+          "status": "[Todo]",
+          "tables": 0,
+          "title": "Feedonomics Surface",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/58914"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "Store profile Basic information about your business",
+            "Localization Languages and regional settings for your storefronts",
+            "Currencies Currencies customers will see and be charged in at your store",
+            "Payments Payment methods for the currencies you support in your store",
+            "Locations Locations represent the physical places where you stock inventory",
+            "Pick up methods Create and edit in-person pick up methods for online orders.",
+            "Shipping Store's origin address, shipping zones, and shipping services",
+            "Tax Your own tax rules and recommended services",
+            "Display Settings related to displaying products, categories, control panel etc.",
+            "Share Social sharing settings on product pages and blog posts",
+            "URL structure Product, category and web pages URL settings",
+            "Search NEW Default product sort, default content sort, search logic",
+            "Security & Privacy Security & privacy settings for storefront and control panel",
+            "Miscellaneous Email settings, advanced store settings, order settings, throttler",
+            "Returns Products return rules",
+            "Statuses Order statuses and order status descriptions",
+            "Inventory What shoppers will see when a product is out of stock, etc.",
+            "Gift wrapping Name your gift wrapping option, set a price, etc.",
+            "Comments Shoppers comments about products",
+            "Promotions and coupons Promotion calculation rules and coupon limits",
+            "Domain name Buy a new domain or add an existing one",
+            "Email & DNS records Manage your domain, subdomain, and email records",
+            "SSL certificates Encrypting Internet traffic and verifying server identity",
+            "Accounting Connecting accounting software",
+            "Checkout Features that minimize friction and smooth process of checkout",
+            "Account sign up form List of form fields for signup, addresses on checkout etc.",
+            "Export templates Orders, customers and products export settings",
+            "Store logs System logs and staff action logs rules",
+            "File access (WebDAV) Application that allows uploading files to store's server",
+            "Users Providing access to the administration area of your store",
+            "Storefront API Playground API queries examples and additional information",
+            "Storefront API tokens View and revoke tokens used to access the Storefront API",
+            "MCP NEW Enable and configure Model Context Protocol endpoints for AI agents"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Settings",
+          "notes": [],
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Channels"
+    },
+    {
+      "file": "docs/features/customers.md",
+      "pages": [
+        {
+          "actions": [
+            "Add customer",
+            "Export",
+            "Learn more",
+            "Give feedback",
+            "Take me back",
+            "Search",
+            "Filters",
+            "1 - 2 of 2"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "search"
+            }
+          ],
+          "name": "All customers",
+          "notes": [
+            "6 links inside table rows"
+          ],
+          "path": "/manage/customers",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Customers",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers"
+        },
+        {
+          "actions": [
+            "Customer details",
+            "Customer address book",
+            "Save and add another",
+            "Add customer"
+          ],
+          "fields": [
+            {
+              "name": "First name",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Last name",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Company name (optional)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Email",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "email"
+            },
+            {
+              "name": "Customer group",
+              "options": [
+                "",
+                "-- None (no customer group) --"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Phone (optional)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "tel"
+            },
+            {
+              "name": "Store credit (optional)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Receive ACS/review emails",
+              "options": [
+                "Yes",
+                "No"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Force password reset on next login",
+              "options": [
+                "Yes",
+                "No"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Tax exempt code (optional)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Password",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "password"
+            },
+            {
+              "name": "Confirm password",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "password"
+            }
+          ],
+          "name": "Add",
+          "notes": [],
+          "path": "/manage/customers/add",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Add customer",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers/add"
+        },
+        {
+          "actions": [
+            "Learn more",
+            "Next »"
+          ],
+          "fields": [
+            {
+              "name": "Please select a file to import",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "file"
+            },
+            {
+              "name": "Field separator Required*",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Field Enclosure Required*",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Import",
+          "notes": [
+            "file input: Please select a file to import"
+          ],
+          "path": "/manage/customers/import",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Import customers",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers/import"
+        },
+        {
+          "actions": [
+            "create a new export template",
+            "Export options",
+            "Export preview",
+            "Continue"
+          ],
+          "fields": [
+            {
+              "name": "select",
+              "options": [
+                "",
+                "Bulk edit",
+                "Default"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "name": "Export",
+          "notes": [],
+          "path": "/manage/customers/export",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Export customers",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers/export"
+        },
+        {
+          "actions": [
+            "Create new",
+            "Manage default customer groups",
+            "Search",
+            "0 of 0"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "search"
+            }
+          ],
+          "name": "Customer groups",
+          "notes": [],
+          "path": "/manage/customers/groups",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Customer groups",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers/groups"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "Store profile Basic information about your business",
+            "Localization Languages and regional settings for your storefronts",
+            "Currencies Currencies customers will see and be charged in at your store",
+            "Payments Payment methods for the currencies you support in your store",
+            "Locations Locations represent the physical places where you stock inventory",
+            "Pick up methods Create and edit in-person pick up methods for online orders.",
+            "Shipping Store's origin address, shipping zones, and shipping services",
+            "Tax Your own tax rules and recommended services",
+            "Display Settings related to displaying products, categories, control panel etc.",
+            "Share Social sharing settings on product pages and blog posts",
+            "URL structure Product, category and web pages URL settings",
+            "Search NEW Default product sort, default content sort, search logic",
+            "Security & Privacy Security & privacy settings for storefront and control panel",
+            "Miscellaneous Email settings, advanced store settings, order settings, throttler",
+            "Returns Products return rules",
+            "Statuses Order statuses and order status descriptions",
+            "Inventory What shoppers will see when a product is out of stock, etc.",
+            "Gift wrapping Name your gift wrapping option, set a price, etc.",
+            "Comments Shoppers comments about products",
+            "Promotions and coupons Promotion calculation rules and coupon limits",
+            "Domain name Buy a new domain or add an existing one",
+            "Email & DNS records Manage your domain, subdomain, and email records",
+            "SSL certificates Encrypting Internet traffic and verifying server identity",
+            "Accounting Connecting accounting software",
+            "Checkout Features that minimize friction and smooth process of checkout",
+            "Account sign up form List of form fields for signup, addresses on checkout etc.",
+            "Export templates Orders, customers and products export settings",
+            "Store logs System logs and staff action logs rules",
+            "File access (WebDAV) Application that allows uploading files to store's server",
+            "Users Providing access to the administration area of your store",
+            "Storefront API Playground API queries examples and additional information",
+            "Storefront API tokens View and revoke tokens used to access the Storefront API",
+            "MCP NEW Enable and configure Model Context Protocol endpoints for AI agents"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Settings",
+          "notes": [],
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Customers"
+    },
+    {
+      "file": "docs/features/financing.md",
+      "pages": [
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        }
+      ],
+      "section": "Financing"
+    },
+    {
+      "file": "docs/features/marketing.md",
+      "pages": [
+        {
+          "actions": [
+            "Close",
+            "Learn more",
+            "Automatic",
+            "Coupon",
+            "Manage priority",
+            "Create",
+            "All",
+            "Active",
+            "Inactive",
+            "Archived",
+            "toggle menu"
+          ],
+          "fields": [
+            {
+              "name": "Choose currency",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Choose type",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Search by promotion name",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Promotions",
+          "notes": [],
+          "path": "/manage/marketing/promotion-manager",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Promotions",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/promotion-manager"
+        },
+        {
+          "actions": [
+            "Learn more",
+            "Create a banner"
+          ],
+          "fields": [],
+          "name": "Banners",
+          "notes": [],
+          "path": "/manage/marketing/banners",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Banners",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/banners"
+        },
+        {
+          "actions": [
+            "Learn more",
+            "toggle menu",
+            "Add template"
+          ],
+          "fields": [
+            {
+              "name": "Global (storefront defaults)",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
+          "name": "Abandoned cart emails",
+          "notes": [
+            "3 links inside table rows"
+          ],
+          "path": "/manage/abandoned-cart-emails",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Abandoned cart saver emails",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/abandoned-cart-emails"
+        },
+        {
+          "actions": [
+            "toggle menu"
+          ],
+          "fields": [
+            {
+              "name": "Global (storefront defaults)",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
+          "name": "Transactional emails",
+          "notes": [],
+          "path": "/manage/transactional-emails",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Transactional emails",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/transactional-emails"
+        },
+        {
+          "actions": [
+            "Activate"
+          ],
+          "fields": [],
+          "name": "Google customer reviews",
+          "notes": [],
+          "path": "/manage/marketing/google-customer-reviews",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Google Customer Reviews",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/google-customer-reviews"
+        },
+        {
+          "actions": [
+            "standard promotions editor",
+            "Create a coupon code"
+          ],
+          "fields": [],
+          "name": "Coupon codes",
+          "notes": [
+            "6 links inside table rows"
+          ],
+          "path": "/manage/marketing/coupons",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Coupon codes",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/coupons"
+        },
+        {
+          "actions": [
+            "[Learn more]",
+            "General settings",
+            "Subscribers",
+            "Cancel",
+            "Save"
+          ],
+          "fields": [],
+          "name": "Email marketing",
+          "notes": [
+            "1 links inside table rows"
+          ],
+          "path": "/manage/settings/email-marketing",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Email marketing",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/email-marketing"
+        },
+        {
+          "actions": [],
+          "fields": [
+            {
+              "name": "currencyCode",
+              "options": [
+                "Australian Dollars - AUD"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "name": "Gift certificates",
+          "notes": [
+            "2 links inside table rows"
+          ],
+          "path": "/manage/settings/gift-certificates",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Gift certificates",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/gift-certificates"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "Store profile Basic information about your business",
+            "Localization Languages and regional settings for your storefronts",
+            "Currencies Currencies customers will see and be charged in at your store",
+            "Payments Payment methods for the currencies you support in your store",
+            "Locations Locations represent the physical places where you stock inventory",
+            "Pick up methods Create and edit in-person pick up methods for online orders.",
+            "Shipping Store's origin address, shipping zones, and shipping services",
+            "Tax Your own tax rules and recommended services",
+            "Display Settings related to displaying products, categories, control panel etc.",
+            "Share Social sharing settings on product pages and blog posts",
+            "URL structure Product, category and web pages URL settings",
+            "Search NEW Default product sort, default content sort, search logic",
+            "Security & Privacy Security & privacy settings for storefront and control panel",
+            "Miscellaneous Email settings, advanced store settings, order settings, throttler",
+            "Returns Products return rules",
+            "Statuses Order statuses and order status descriptions",
+            "Inventory What shoppers will see when a product is out of stock, etc.",
+            "Gift wrapping Name your gift wrapping option, set a price, etc.",
+            "Comments Shoppers comments about products",
+            "Promotions and coupons Promotion calculation rules and coupon limits",
+            "Domain name Buy a new domain or add an existing one",
+            "Email & DNS records Manage your domain, subdomain, and email records",
+            "SSL certificates Encrypting Internet traffic and verifying server identity",
+            "Accounting Connecting accounting software",
+            "Checkout Features that minimize friction and smooth process of checkout",
+            "Account sign up form List of form fields for signup, addresses on checkout etc.",
+            "Export templates Orders, customers and products export settings",
+            "Store logs System logs and staff action logs rules",
+            "File access (WebDAV) Application that allows uploading files to store's server",
+            "Users Providing access to the administration area of your store",
+            "Storefront API Playground API queries examples and additional information",
+            "Storefront API tokens View and revoke tokens used to access the Storefront API",
+            "MCP NEW Enable and configure Model Context Protocol endpoints for AI agents"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Settings",
+          "notes": [],
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Marketing"
+    },
+    {
+      "file": "docs/features/orders.md",
+      "pages": [
+        {
+          "actions": [
+            "All orders",
+            "Awaiting payment",
+            "Awaiting fulfillment",
+            "Awaiting shipment",
+            "High risk",
+            "Pre-orders",
+            "On Backorder",
+            "More",
+            "Custom views",
+            "Add",
+            "Export all",
+            "Confirm",
+            "Clear filter",
+            "Filter",
+            "Advanced search"
+          ],
+          "fields": [
+            {
+              "name": "Order action",
+              "options": [
+                "Choose an action",
+                "Print invoices for selected",
+                "Print packing slips for selected",
+                "Resend invoices for selected",
+                "Capture funds for selected",
+                "Export selected",
+                "Archive selected",
+                "",
+                "Pending",
+                "Awaiting payment",
+                "Awaiting fulfillment",
+                "Awaiting shipment"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Filter by keyword",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "All orders",
+          "notes": [],
+          "path": "/manage/orders",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "View orders",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders"
+        },
+        {
+          "actions": [
+            "Learn more",
+            "Take me there",
+            "Cancel",
+            "Back",
+            "Next"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "First Name (Required)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Last Name (Required)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Company Name (Optional)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Phone Number (Optional)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Address Line 1 (Required)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Address Line 2 (Optional)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Suburb/City (Required)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Country (Required)",
+              "options": [
+                "Choose a Country",
+                "Afghanistan",
+                "Åland Islands",
+                "Albania",
+                "Algeria",
+                "American Samoa",
+                "Andorra",
+                "Angola",
+                "Anguilla",
+                "Antarctica",
+                "Antigua and Barbuda",
+                "Argentina"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "State/Province (Required)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Zip/Postcode (Required)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Add",
+          "notes": [],
+          "path": "/manage/orders/add-order",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Add an order",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/add-order"
+        },
+        {
+          "actions": [
+            "Cancel",
+            "Search"
+          ],
+          "fields": [
+            {
+              "name": "Search keywords",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Order status",
+              "options": [
+                "-- Choose an order status --",
+                "Pending",
+                "Awaiting payment",
+                "Awaiting fulfillment",
+                "Awaiting shipment",
+                "Awaiting pickup",
+                "Partially shipped",
+                "Completed",
+                "Shipped",
+                "Cancelled",
+                "Declined",
+                "Refunded"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Payment method",
+              "options": [
+                "-- Choose a payment method --",
+                "Test Payment Gateway"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Shipping provider",
+              "options": [
+                "-- Choose a shipping provider --",
+                "Australia Post",
+                "FedEx",
+                "UPS®",
+                "Zoom2U",
+                "ShipperHQ",
+                "Ship by Order Total",
+                "Ship by Weight",
+                "Flat Rate Per Order",
+                "Flat Rate Per Item",
+                "Pick Up in Store"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Shipping method",
+              "options": [
+                "-- Choose a shipping method --"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Fulfillment source",
+              "options": [
+                "-- Choose a fulfillment source --",
+                "FBA"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Coupon code",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "from",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "to",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "from $",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "to $",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Date range",
+              "options": [
+                "-- Choose an order date --",
+                "Today",
+                "Yesterday",
+                "Last 24 hours",
+                "Last 7 days",
+                "Last 30 days",
+                "This month",
+                "This year",
+                "Custom period"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Sort order",
+              "options": [
+                "ID",
+                "Customer",
+                "Date",
+                "Status",
+                "Messages",
+                "Total"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "in",
+              "options": [
+                "Ascending order",
+                "Descending order"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "name": "Search",
+          "notes": [],
+          "path": "/manage/orders/search",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Search orders",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/search"
+        },
+        {
+          "actions": [
+            "create a new one."
+          ],
+          "fields": [],
+          "name": "Export",
+          "notes": [],
+          "path": "/manage/orders/export",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Export orders",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/export"
+        },
+        {
+          "actions": [
+            "Add new"
+          ],
+          "fields": [],
+          "name": "Draft orders",
+          "notes": [],
+          "path": "/manage/orders/draft-orders",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Draft orders Add new",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/draft-orders"
+        },
+        {
+          "actions": [
+            "All shipments",
+            "Custom views",
+            "SaveContinueButton1",
+            "Export all",
+            "Clear filter",
+            "Filter",
+            "Search"
+          ],
+          "fields": [
+            {
+              "name": "Filter by keyword",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Shipments",
+          "notes": [],
+          "path": "/manage/orders/view-shipments",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "View shipments",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/view-shipments"
+        },
+        {
+          "actions": [],
+          "fields": [
+            {
+              "name": "updateOrderStatus",
+              "options": [
+                "-- Do not update --",
+                "Pending",
+                "Awaiting payment",
+                "Awaiting fulfillment",
+                "Awaiting shipment",
+                "Awaiting pickup",
+                "Partially shipped",
+                "Completed",
+                "Shipped",
+                "Cancelled",
+                "Declined",
+                "Refunded"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "importfile",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "file"
+            },
+            {
+              "name": "FieldSeparator",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "FieldEnclosure",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Tracking numbers",
+          "notes": [
+            "file input: importfile",
+            "2 links inside table rows"
+          ],
+          "path": "/manage/orders/tracking-numbers?step=1",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Tracking numbers",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/tracking-numbers"
+        },
+        {
+          "actions": [
+            "customize your gift certificate email",
+            "All gift certificates",
+            "Custom views",
+            "Clear filter",
+            "Filter",
+            "Advanced search"
+          ],
+          "fields": [
+            {
+              "name": "Filter by keyword",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Gift certificates",
+          "notes": [
+            "7 links inside table rows"
+          ],
+          "path": "/manage/orders/gift-certificates",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Gift certificates",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/gift-certificates"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "Store profile Basic information about your business",
+            "Localization Languages and regional settings for your storefronts",
+            "Currencies Currencies customers will see and be charged in at your store",
+            "Payments Payment methods for the currencies you support in your store",
+            "Locations Locations represent the physical places where you stock inventory",
+            "Pick up methods Create and edit in-person pick up methods for online orders.",
+            "Shipping Store's origin address, shipping zones, and shipping services",
+            "Tax Your own tax rules and recommended services",
+            "Display Settings related to displaying products, categories, control panel etc.",
+            "Share Social sharing settings on product pages and blog posts",
+            "URL structure Product, category and web pages URL settings",
+            "Search NEW Default product sort, default content sort, search logic",
+            "Security & Privacy Security & privacy settings for storefront and control panel",
+            "Miscellaneous Email settings, advanced store settings, order settings, throttler",
+            "Returns Products return rules",
+            "Statuses Order statuses and order status descriptions",
+            "Inventory What shoppers will see when a product is out of stock, etc.",
+            "Gift wrapping Name your gift wrapping option, set a price, etc.",
+            "Comments Shoppers comments about products",
+            "Promotions and coupons Promotion calculation rules and coupon limits",
+            "Domain name Buy a new domain or add an existing one",
+            "Email & DNS records Manage your domain, subdomain, and email records",
+            "SSL certificates Encrypting Internet traffic and verifying server identity",
+            "Accounting Connecting accounting software",
+            "Checkout Features that minimize friction and smooth process of checkout",
+            "Account sign up form List of form fields for signup, addresses on checkout etc.",
+            "Export templates Orders, customers and products export settings",
+            "Store logs System logs and staff action logs rules",
+            "File access (WebDAV) Application that allows uploading files to store's server",
+            "Users Providing access to the administration area of your store",
+            "Storefront API Playground API queries examples and additional information",
+            "Storefront API tokens View and revoke tokens used to access the Storefront API",
+            "MCP NEW Enable and configure Model Context Protocol endpoints for AI agents"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Settings",
+          "notes": [],
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Orders"
+    },
+    {
+      "file": "docs/features/products.md",
+      "pages": [
+        {
+          "actions": [
+            "All Products",
+            "Featured",
+            "Free Shipping",
+            "Last Import",
+            "Out Of Stock",
+            "Not Visible",
+            "Visible",
+            "Custom Views",
+            "Add",
+            "Confirm",
+            "Clear filter",
+            "Filter",
+            "Advanced Search",
+            "View 20",
+            "small table",
+            "large table",
+            "grid"
+          ],
+          "fields": [
+            {
+              "name": "select",
+              "options": [
+                "-- Choose an Action --",
+                "Bulk Edit",
+                "List These Products on eBay...",
+                "Export These Products..."
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Filter by Keyword",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "All products",
+          "notes": [
+            "56 links inside table rows"
+          ],
+          "path": "/manage/products",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "View Products",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products"
+        },
+        {
+          "actions": [
+            "toggle menu",
+            "More pricing",
+            "Add category",
+            "Formats",
+            "Font Family",
+            "Font Sizes",
+            "Bullet list",
+            "Numbered list",
+            "Increase indent",
+            "Decrease indent",
+            "Fullscreen",
+            "Undo",
+            "Redo",
+            "Bold",
+            "Italic",
+            "Underline",
+            "Cut",
+            "Copy",
+            "Paste",
+            "Clear formatting",
+            "Insert/edit link",
+            "Remove link",
+            "Insert/edit image",
+            "Insert/edit media",
+            "Table",
+            "Page break",
+            "Text color",
+            "Background color",
+            "Source code",
+            "Add from URL",
+            "Upload Images",
+            "Show Advanced Pricing",
+            "Edit inventory",
+            "Add Variant Option",
+            "Add Modifier Option",
+            "+ Add Custom Fields",
+            "Reset",
+            "Cancel",
+            "Save",
+            "More Actions"
+          ],
+          "fields": [
+            {
+              "name": "Product Name *",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "SKU",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Product Type",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Default Price * (including tax)",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Brand",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Weight *",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Manufacturer Part Number (MPN)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Product UPC/EAN",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Global Trade Item Number (GTIN)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Bin Picking Number (BPN)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Tax Class",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Search Keywords",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Sort Order",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Template Layout File",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Warranty Information",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "textarea"
+            },
+            {
+              "name": "Availability Text",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Condition",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Weight (KGS) *",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Width (Centimeters)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Height (Centimeters)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Depth (Centimeters)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Fixed Shipping Price",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Minimum Purchase Quantity",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Maximum Purchase Quantity",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Page Title",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Product URL *",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Meta Description",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Object Type",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
+          "name": "Add",
+          "notes": [],
+          "path": "/manage/products/add",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Add product",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add"
+        },
+        {
+          "actions": [
+            "Cancel",
+            "Search"
+          ],
+          "fields": [
+            {
+              "name": "searchQuery",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "letter",
+              "options": [
+                "-- Any Letter --",
+                "0-9",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "brand",
+              "options": [
+                "-- All Brand Names --",
+                "Common Good",
+                "OFS",
+                "Sagaform"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "priceFrom",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "priceTo",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "soldFrom",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "soldTo",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "inventoryFrom",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "inventoryTo",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "visibility",
+              "options": [
+                "No Preference",
+                "Only visible products",
+                "Only invisible products"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "featured",
+              "options": [
+                "No Preference",
+                "Only featured products",
+                "Only non-featured products"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "freeShipping",
+              "options": [
+                "No Preference",
+                "Only free shipping",
+                "Only paid shipping"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "status",
+              "options": [
+                "No Preference",
+                "Products that can be purchased",
+                "Products that can be pre-ordered",
+                "Products that cannot be purchased"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "sortField",
+              "options": [
+                "ID",
+                "SKU",
+                "In Stock",
+                "Product Name",
+                "Price",
+                "Visible"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "sortOrder",
+              "options": [
+                "Ascending Order",
+                "Descending Order"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "name": "Search",
+          "notes": [
+            "7 links inside table rows"
+          ],
+          "path": "/manage/products/search",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Search",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/search"
+        },
+        {
+          "actions": [],
+          "fields": [
+            {
+              "name": "importfile",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "file"
+            },
+            {
+              "name": "Checkbox Multi-choice (radio) Multi-choice (rectangle) Multi-choice (select) Product Pick List Product Pick List with images Swatch",
+              "options": [
+                "Checkbox",
+                "Multi-choice (radio)",
+                "Multi-choice (rectangle)",
+                "Multi-choice (select)",
+                "Product Pick List",
+                "Product Pick List with images",
+                "Swatch"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "FieldSeparator",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "FieldEnclosure",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Import",
+          "notes": [
+            "file input: importfile",
+            "5 links inside table rows"
+          ],
+          "path": "/manage/products/import?step=1",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Import",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/import"
+        },
+        {
+          "actions": [
+            "create a new export template",
+            "Learn more",
+            "View updates",
+            "tutorial",
+            "Export options",
+            "Export preview",
+            "Cancel",
+            "Continue"
+          ],
+          "fields": [
+            {
+              "name": "template",
+              "options": [
+                "Bulk Edit",
+                "Default"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "name": "Export",
+          "notes": [],
+          "path": "/manage/products/export",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Export products",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/export"
+        },
+        {
+          "actions": [
+            "Learn more",
+            "Update now",
+            "Remind me later",
+            "Create a Category"
+          ],
+          "fields": [
+            {
+              "name": "bulk",
+              "options": [
+                "-- Choose an Action --",
+                "Bulk Update Google Product Categories"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "name": "Categories",
+          "notes": [
+            "19 links inside table rows"
+          ],
+          "path": "/manage/products/categories",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Categories",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/categories"
+        },
+        {
+          "actions": [
+            "Shared options",
+            "Shared modifiers",
+            "Learn more",
+            "Add shared option",
+            "Search",
+            "0 of 0"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "search"
+            }
+          ],
+          "name": "Options",
+          "notes": [],
+          "path": "/manage/products/shared-product-options",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Options",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/shared-product-options/variant"
+        },
+        {
+          "actions": [
+            "Learn More",
+            "Enable Product Filters",
+            "Enable Later",
+            "toggle menu",
+            "Save"
+          ],
+          "fields": [
+            {
+              "name": "",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "combobox"
+            },
+            {
+              "name": "Storefront (all categories)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Visible product filters",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Filtering",
+          "notes": [
+            "7 links inside table rows"
+          ],
+          "path": "/manage/products/filters",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Filtering products",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/filters"
+        },
+        {
+          "actions": [
+            "Delete Selected",
+            "Approve Selected",
+            "Disapprove Selected",
+            "Clear filter",
+            "Filter"
+          ],
+          "fields": [
+            {
+              "name": "Filter by Keyword",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Reviews",
+          "notes": [
+            "14 links inside table rows"
+          ],
+          "path": "/manage/products/product-reviews",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Reviews",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/product-reviews"
+        },
+        {
+          "actions": [
+            "Create new",
+            "Support and resources",
+            "Share your feedback",
+            "Continue"
+          ],
+          "fields": [],
+          "name": "Price lists",
+          "notes": [],
+          "path": "/manage/products/pricelists",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Price lists",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/pricelists"
+        },
+        {
+          "actions": [
+            "Add a Brand…",
+            "Delete",
+            "Filter"
+          ],
+          "fields": [
+            {
+              "name": "Filter by Keyword",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "on",
+              "options": null,
+              "required": false,
+              "role": "checkbox",
+              "type": "checkbox"
+            }
+          ],
+          "name": "Brands",
+          "notes": [
+            "5 links inside table rows"
+          ],
+          "path": "/manage/products/brands",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Brands",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/brands"
+        },
+        {
+          "actions": [],
+          "fields": [
+            {
+              "name": "importfile",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "file"
+            },
+            {
+              "name": "FieldSeparator",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "FieldEnclosure",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Import SKUs",
+          "notes": [
+            "file input: importfile",
+            "6 links inside table rows"
+          ],
+          "path": "/manage/products/import-skus?step=1",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Import SKUs",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/import-skus"
+        },
+        {
+          "actions": [
+            "create a new export template",
+            "Learn more",
+            "View updates",
+            "tutorial",
+            "Export options",
+            "Export preview",
+            "Cancel",
+            "Continue"
+          ],
+          "fields": [
+            {
+              "name": "template",
+              "options": [
+                "SKU Inventory Management"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "name": "Export SKUs",
+          "notes": [],
+          "path": "/manage/products/export-skus",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Export SKUs",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/export-skus"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "Store profile Basic information about your business",
+            "Localization Languages and regional settings for your storefronts",
+            "Currencies Currencies customers will see and be charged in at your store",
+            "Payments Payment methods for the currencies you support in your store",
+            "Locations Locations represent the physical places where you stock inventory",
+            "Pick up methods Create and edit in-person pick up methods for online orders.",
+            "Shipping Store's origin address, shipping zones, and shipping services",
+            "Tax Your own tax rules and recommended services",
+            "Display Settings related to displaying products, categories, control panel etc.",
+            "Share Social sharing settings on product pages and blog posts",
+            "URL structure Product, category and web pages URL settings",
+            "Search NEW Default product sort, default content sort, search logic",
+            "Security & Privacy Security & privacy settings for storefront and control panel",
+            "Miscellaneous Email settings, advanced store settings, order settings, throttler",
+            "Returns Products return rules",
+            "Statuses Order statuses and order status descriptions",
+            "Inventory What shoppers will see when a product is out of stock, etc.",
+            "Gift wrapping Name your gift wrapping option, set a price, etc.",
+            "Comments Shoppers comments about products",
+            "Promotions and coupons Promotion calculation rules and coupon limits",
+            "Domain name Buy a new domain or add an existing one",
+            "Email & DNS records Manage your domain, subdomain, and email records",
+            "SSL certificates Encrypting Internet traffic and verifying server identity",
+            "Accounting Connecting accounting software",
+            "Checkout Features that minimize friction and smooth process of checkout",
+            "Account sign up form List of form fields for signup, addresses on checkout etc.",
+            "Export templates Orders, customers and products export settings",
+            "Store logs System logs and staff action logs rules",
+            "File access (WebDAV) Application that allows uploading files to store's server",
+            "Users Providing access to the administration area of your store",
+            "Storefront API Playground API queries examples and additional information",
+            "Storefront API tokens View and revoke tokens used to access the Storefront API",
+            "MCP NEW Enable and configure Model Context Protocol endpoints for AI agents"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Settings",
+          "notes": [],
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Products"
+    },
+    {
+      "file": "docs/features/settings.md",
+      "pages": [
+        {
+          "actions": [
+            "Store profile Basic information about your business",
+            "Localization Languages and regional settings for your storefronts",
+            "Currencies Currencies customers will see and be charged in at your store",
+            "Payments Payment methods for the currencies you support in your store",
+            "Locations Locations represent the physical places where you stock inventory",
+            "Pick up methods Create and edit in-person pick up methods for online orders.",
+            "Shipping Store's origin address, shipping zones, and shipping services",
+            "Tax Your own tax rules and recommended services",
+            "Display Settings related to displaying products, categories, control panel etc.",
+            "Share Social sharing settings on product pages and blog posts",
+            "URL structure Product, category and web pages URL settings",
+            "Search NEW Default product sort, default content sort, search logic",
+            "Security & Privacy Security & privacy settings for storefront and control panel",
+            "Miscellaneous Email settings, advanced store settings, order settings, throttler",
+            "Returns Products return rules",
+            "Statuses Order statuses and order status descriptions",
+            "Inventory What shoppers will see when a product is out of stock, etc.",
+            "Gift wrapping Name your gift wrapping option, set a price, etc.",
+            "Comments Shoppers comments about products",
+            "Promotions and coupons Promotion calculation rules and coupon limits",
+            "Domain name Buy a new domain or add an existing one",
+            "Email & DNS records Manage your domain, subdomain, and email records",
+            "SSL certificates Encrypting Internet traffic and verifying server identity",
+            "Accounting Connecting accounting software",
+            "Checkout Features that minimize friction and smooth process of checkout",
+            "Account sign up form List of form fields for signup, addresses on checkout etc.",
+            "Export templates Orders, customers and products export settings",
+            "Store logs System logs and staff action logs rules",
+            "File access (WebDAV) Application that allows uploading files to store's server",
+            "Users Providing access to the administration area of your store",
+            "Storefront API Playground API queries examples and additional information",
+            "Storefront API tokens View and revoke tokens used to access the Storefront API",
+            "MCP NEW Enable and configure Model Context Protocol endpoints for AI agents"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Settings",
+          "notes": [],
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Store profile Basic information about your business",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/store-profile-ui",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Store profile",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/store-profile-ui"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Localization Languages and regional settings for your storef",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/localization-settings-ui",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Localization",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/localization-settings-ui"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Currencies Currencies customers will see and be charged in a",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/ng-currencies",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Currencies",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/ng-currencies"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Payments Payment methods for the currencies you support in y",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/payments-settings-ui",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Payment methods",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/payments-settings-ui"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Locations Locations represent the physical places where you",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/inventory-locations-app",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Locations",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/inventory-locations-app"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Pick up methods Create and edit in-person pick up methods fo",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/pickup-methods",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Pick up in-store",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/pickup-methods"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Shipping Store's origin address, shipping zones, and shippin",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/ng-shipping-manager",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Shipping",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/ng-shipping-manager"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Tax Your own tax rules and recommended services",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/tax",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Tax Add tax service",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/tax/configured-providers"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Statuses Order statuses and order status descriptions",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/ng-order-statuses",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Order Statuses",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/ng-order-statuses"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Inventory What shoppers will see when a product is out of st",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/inventory-settings-ui",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Inventory",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/inventory-settings-ui"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Promotions and coupons Promotion calculation rules and coupo",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/promotions-settings-ui",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Promotions and coupons",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/promotions-settings-ui"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "301 Redirects 301 redirect tells search engines that a page",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/redirects?page&limit&sort&direction",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Redirects",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/redirects"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Data solutions Web analytics, data warehouses, business inte",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/data-solutions-ui",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Data solutions",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/data-solutions-ui"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Store-level API accounts Create specific permissions for som",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/api-accounts-ui",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Store-level API accounts",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/api-accounts-ui"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Storefront API tokens View and revoke tokens used to access",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/api-accounts-ui/storefront-tokens",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "Storefront API tokens",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/api-accounts-ui/storefront-tokens"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "MCP NEW Enable and configure Model Context Protocol endpoint",
+          "notes": [
+            "embedded app page: open it from its section page, not directly"
+          ],
+          "path": "/manage/microapps/ai-labs-ui/mcp-settings",
+          "status": "[WIP]",
+          "tables": 0,
+          "title": "MCP",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/ai-labs-ui/mcp-settings"
+        }
+      ],
+      "section": "Settings"
+    },
+    {
+      "file": "docs/features/storefront.md",
+      "pages": [
+        {
+          "actions": [
+            "Browse marketplace",
+            "Play the video",
+            "Enable Makeswift",
+            "Dismiss Makeswift banner",
+            "Current badge help",
+            "Update theme",
+            "Support",
+            "Edit in Page Builder",
+            "Advanced",
+            "toggle menu",
+            "Upload theme",
+            "View details for Cornerstone",
+            "Cornerstone",
+            "Update available badge help",
+            "Apply theme",
+            "Preview Samras Fashion",
+            "View details for Samras Fashion",
+            "Preview PartsWarehouse Classic",
+            "View details for PartsWarehouse Classic",
+            "Preview Dinosaur Woman",
+            "View details for Dinosaur Woman",
+            "View more themes in the marketplace"
+          ],
+          "fields": [
+            {
+              "name": "Search your themes",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "search"
+            },
+            {
+              "name": "Sort themes",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
+          "name": "Themes",
+          "notes": [],
+          "path": "/manage/storefront-manager/my-themes",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Themes",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/my-themes"
+        },
+        {
+          "actions": [
+            "Themes",
+            "toggle menu",
+            "Price",
+            "Industry",
+            "Preview Samras Fashion",
+            "View details for Samras Fashion",
+            "Preview PartsWarehouse Classic",
+            "View details for PartsWarehouse Classic",
+            "Preview Dinosaur Woman",
+            "View details for Dinosaur Woman",
+            "Preview Austin Light",
+            "View details for Austin Light",
+            "Preview Halo Electronics",
+            "View details for Halo Electronics",
+            "Preview Supermarket Modern",
+            "View details for Supermarket Modern",
+            "Preview Cavio Natural",
+            "View details for Cavio Natural",
+            "Preview Vibrante Electronics",
+            "View details for Vibrante Electronics",
+            "Preview Halo One Tactical",
+            "View details for Halo One Tactical",
+            "Preview Cavio Active",
+            "View details for Cavio Active",
+            "Preview Austin Vogue",
+            "View details for Austin Vogue",
+            "Preview Nimo Decor",
+            "View details for Nimo Decor",
+            "Preview Samras Jewelry",
+            "View details for Samras Jewelry",
+            "Preview Cavio Parts",
+            "View details for Cavio Parts",
+            "Preview Viva Groceries",
+            "View details for Viva Groceries",
+            "Preview Spark Automotive",
+            "View details for Spark Automotive",
+            "Preview Eyeva Laptops",
+            "View details for Eyeva Laptops",
+            "Preview Vibrante Toys",
+            "View details for Vibrante Toys",
+            "Preview Austin Night",
+            "View details for Austin Night",
+            "Preview PartsWarehouse Champion",
+            "View details for PartsWarehouse Champion",
+            "Preview Samras Furniture",
+            "View details for Samras Furniture",
+            "Preview Spark Tools",
+            "View details for Spark Tools",
+            "Preview PartsWarehouse Dark",
+            "View details for PartsWarehouse Dark",
+            "Preview Supermarket Yellow",
+            "View details for Supermarket Yellow",
+            "Previous page",
+            "Page 2",
+            "Page 3",
+            "Page 4",
+            "Page 10",
+            "Next page"
+          ],
+          "fields": [
+            {
+              "name": "Sort",
+              "options": null,
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
+          "name": "Themes marketplace",
+          "notes": [],
+          "path": "/manage/marketplace/themes",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Theme marketplace",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/themes"
+        },
+        {
+          "actions": [
+            "Launch Page Builder",
+            "Replace image",
+            "Cancel",
+            "Save"
+          ],
+          "fields": [
+            {
+              "name": "Font size",
+              "options": [
+                "14",
+                "16",
+                "18",
+                "20",
+                "22",
+                "24",
+                "26",
+                "28",
+                "30",
+                "32",
+                "34",
+                "36"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Font Color",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Akshat's Store",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "textarea"
+            }
+          ],
+          "name": "Logo",
+          "notes": [],
+          "path": "/manage/storefront-manager/logo",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Logo Options",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/logo"
+        },
+        {
+          "actions": [
+            "Learn more about using the Carousel builder",
+            "Browse",
+            "Why does this preview look different to my storefront?",
+            "Alt Text",
+            "Cancel",
+            "Save"
+          ],
+          "fields": [
+            {
+              "name": "Heading",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Text",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Button Text",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Link",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Swap Every (required)",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Home page carousel",
+          "notes": [],
+          "path": "/manage/storefront-manager/carousel",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "THE TASK LAMP",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/carousel"
+        },
+        {
+          "actions": [
+            "Learn more",
+            "Can't see the icons?",
+            "Cancel",
+            "Save"
+          ],
+          "fields": [
+            {
+              "name": "Paste link...",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Social media links",
+          "notes": [],
+          "path": "/manage/storefront-manager/social",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Social media links",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/social"
+        },
+        {
+          "actions": [
+            "Learn More",
+            "Create a script",
+            "Advanced Settings > Data Solutions"
+          ],
+          "fields": [],
+          "name": "Script manager",
+          "notes": [],
+          "path": "/manage/script-manager",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Script Manager",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/script-manager"
+        },
+        {
+          "actions": [
+            "Create a Web Page"
+          ],
+          "fields": [],
+          "name": "Web pages",
+          "notes": [
+            "44 links inside table rows"
+          ],
+          "path": "/manage/content/pages",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "View Web Pages",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/pages"
+        },
+        {
+          "actions": [
+            "View blog",
+            "Published",
+            "Draft",
+            "View 10"
+          ],
+          "fields": [],
+          "name": "Blog",
+          "notes": [
+            "2 links inside table rows"
+          ],
+          "path": "/manage/content/blog",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Blog",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/blog"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Image manager",
+          "notes": [
+            "2 links inside table rows",
+            "no controls resolved: the page may be an empty list or image-only"
+          ],
+          "path": "/manage/content/image-manager",
+          "status": "[Todo]",
+          "tables": 0,
+          "title": "Image manager",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/image-manager"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "name": "Gift certificate templates",
+          "notes": [
+            "no controls resolved: the page may be an empty list or image-only"
+          ],
+          "path": "/manage/storefront-manager/gift-certificates",
+          "status": "[Todo]",
+          "tables": 0,
+          "title": "Gift certificate templates",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/gift-certificates"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "Store profile Basic information about your business",
+            "Localization Languages and regional settings for your storefronts",
+            "Currencies Currencies customers will see and be charged in at your store",
+            "Payments Payment methods for the currencies you support in your store",
+            "Locations Locations represent the physical places where you stock inventory",
+            "Pick up methods Create and edit in-person pick up methods for online orders.",
+            "Shipping Store's origin address, shipping zones, and shipping services",
+            "Tax Your own tax rules and recommended services",
+            "Display Settings related to displaying products, categories, control panel etc.",
+            "Share Social sharing settings on product pages and blog posts",
+            "URL structure Product, category and web pages URL settings",
+            "Search NEW Default product sort, default content sort, search logic",
+            "Security & Privacy Security & privacy settings for storefront and control panel",
+            "Miscellaneous Email settings, advanced store settings, order settings, throttler",
+            "Returns Products return rules",
+            "Statuses Order statuses and order status descriptions",
+            "Inventory What shoppers will see when a product is out of stock, etc.",
+            "Gift wrapping Name your gift wrapping option, set a price, etc.",
+            "Comments Shoppers comments about products",
+            "Promotions and coupons Promotion calculation rules and coupon limits",
+            "Domain name Buy a new domain or add an existing one",
+            "Email & DNS records Manage your domain, subdomain, and email records",
+            "SSL certificates Encrypting Internet traffic and verifying server identity",
+            "Accounting Connecting accounting software",
+            "Checkout Features that minimize friction and smooth process of checkout",
+            "Account sign up form List of form fields for signup, addresses on checkout etc.",
+            "Export templates Orders, customers and products export settings",
+            "Store logs System logs and staff action logs rules",
+            "File access (WebDAV) Application that allows uploading files to store's server",
+            "Users Providing access to the administration area of your store",
+            "Storefront API Playground API queries examples and additional information",
+            "Storefront API tokens View and revoke tokens used to access the Storefront API",
+            "MCP NEW Enable and configure Model Context Protocol endpoints for AI agents"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "name": "Settings",
+          "notes": [],
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Storefront"
+    }
+  ],
+  "supported": 78
+}

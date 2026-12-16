@@ -147,6 +147,18 @@ cargo build --release            # the map is embedded in the binary
 reference, written from public documentation and from what the UI shows for an
 account.
 
+## Documentation
+
+- [docs/features/](docs/features/README.md): every control panel page, what it
+  offers, and whether the driver can act on it today
+- [docs/operations/](docs/operations/README.md): task recipes with the exact
+  tool calls
+- [docs/architecture.md](docs/architecture.md): browser, frames, input, waiting
+- [docs/audit-and-reports.md](docs/audit-and-reports.md): the audit line, both
+  reports, the network map, the video
+- [docs/maintaining.md](docs/maintaining.md): refreshing the map, the inventory
+  and the changelog
+
 ## Safety
 
 - The tool cannot sign in. You sign in once, in a window it opens.

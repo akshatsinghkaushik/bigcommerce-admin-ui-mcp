@@ -1,0 +1,550 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-14",
+      "title": "PayPal orders from BigCommerce Payments have a new payment method name"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Translations Admin GraphQL API supports store settings"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Variants with the same option values are now rejected"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Shipping Methods API rejects enabled methods for disconnected carriers"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "App submissions will require a complete listing"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Gift Certificates API rejects values that are too long"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Our docs have moved to a new platform"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Docs MCP and OpenAPI spec URLs are changing"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "HTTPS webhook updates no longer remove custom headers"
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Composable Core course labs now use Next.js 16.4"
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Store Management MCP is now in early access for all stores"
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Get started cards open Makeswift when Makeswift is on"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "B2B Edition transactional email translations require the new Buyer Portal"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "The changelog now publishes a weekly roll-up"
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Gadget removed from the Developer Portal"
+    },
+    {
+      "date": "2026-11-09",
+      "title": "GraphQL Storefront API: company addresses filter adds searchTerm and deprecates searchQuery"
+    },
+    {
+      "date": "2026-11-04",
+      "title": "Orders V2: set external\\_id when you create an order"
+    },
+    {
+      "date": "2026-11-03",
+      "title": "Update a Quote: archive response link works again"
+    },
+    {
+      "date": "2026-11-02",
+      "title": "App Marketplace approval requirements, publishing guide, and testing guide"
+    },
+    {
+      "date": "2026-10-30",
+      "title": "B2B GraphQL: `quoteUpdate` accepts a quote `uuid`"
+    },
+    {
+      "date": "2026-10-29",
+      "title": "BigCommerce Payments order summary no longer counts shipping tax twice"
+    },
+    {
+      "date": "2026-10-28",
+      "title": "Save stays disabled until you change a company address"
+    },
+    {
+      "date": "2026-10-27",
+      "title": "B2B Edition shopping list queries return totals and full item details"
+    },
+    {
+      "date": "2026-10-26",
+      "title": "BigCommerce Payments card decline message"
+    },
+    {
+      "date": "2026-10-23",
+      "title": "BigCommerce Payments card payments stay off when you turn them off"
+    },
+    {
+      "date": "2026-10-22",
+      "title": "Archived states hidden from B2B Edition country state lists"
+    },
+    {
+      "date": "2026-10-21",
+      "title": "B2B address book fields are no longer alpha in Storefront GraphQL"
+    },
+    {
+      "date": "2026-10-20",
+      "title": "Stored instruments manifest and payments service URL in the GraphQL Storefront API"
+    },
+    {
+      "date": "2026-10-19",
+      "title": "Checkout no longer returns an error for a malformed cart ID"
+    },
+    {
+      "date": "2026-10-16",
+      "title": "Atomic storefront session rotation"
+    },
+    {
+      "date": "2026-10-15",
+      "title": "Choose which card brands Apple Pay accepts with Adyen"
+    },
+    {
+      "date": "2026-10-14",
+      "title": "Braintree Pay by bank now reaches the right Braintree account"
+    },
+    {
+      "date": "2026-10-13",
+      "title": "Backorder filters and sorting for List Products"
+    },
+    {
+      "date": "2026-10-12",
+      "title": "Cascading price lists are now generally available"
+    },
+    {
+      "date": "2026-10-10",
+      "title": "More reliable B2B login on Catalyst storefronts"
+    },
+    {
+      "date": "2026-10-09",
+      "title": "Affirm orders with many products are no longer stuck in Incomplete status"
+    },
+    {
+      "date": "2026-10-08",
+      "title": "B2B Buyer Portal Updates"
+    },
+    {
+      "date": "2026-10-07",
+      "title": "Japanese prefecture names now use English spelling"
+    },
+    {
+      "date": "2026-10-06",
+      "title": "B2B GraphQL company user management error handling fixes"
+    },
+    {
+      "date": "2026-10-05",
+      "title": "Control Panel users can use metafield and EventBridge GraphQL fields with store permissions"
+    },
+    {
+      "date": "2026-10-02",
+      "title": "Braintree transaction history now reports unsettled refund fallbacks as voids"
+    },
+    {
+      "date": "2026-10-01",
+      "title": "B2B Edition API reference corrections"
+    },
+    {
+      "date": "2026-09-30",
+      "title": "Custom quote templates"
+    },
+    {
+      "date": "2026-09-29",
+      "title": "API reference corrections across twenty specs"
+    },
+    {
+      "date": "2026-09-28",
+      "title": "B2B Edition quote table settings available on ordered quotes"
+    },
+    {
+      "date": "2026-09-25",
+      "title": "B3 containers reference for B2B Edition for Stencil"
+    },
+    {
+      "date": "2026-09-24",
+      "title": "Backorder messages now refresh when editing a quote's quantity in Merchant Dashboard"
+    },
+    {
+      "date": "2026-09-23",
+      "title": "New Catalog Enrichment section"
+    },
+    {
+      "date": "2026-09-22",
+      "title": "Complete Checkout Settings reference"
+    },
+    {
+      "date": "2026-09-21",
+      "title": "Catalyst 1.12.1"
+    },
+    {
+      "date": "2026-09-18",
+      "title": "Fixed missing variants for products without a channel assignment"
+    },
+    {
+      "date": "2026-09-17",
+      "title": "Filter wallet shipping options in custom checkouts"
+    },
+    {
+      "date": "2026-09-16",
+      "title": "Catalyst 1.12.0"
+    },
+    {
+      "date": "2026-09-15",
+      "title": "Catalog CSV import rejects files with invalid header encoding"
+    },
+    {
+      "date": "2026-09-14",
+      "title": "B2B order data in the Storefront GraphQL API"
+    },
+    {
+      "date": "2026-09-11",
+      "title": "Catalyst 1.11.1"
+    },
+    {
+      "date": "2026-09-10",
+      "title": "Ascending order ID sorting for customer orders in the GraphQL Storefront API"
+    },
+    {
+      "date": "2026-09-09",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-09-08",
+      "title": "Stencil CLI 10.0.0"
+    },
+    {
+      "date": "2026-09-07",
+      "title": "Translate transactional email templates"
+    },
+    {
+      "date": "2026-09-04",
+      "title": "Cart option labels follow the cart's locale on Stencil storefronts"
+    },
+    {
+      "date": "2026-09-02",
+      "title": "Checkout theme files are now documented for headless channels"
+    },
+    {
+      "date": "2026-09-01",
+      "title": "Backorder messaging is now generally available"
+    },
+    {
+      "date": "2026-08-31",
+      "title": "Catalyst 1.10.1"
+    },
+    {
+      "date": "2026-08-27",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-08-26",
+      "title": "Catalyst upgrade keeps dependency versions current"
+    },
+    {
+      "date": "2026-08-25",
+      "title": "Absolute breadcrumb URLs on Stencil order pages"
+    },
+    {
+      "date": "2026-08-24",
+      "title": "Corrected B2B quote webhook payload example"
+    },
+    {
+      "date": "2026-08-20",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-08-19",
+      "title": "Customer Segmentation API reference corrections"
+    },
+    {
+      "date": "2026-08-18",
+      "title": "B2B Buyer Portal static string translation and language selector"
+    },
+    {
+      "date": "2026-08-14",
+      "title": "Troubleshooting guide for Catalyst session sync"
+    },
+    {
+      "date": "2026-08-11",
+      "title": "Create Complex Rule now documents conditions as required"
+    },
+    {
+      "date": "2026-08-10",
+      "title": "Complex rule condition schema clarifies nullable variant\\_id"
+    },
+    {
+      "date": "2026-08-09",
+      "title": "Catalyst Core Updates"
+    },
+    {
+      "date": "2026-08-07",
+      "title": "Category URL translations documentation"
+    },
+    {
+      "date": "2026-08-05",
+      "title": "Brand URL translations"
+    },
+    {
+      "date": "2026-08-04",
+      "title": "B2B Edition payment method support documentation"
+    },
+    {
+      "date": "2026-08-03",
+      "title": "Stripe Adaptive Pricing in custom checkouts"
+    },
+    {
+      "date": "2026-07-31",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-07-30",
+      "title": "OpenAPI specification downloads"
+    },
+    {
+      "date": "2026-07-29",
+      "title": "Catalyst Core: Multi-Language Lesson Update"
+    },
+    {
+      "date": "2026-07-28",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-07-27",
+      "title": "Delete Customer Metafields (batch) request body documented"
+    },
+    {
+      "date": "2026-07-24",
+      "title": "Paginate `catalyst logs query` results with cursors"
+    },
+    {
+      "date": "2026-07-23",
+      "title": "Cornerstone 6.21.0"
+    },
+    {
+      "date": "2026-07-21",
+      "title": "Filter webhook events with data filters"
+    },
+    {
+      "date": "2026-07-20",
+      "title": "App Extensions scope and automatic deletion on uninstall"
+    },
+    {
+      "date": "2026-07-17",
+      "title": "Catalyst 1.9.0"
+    },
+    {
+      "date": "2026-07-16",
+      "title": "Catalyst CLI 1.1.0"
+    },
+    {
+      "date": "2026-07-15",
+      "title": "New marketing and marketplace platforms for the Channels API"
+    },
+    {
+      "date": "2026-07-14",
+      "title": "Carts API documents the is\\_custom\\_price line item field"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-07-12",
+      "title": "Storefront Foundations course adds Makeswift coverage"
+    },
+    {
+      "date": "2026-07-10",
+      "title": "Cascading price lists now in open beta"
+    },
+    {
+      "date": "2026-07-08",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-07-07",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-07-06",
+      "title": "Cornerstone 6.20.0"
+    },
+    {
+      "date": "2026-07-01",
+      "title": "Catalyst CLI 1.0.0 and Native Hosting closed beta"
+    },
+    {
+      "date": "2026-06-29",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-06-28",
+      "title": "Query historical logs with `catalyst logs query`"
+    },
+    {
+      "date": "2026-06-26",
+      "title": "Catalyst 1.8.0 and create-catalyst 1.1.0"
+    },
+    {
+      "date": "2026-06-25",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-06-24",
+      "title": "Carts API: documented overridable fields for line items"
+    },
+    {
+      "date": "2026-06-23",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-06-17",
+      "title": "Connect our docs to your AI agent"
+    },
+    {
+      "date": "2026-06-16",
+      "title": "Carts API: custom items don't support images"
+    },
+    {
+      "date": "2026-06-12",
+      "title": "GraphQL Storefront private token example: added missing `scopes` field"
+    },
+    {
+      "date": "2026-06-10",
+      "title": "Quickly jump between BigCommerce, Makeswift, and Feedonomics docs"
+    },
+    {
+      "date": "2026-06-08",
+      "title": "GraphQL for B2B course authentication updates"
+    },
+    {
+      "date": "2026-06-04",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-06-03",
+      "title": "Catalyst Core Updates: Private Tokens and the GraphQL Proxy"
+    },
+    {
+      "date": "2026-05-29",
+      "title": "B2B Core course GraphQL lesson streamlined"
+    },
+    {
+      "date": "2026-05-27",
+      "title": "Price Lists Records API: complete error reporting on batch create conflicts"
+    },
+    {
+      "date": "2026-05-22",
+      "title": "API Explorer now returns JSON for v2 REST endpoints"
+    },
+    {
+      "date": "2026-05-20",
+      "title": "Stencil language selector implementation guide"
+    },
+    {
+      "date": "2026-05-19",
+      "title": "API Explorer now renders your store's hash as a path parameter"
+    },
+    {
+      "date": "2026-05-18",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-05-12",
+      "title": "B2B sales rep company authorization"
+    },
+    {
+      "date": "2026-05-08",
+      "title": "B2B Storefront — `uuid` query parameter for Get Quote Details"
+    },
+    {
+      "date": "2026-05-07",
+      "title": "Archive a B2B quote via the API"
+    },
+    {
+      "date": "2026-05-01",
+      "title": "Storefront Foundations Course Updates: Catalyst 1.6.3 and Next.js 16"
+    },
+    {
+      "date": "2026-04-28",
+      "title": "GraphQL Storefront API Course Updates: Private Token"
+    },
+    {
+      "date": "2026-04-24",
+      "title": "Composable Core Updates: Private Token"
+    },
+    {
+      "date": "2026-04-23",
+      "title": "GraphQL Schema Updates"
+    },
+    {
+      "date": "2026-04-14",
+      "title": "Cornerstone 6.19.1"
+    },
+    {
+      "date": "2026-04-13",
+      "title": "Welcome to the New BigCommerce Developer Docs"
+    },
+    {
+      "date": "2026-03-25",
+      "title": "Payment Method Translations (Beta)"
+    },
+    {
+      "date": "2026-03-24",
+      "title": "Infrastructure Hosting API (Alpha)"
+    },
+    {
+      "date": "2026-03-20",
+      "title": "B2B Core Updates"
+    },
+    {
+      "date": "2026-03-19",
+      "title": "B2B Edition Webhooks — Phase 2"
+    },
+    {
+      "date": "2026-03-16",
+      "title": "Catalyst 1.6.0"
+    },
+    {
+      "date": "2026-03-13",
+      "title": "B2B Buyer Portal Updates"
+    },
+    {
+      "date": "2026-03-12",
+      "title": "Catalyst Deployment Restructure and Native Hosting"
+    },
+    {
+      "date": "2026-01-09",
+      "title": "Major Updates"
+    },
+    {
+      "date": "2026-01-06",
+      "title": "Catalyst v1.4 is live"
+    }
+  ],
+  "fetchedAt": "2026-12-16T05:44:21Z",
+  "source": "https://docs.bigcommerce.com/changelog.md"
+}

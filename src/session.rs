@@ -26,6 +26,7 @@ pub struct Event {
     pub url: String,
     pub summary: Option<String>,
     pub error: Option<String>,
+    pub network: Vec<Value>,
 }
 
 pub struct Session {
@@ -109,6 +110,7 @@ impl Session {
             "summary": ev.summary,
             "screenshot": shot,
             "error": ev.error,
+            "network": ev.network,
         });
         append_line(&self.dir.join("audit.jsonl"), &line.to_string())
     }
@@ -241,6 +243,35 @@ impl Session {
                     .unwrap_or_default(),
             ));
         }
+        let mut net_rows = String::new();
+        let mut calls = 0;
+        for l in &lines {
+            let seq = l.get("seq").and_then(Value::as_u64).unwrap_or(0);
+            let action = l.get("summary").and_then(Value::as_str).unwrap_or("");
+            for c in l.get("network").and_then(Value::as_array).cloned().unwrap_or_default() {
+                calls += 1;
+                net_rows.push_str(&format!(
+                    r#"<tr><td class="n">{seq}</td><td>{action}</td><td class="a">{method}</td><td class="p">{path}</td><td class="n">{status}</td><td class="n">{ms}ms</td></tr>
+"#,
+                    seq = seq,
+                    action = esc(action),
+                    method = esc(c.get("method").and_then(Value::as_str).unwrap_or("")),
+                    path = esc(c.get("path").and_then(Value::as_str).unwrap_or("")),
+                    status = c.get("status").and_then(Value::as_u64).unwrap_or(0),
+                    ms = c.get("ms").and_then(Value::as_u64).unwrap_or(0),
+                ));
+            }
+        }
+        let network_block = if calls == 0 {
+            r#"<section><h2>Network</h2><p class="muted">No calls recorded for this run.</p></section>"#.to_string()
+        } else {
+            format!(
+                r#"<section><h2>Network</h2><p class="muted">{calls} calls, assets and telemetry excluded.</p>
+<table><thead><tr><th>#</th><th>Action</th><th>Method</th><th>Path</th><th>Status</th><th>Time</th></tr></thead>
+<tbody>
+{net_rows}</tbody></table></section>"#
+            )
+        };
         let video_block = if video {
             r#"<video src="video.mp4" controls preload="metadata"></video>"#.to_string()
         } else {
@@ -298,6 +329,7 @@ p.muted{{color:var(--mut);font-size:.85rem}}
 <tbody>
 {rows}</tbody></table>
 </section>
+{network_block}
 </main></body></html>
 "#,
             run = esc(&self.dir.file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()),
@@ -308,6 +340,7 @@ p.muted{{color:var(--mut);font-size:.85rem}}
             failed = failed,
             video_block = video_block,
             rows = rows,
+            network_block = network_block,
         );
         let file = self.dir.join("report.html");
         fs::write(&file, html)?;
@@ -380,6 +413,47 @@ p.muted{{color:var(--mut);font-size:.85rem}}
                 ));
             }
         }
+        let with_calls: Vec<&Value> = lines
+            .iter()
+            .filter(|l| l.get("network").and_then(Value::as_array).map(|a| !a.is_empty()).unwrap_or(false))
+            .collect();
+        if !with_calls.is_empty() {
+            out.push_str("\n## Network\n\n```mermaid\nsequenceDiagram\n    participant A as Agent\n    participant B as Browser\n    participant S as Server\n");
+            let mut drawn = 0;
+            for l in &with_calls {
+                if drawn >= 40 {
+                    break;
+                }
+                let action = l
+                    .get("summary")
+                    .and_then(Value::as_str)
+                    .or_else(|| l.get("label").and_then(Value::as_str))
+                    .unwrap_or("");
+                out.push_str(&format!("    A->>B: {}\n", mermaid_text(action)));
+                for c in l.get("network").and_then(Value::as_array).cloned().unwrap_or_default() {
+                    let method = c.get("method").and_then(Value::as_str).unwrap_or("");
+                    let path = c.get("path").and_then(Value::as_str).unwrap_or("");
+                    let status = c.get("status").and_then(Value::as_u64).unwrap_or(0);
+                    out.push_str(&format!("    B->>S: {} {}\n    S-->>B: {}\n", method, mermaid_text(path), status));
+                    drawn += 2;
+                }
+            }
+            out.push_str("```\n");
+            out.push_str("\n| # | action | method | path | status | ms |\n|---|---|---|---|---|---|\n");
+            for l in &with_calls {
+                for c in l.get("network").and_then(Value::as_array).cloned().unwrap_or_default() {
+                    out.push_str(&format!(
+                        "| {} | {} | {} | {} | {} | {} |\n",
+                        l.get("seq").and_then(Value::as_u64).unwrap_or(0),
+                        cell(l.get("summary").and_then(Value::as_str).unwrap_or("")),
+                        cell(c.get("method").and_then(Value::as_str).unwrap_or("")),
+                        cell(c.get("path").and_then(Value::as_str).unwrap_or("")),
+                        c.get("status").and_then(Value::as_u64).unwrap_or(0),
+                        c.get("ms").and_then(Value::as_u64).unwrap_or(0)
+                    ));
+                }
+            }
+        }
         out.push_str("\n## Record\n\n```json\n");
         let record = json!({
             "store": store,
@@ -398,6 +472,7 @@ p.muted{{color:var(--mut);font-size:.85rem}}
                 "summary": l.get("summary"),
                 "error": l.get("error"),
                 "screenshot": l.get("screenshot"),
+                "network": l.get("network"),
             })).collect::<Vec<_>>(),
         });
         out.push_str(&serde_json::to_string_pretty(&record).unwrap_or_default());
@@ -534,6 +609,16 @@ fn civil_from_days(z: i64) -> (i64, u32, u32) {
     (if m <= 2 { y + 1 } else { y }, m, d)
 }
 
+/// Mermaid labels: a colon or a newline would end the statement early.
+fn mermaid_text(s: &str) -> String {
+    s.replace(':', " ")
+        .replace('\n', " ")
+        .replace('|', "/")
+        .chars()
+        .take(60)
+        .collect()
+}
+
 /// Markdown table cell: pipes and newlines would break the table.
 fn cell(s: &str) -> String {
     s.replace('|', "\\|").replace('\n', " ")
@@ -629,6 +714,7 @@ mod tests {
             url: "https://store.test/manage/products".to_string(),
             summary: Some(format!("{tool} ran")),
             error: error.map(str::to_string),
+            network: Vec::new(),
         }
     }
 
@@ -648,6 +734,31 @@ mod tests {
         assert_eq!(record["failed"], 1);
         assert_eq!(record["steps"][1]["ok"], false);
         let _ = fs::remove_dir_all(&s.dir);
+    }
+
+    #[test]
+    fn network_calls_become_a_sequence_and_a_table() {
+        let mut s = Session::create("test-net").expect("session");
+        let mut ev = test_event("goto", true, None);
+        ev.summary = Some("went to products".to_string());
+        ev.network = vec![
+            json!({ "method": "GET", "path": "/manage/products", "status": 200, "ms": 120, "kind": "Document" }),
+            json!({ "method": "POST", "path": "/admin/index.php?ToDo=save", "status": 201, "ms": 40, "kind": "XHR" }),
+        ];
+        s.event(ev, None).expect("event");
+        let md = s.markdown("https://store.test", false);
+        assert!(md.contains("```mermaid"), "{md}");
+        assert!(md.contains("B->>S: GET /manage/products"));
+        assert!(md.contains("| 1 | went to products | POST | /admin/index.php?ToDo=save | 201 | 40 |"), "{md}");
+        let block = md.split("```json\n").nth(1).expect("json block");
+        let record: Value = serde_json::from_str(block.split("\n```").next().unwrap()).expect("parses");
+        assert_eq!(record["steps"][0]["network"][0]["status"], 200);
+        let _ = fs::remove_dir_all(&s.dir);
+    }
+
+    #[test]
+    fn mermaid_labels_do_not_break_the_statement() {
+        assert_eq!(mermaid_text("click: Save | now"), "click  Save / now");
     }
 
     #[test]

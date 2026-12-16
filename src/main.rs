@@ -3,8 +3,11 @@
 //! is crawled and how the driver is exercised by hand.
 
 mod browser;
+mod changelog;
 mod config;
 mod error;
+mod inventory;
+mod paths;
 mod mcp;
 mod ops;
 mod probe;
@@ -73,7 +76,9 @@ fn usage() {
          session [status|start|stop|log|list]\n  \
          nav [query]               control panel map\n  \
          access [role]             role access matrix\n  \
-         crawl                     rebuild knowledge/navmap.json from the side navigation\n",
+         crawl                     rebuild knowledge/navmap.json from the side navigation\n  \
+         inventory [--out docs]    walk every route and write docs/features/*.md\n  \
+         changelog [--update]      what changed on docs.bigcommerce.com since last run\n",
         env!("CARGO_PKG_VERSION")
     );
 }
@@ -221,6 +226,14 @@ fn cli(cmd: &str, rest: &[String]) -> Result<i32> {
         "nav" => ops.nav(flag("query").or_else(|| positional.first().map(String::as_str)))?,
         "access" => ops.access(positional.first().map(String::as_str)),
         "crawl" => crawl(&mut ops, positional.first().map(String::as_str))?,
+        "changelog" => {
+            let out = flag("out").unwrap_or("docs");
+            changelog::run(std::path::Path::new(out), flags.contains_key("update"))?
+        }
+        "inventory" => {
+            let out = flag("out").unwrap_or("docs");
+            inventory::build(&mut ops, std::path::Path::new(out))?
+        }
         other => {
             return Err(error::AppError::new("unknown_command", format!("unknown command {other}. Try --help.")))
         }
@@ -447,7 +460,7 @@ fn page_from(name: &str, href: &str) -> Option<Value> {
     // Card links read "Store profile Basic information about your store"; keep
     // enough of it to recognise, not the whole paragraph.
     let label: String = name.chars().take(60).collect();
-    Some(json!({ "name": label.trim_end(), "path": path }))
+    Some(json!({ "name": label.trim_end(), "path": paths::clean(&path) }))
 }
 
 fn ops_snapshot(ops: &mut AdminOps) -> Result<Vec<Value>> {
