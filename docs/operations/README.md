@@ -70,6 +70,21 @@ bc_type   { "text": "Product Name *", "value": "Canvas Tote" }
 ignored the keystrokes shows an empty `value`, which is the signal to re-read the
 page rather than retry blindly.
 
+## Attach a file to an import
+
+> "Attach this CSV to the product import."
+
+```text
+bc_goto   { "path": "/manage/products/import?step=1" }
+bc_page   { "mode": "elements" }
+bc_upload { "selector": "input[type=file]", "path": "/Users/you/exports/products.csv" }
+```
+
+Upload is the one action a page cannot do itself, so it goes through the
+protocol. The reply reports the field's value, which Chrome sets to
+`C:\\fakepath\\<name>`; that is the proof the file attached. Nothing is imported
+until the page's own Continue is clicked, which is a separate, confirmable step.
+
 ## Change a select
 
 > "Set the product type."

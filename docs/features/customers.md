@@ -1,6 +1,6 @@
 # Customers
 
-8 pages, 7 supported by the MCP driver. Updated 2026-12-16.
+8 pages, 8 supported by the MCP driver. Updated 2026-12-16.
 
 Status legend is in [README.md](README.md).
 
@@ -10,11 +10,11 @@ Status legend is in [README.md](README.md).
 
 ![Customers](images/customers/customers.jpg)
 
-Actions: Add customer, Export, Learn more, Give feedback, Take me back, Search, Filters, 1 - 2 of 2.
+Actions: Add customer, Export, Learn more, Give feedback, Take me back, Search, Filters, 1 - 2 of 2, Edit store credit for Akshat Kaushik, current amount: $0.00, Edit store credit for test test, current amount: $0.00.
 
 - field `Search` (search)
 
-Notes: 6 links inside table rows.
+Notes: 4 links inside table rows.
 
 ## Add customer [Supported]
 
@@ -37,7 +37,7 @@ Actions: Customer details, Customer address book, Save and add another, Add cust
 - field `Password` (password, required)
 - field `Confirm password` (password, required)
 
-## Import customers [WIP]
+## Import customers [Supported]
 
 `/manage/customers/import` - updated 2026-12-16
 
@@ -48,8 +48,6 @@ Actions: Learn more, Next ».
 - field `Please select a file to import` (file, required)
 - field `Field separator Required*` (text, required)
 - field `Field Enclosure Required*` (text, required)
-
-Notes: file input: Please select a file to import.
 
 ## Export customers [Supported]
 
@@ -75,7 +73,7 @@ Actions: Create new, Manage default customer groups, Search, 0 of 0.
 
 `/manage/b2b` - updated 2026-12-16
 
-![Supercharge your B2B selling with B2B Edition](images/customers/b2b.jpg)
+![Supercharge your B2B selling with B2B Edition](images/analytics/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
@@ -83,7 +81,7 @@ Actions: independent IDC study, case studies, Book a demo, Learn more.
 
 `/manage/finance` - updated 2026-12-16
 
-![Financing](images/customers/finance.jpg)
+![Financing](images/analytics/finance.jpg)
 
 Actions: Learn more.
 
@@ -91,7 +89,7 @@ Actions: Learn more.
 
 `/manage/settings-list` - updated 2026-12-16
 
-![Settings](images/customers/settings-list.jpg)
+![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 

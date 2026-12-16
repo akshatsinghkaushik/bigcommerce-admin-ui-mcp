@@ -466,5 +466,28 @@ const __bc = (() => {
     return { f: ds.indexOf(d), scrollY: y, scrollHeight: h, pct: h ? Math.round((y / h) * 100) : 0 };
   }
 
-  return { docs, scan, sig, locate, seek, text, links, query, find, setValue, clearField, scroll };
+  // Resolve a target to the live element, for callers that need a remote
+  // object rather than coordinates (setting files on a file input).
+  function node(q) {
+    const ds = docs();
+    if (q.f != null && q.p) {
+      const d = ds[Number(q.f)];
+      return d ? at(d.doc, q.p) : null;
+    }
+    if (q.selector) {
+      for (const d of ds) {
+        let el = null;
+        try { el = d.doc.querySelector(q.selector); } catch (e) { throw new Error('bad selector: ' + q.selector); }
+        if (el && shown(el)) return el;
+      }
+      return null;
+    }
+    if (q.text) {
+      const hit = firstMatch(ds, coll(q.text).toLowerCase());
+      return hit ? hit.el : null;
+    }
+    return null;
+  }
+
+  return { docs, scan, sig, locate, seek, text, links, query, find, setValue, clearField, scroll, node };
 })();

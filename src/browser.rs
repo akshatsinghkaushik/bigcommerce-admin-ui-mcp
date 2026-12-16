@@ -423,7 +423,14 @@ impl Browser {
     }
 
     pub fn goto(&mut self, url: &str) -> Result<()> {
-        self.send("Page.navigate", json!({ "url": url }), None)?;
+        if let Err(err) = self.send("Page.navigate", json!({ "url": url }), None) {
+            // A second navigation can cancel the first; one retry settles it.
+            if !err.message.contains("cancel") && !err.message.contains("Cannot navigate") {
+                return Err(err);
+            }
+            sleep(300);
+            self.send("Page.navigate", json!({ "url": url }), None)?;
+        }
         // settle() alone returns at once on the old page: about:blank is already
         // "complete", so wait for the new document before judging it ready.
         // Wait for the requested path, not just the host: every control panel
@@ -467,6 +474,32 @@ impl Browser {
         for (kind, button, count) in [("mouseMoved", "none", 0), ("mousePressed", "left", 1), ("mouseReleased", "left", 1)] {
             self.send("Input.dispatchMouseEvent", event(kind, button, count), None)?;
         }
+        Ok(())
+    }
+
+    /// Put a file on a file input. The page cannot do this itself, so the
+    /// element comes back as a remote object and the protocol sets the files.
+    pub fn set_file(&mut self, target: Value, path: &str) -> Result<()> {
+        let mut expression = String::from("(() => { ");
+        expression.push_str(probe::LIB);
+        expression.push_str("; return __bc.node(");
+        expression.push_str(&target.to_string());
+        expression.push_str("); })()");
+        let result = self.send(
+            "Runtime.evaluate",
+            json!({ "expression": expression, "returnByValue": false, "awaitPromise": true }),
+            None,
+        )?;
+        let object_id = result
+            .pointer("/result/objectId")
+            .and_then(Value::as_str)
+            .ok_or_else(|| AppError::new("not_found", "no file input matched"))?;
+        self.send(
+            "DOM.setFileInputFiles",
+            json!({ "files": [path], "objectId": object_id }),
+            None,
+        )?;
+        self.settle(8000);
         Ok(())
     }
 

@@ -1,6 +1,6 @@
 # Storefront
 
-13 pages, 11 supported by the MCP driver. Updated 2026-12-16.
+13 pages, 13 supported by the MCP driver. Updated 2026-12-16.
 
 Status legend is in [README.md](README.md).
 
@@ -75,9 +75,9 @@ Actions: Learn More, Create a script, Advanced Settings > Data Solutions.
 
 ![View Web Pages](images/storefront/content-pages.jpg)
 
-Actions: Create a Web Page.
+Actions: Create a Web Page, Options.
 
-Notes: 44 links inside table rows.
+Notes: 29 links inside table rows.
 
 ## Blog [Supported]
 
@@ -85,27 +85,31 @@ Notes: 44 links inside table rows.
 
 ![Blog](images/storefront/content-blog.jpg)
 
-Actions: View blog, Published, Draft, View 10.
+Actions: View blog, Published, Draft, Options, View 10.
 
-Notes: 2 links inside table rows.
+Notes: 1 links inside table rows.
 
-## Image manager [Todo]
+## Image manager [Supported]
 
 `/manage/content/image-manager` - updated 2026-12-16
 
-Notes: 2 links inside table rows; no controls resolved: the page may be an empty list or image-only.
+![Image manager](images/storefront/content-image-manager.jpg)
 
-## Gift certificate templates [Todo]
+Actions: Upload Images..., Delete Selected.
+
+## Gift certificate templates [Supported]
 
 `/manage/storefront-manager/gift-certificates` - updated 2026-12-16
 
-Notes: no controls resolved: the page may be an empty list or image-only.
+![Gift certificate templates](images/storefront/storefront-manager-gift-certificates.jpg)
+
+Notes: 12 controls with no accessible name, reachable by ref only.
 
 ## Supercharge your B2B selling with B2B Edition [Supported]
 
 `/manage/b2b` - updated 2026-12-16
 
-![Supercharge your B2B selling with B2B Edition](images/storefront/b2b.jpg)
+![Supercharge your B2B selling with B2B Edition](images/analytics/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
@@ -113,7 +117,7 @@ Actions: independent IDC study, case studies, Book a demo, Learn more.
 
 `/manage/finance` - updated 2026-12-16
 
-![Financing](images/storefront/finance.jpg)
+![Financing](images/analytics/finance.jpg)
 
 Actions: Learn more.
 
@@ -121,7 +125,7 @@ Actions: Learn more.
 
 `/manage/settings-list` - updated 2026-12-16
 
-![Settings](images/storefront/settings-list.jpg)
+![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 

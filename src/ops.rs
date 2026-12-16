@@ -70,7 +70,7 @@ impl AdminOps {
         Ok(self.browser.as_mut().expect("browser just set"))
     }
 
-    fn ready(&mut self) -> Result<()> {
+    fn ready(&mut self, resume_last_page: bool) -> Result<()> {
         if self.session.is_some() {
             self.browser()?;
             return Ok(());
@@ -101,10 +101,12 @@ impl AdminOps {
         self.browser = Some(browser);
         self.session = Some(session);
         // A fresh browser opens on about:blank: resume the last page instead of
-        // reporting an empty tab as "where am I".
-        if let Some(url) = session::load_last_url() {
-            self.browser()?.goto(&url)?;
-        }
+        // reporting an empty tab as "where am I". A caller that is about to
+        // navigate anyway skips it, or the two navigations race.
+        if resume_last_page
+            && let Some(url) = session::load_last_url() {
+                self.browser()?.goto(&url)?;
+            }
         self.touch();
         Ok(())
     }
@@ -144,16 +146,25 @@ impl AdminOps {
         tool: &str,
         args: Value,
         label: String,
-        f: impl FnOnce(&mut Self) -> Result<Value>,
+        mut f: impl FnMut(&mut Self) -> Result<Value>,
     ) -> Result<Value> {
-        self.ready()?;
+        self.ready(!matches!(tool, "goto"))?;
         // Drop whatever the previous action left behind, so this step's calls
         // are its own.
         if let Ok(browser) = self.browser() {
             browser.take_network();
         }
         let started = Instant::now();
-        let outcome = f(self);
+        let mut outcome = f(self);
+        // A long sweep can outlive its browser. Start a clean one and try the
+        // step again rather than recording a crash as a missing feature.
+        if let Err(err) = &outcome
+            && matches!(err.code.as_str(), "browser_closed" | "browser_timeout" | "browser_io" | "cdp_error") {
+                self.browser = None;
+                if self.ready(!matches!(tool, "goto")).is_ok() {
+                    outcome = f(self);
+                }
+            }
         // Give the renderer a beat to paint the settled page: screencast frames
         // only exist when something was painted, and the result is the frame
         // that matters.
@@ -613,6 +624,62 @@ impl AdminOps {
         })
     }
 
+    /// Attach a local file to a file input, the one action a page cannot do
+    /// itself. Reports the input's value so a caller sees it took.
+    pub fn upload(
+        &mut self,
+        ref_: Option<&Value>,
+        selector: Option<&str>,
+        text: Option<&str>,
+        path: &str,
+    ) -> Result<Value> {
+        let args = json!({ "ref": ref_, "selector": selector, "text": text, "path": path });
+        let label = format!("upload {}", path.rsplit('/').next().unwrap_or(path));
+        self.trace("upload", args, label, |ops| {
+            if !std::path::Path::new(path).exists() {
+                return Err(AppError::new("not_found", format!("no file at {path}")));
+            }
+            let target = match ref_ {
+                Some(r) => ops.resolve_ref(r)?,
+                None => json!({ "selector": selector, "text": text }),
+            };
+            let hit = {
+                let browser = ops.browser()?;
+                if target.get("p").is_some() {
+                    browser.op("locate", target.clone())?
+                } else {
+                    browser.op("seek", target.clone())?
+                }
+            };
+            if hit.get("ok").and_then(Value::as_bool) != Some(true) {
+                return Err(AppError::new(
+                    "not_found",
+                    hit.get("reason").and_then(Value::as_str).unwrap_or("no file input matched").to_string(),
+                ));
+            }
+            let name = hit.get("name").and_then(Value::as_str).unwrap_or("file input").to_string();
+            let node = if target.get("p").is_some() {
+                target
+            } else {
+                json!({ "f": hit.get("f"), "p": hit.get("p") })
+            };
+            ops.browser()?.set_file(node, path)?;
+            let value = ops
+                .browser()?
+                .op("locate", json!({ "f": hit.get("f"), "p": hit.get("p") }))
+                .ok()
+                .and_then(|v| v.get("value").and_then(Value::as_str).map(str::to_string))
+                .unwrap_or_default();
+            let file = path.rsplit('/').next().unwrap_or(path).to_string();
+            Ok(json!({
+                "field": name,
+                "file": file,
+                "value": value,
+                "__summary": format!("attached {file} to \"{name}\""),
+            }))
+        })
+    }
+
     pub fn screenshot(&mut self, label: &str) -> Result<Value> {
         self.trace("screenshot", json!({ "label": label }), format!("screenshot {label}"), |ops| {
             let session = ops.session.as_ref().ok_or_else(|| AppError::new("no_session", "no run open"))?;
@@ -648,7 +715,7 @@ impl AdminOps {
                 session.stop(&self.cfg.store_url)
             }
             "start" => {
-                self.ready()?;
+                self.ready(true)?;
                 Ok(json!({
                     "started": true,
                     "dir": self.session.as_ref().map(|s| s.dir.to_string_lossy().to_string()),
@@ -660,7 +727,7 @@ impl AdminOps {
             })),
             "list" => Ok(json!({ "sessions": list_sessions(10) })),
             _ => {
-                self.ready()?;
+                self.ready(true)?;
                 Ok(json!({
                     "active": self.session.is_some(),
                     "label": label,
@@ -730,6 +797,12 @@ impl AdminOps {
         }
     }
 
+    /// How many rows the largest table on the page holds right now.
+    pub fn browser_rows(&mut self) -> Result<usize> {
+        let rows = self.browser()?.op("query", json!({ "selector": "table tbody tr", "limit": 300 }))?;
+        Ok(rows.as_array().map(|a| a.len()).unwrap_or(0))
+    }
+
     /// Capture the current page as a JPEG, for the feature docs.
     pub fn screenshot_jpeg_to(&mut self, file: &std::path::Path, quality: u8) -> Result<()> {
         self.browser()?.screenshot_jpeg(file, quality)
@@ -753,7 +826,7 @@ impl AdminOps {
 }
 
 fn is_mutating(tool: &str) -> bool {
-    matches!(tool, "goto" | "click" | "type" | "select" | "key" | "scroll")
+    matches!(tool, "goto" | "click" | "type" | "select" | "key" | "scroll" | "upload")
 }
 
 fn now_ms() -> u64 {

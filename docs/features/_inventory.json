@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:35:20Z",
+  "generatedAt": "2026-12-16T08:03:07Z",
   "pages": 102,
   "sections": [
     {
@@ -248,8 +248,7 @@
             "Recovered carts",
             "Live carts",
             "All carts",
-            "0 of 0",
-            "Open Resource Center"
+            "0 of 0"
           ],
           "fields": [
             {
@@ -292,7 +291,10 @@
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/carts"
         },
         {
-          "actions": [],
+          "actions": [
+            "Delete Statistics",
+            "Go"
+          ],
           "fields": [
             {
               "name": "Calendar[DateType]",
@@ -315,9 +317,10 @@
           "image": "images/analytics/reports-in-store-search.jpg",
           "name": "In-Store search",
           "notes": [
-            "8 links inside table rows"
+            "6 links inside table rows"
           ],
           "path": "/manage/reports/in-store-search",
+          "rows": 7,
           "status": "[Supported]",
           "tables": 0,
           "title": "In-Store search",
@@ -325,7 +328,15 @@
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/reports/in-store-search"
         },
         {
-          "actions": [],
+          "actions": [
+            "Go",
+            "View 20",
+            "Period",
+            "Tax Type",
+            "Rate",
+            "Number of Orders",
+            "Tax Amount"
+          ],
           "fields": [
             {
               "name": "Calendar[DateType]",
@@ -359,9 +370,10 @@
           "image": "images/analytics/reports-sales-tax.jpg",
           "name": "Sales tax report",
           "notes": [
-            "18 links inside table rows"
+            "10 links inside table rows"
           ],
           "path": "/manage/reports/sales-tax",
+          "rows": 23,
           "status": "[Supported]",
           "tables": 0,
           "title": "Sales tax report",
@@ -499,6 +511,7 @@
           "actions": [
             "App Marketplace",
             "Search",
+            "More actions",
             "Using the App Marketplace",
             "Help Center Community"
           ],
@@ -513,10 +526,9 @@
           ],
           "image": "images/apps/marketplace-apps-my-apps.jpg",
           "name": "My apps",
-          "notes": [
-            "1 links inside table rows"
-          ],
+          "notes": [],
           "path": "/manage/marketplace/apps/my-apps",
+          "rows": 1,
           "status": "[Supported]",
           "tables": 0,
           "title": "My Apps",
@@ -556,14 +568,12 @@
           "image": null,
           "name": "B2B Dev",
           "notes": [
-            "third-party app page: installed and managed by the app"
+            "third-party app page: installed and managed by the app, not a control panel screen"
           ],
           "path": "/manage/app/57695",
           "status": "[Todo]",
-          "tables": 0,
           "title": "B2B Dev",
-          "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/app/57695"
+          "updated": "2026-12-16"
         },
         {
           "actions": [
@@ -573,7 +583,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/apps/b2b.jpg",
+          "image": "images/analytics/b2b.jpg",
           "name": "B2B",
           "notes": [],
           "path": "/manage/b2b",
@@ -588,7 +598,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/apps/finance.jpg",
+          "image": "images/analytics/finance.jpg",
           "name": "Financing",
           "notes": [],
           "path": "/manage/finance",
@@ -648,7 +658,7 @@
               "type": "text"
             }
           ],
-          "image": "images/apps/settings-list.jpg",
+          "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
           "path": "/manage/settings-list",
@@ -672,7 +682,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/b2b/b2b.jpg",
+          "image": "images/analytics/b2b.jpg",
           "name": "B2B",
           "notes": [],
           "path": "/manage/b2b",
@@ -696,7 +706,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/channels/b2b.jpg",
+          "image": "images/analytics/b2b.jpg",
           "name": "B2B",
           "notes": [],
           "path": "/manage/b2b",
@@ -731,32 +741,24 @@
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/channel-manager"
         },
         {
-          "actions": [
-            "Apps",
-            "Install",
-            "Terms of Service",
-            "privacy policy",
-            "terms of service"
-          ],
+          "actions": [],
           "fields": [],
           "image": null,
           "name": "Feedonomics Surface",
           "notes": [
-            "third-party app page: installed and managed by the app"
+            "third-party app page: installed and managed by the app, not a control panel screen"
           ],
           "path": "/manage/app/58914",
           "status": "[Todo]",
-          "tables": 0,
           "title": "Feedonomics Surface",
-          "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/58914"
+          "updated": "2026-12-16"
         },
         {
           "actions": [
             "Learn more"
           ],
           "fields": [],
-          "image": "images/channels/finance.jpg",
+          "image": "images/analytics/finance.jpg",
           "name": "Financing",
           "notes": [],
           "path": "/manage/finance",
@@ -816,7 +818,7 @@
               "type": "text"
             }
           ],
-          "image": "images/channels/settings-list.jpg",
+          "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
           "path": "/manage/settings-list",
@@ -841,7 +843,9 @@
             "Take me back",
             "Search",
             "Filters",
-            "1 - 2 of 2"
+            "1 - 2 of 2",
+            "Edit store credit for Akshat Kaushik, current amount: $0.00",
+            "Edit store credit for test test, current amount: $0.00"
           ],
           "fields": [
             {
@@ -855,9 +859,10 @@
           "image": "images/customers/customers.jpg",
           "name": "All customers",
           "notes": [
-            "6 links inside table rows"
+            "4 links inside table rows"
           ],
           "path": "/manage/customers",
+          "rows": 2,
           "status": "[Supported]",
           "tables": 0,
           "title": "Customers",
@@ -1006,11 +1011,9 @@
           ],
           "image": "images/customers/customers-import.jpg",
           "name": "Import",
-          "notes": [
-            "file input: Please select a file to import"
-          ],
+          "notes": [],
           "path": "/manage/customers/import",
-          "status": "[WIP]",
+          "status": "[Supported]",
           "tables": 0,
           "title": "Import customers",
           "updated": "2026-12-16",
@@ -1080,7 +1083,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/customers/b2b.jpg",
+          "image": "images/analytics/b2b.jpg",
           "name": "B2B",
           "notes": [],
           "path": "/manage/b2b",
@@ -1095,7 +1098,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/customers/finance.jpg",
+          "image": "images/analytics/finance.jpg",
           "name": "Financing",
           "notes": [],
           "path": "/manage/finance",
@@ -1155,7 +1158,7 @@
               "type": "text"
             }
           ],
-          "image": "images/customers/settings-list.jpg",
+          "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
           "path": "/manage/settings-list",
@@ -1176,7 +1179,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/financing/finance.jpg",
+          "image": "images/analytics/finance.jpg",
           "name": "Financing",
           "notes": [],
           "path": "/manage/finance",
@@ -1194,6 +1197,8 @@
       "pages": [
         {
           "actions": [
+            "Close",
+            "Learn more",
             "Automatic",
             "Coupon",
             "Manage priority",
@@ -1274,6 +1279,7 @@
             "3 links inside table rows"
           ],
           "path": "/manage/abandoned-cart-emails",
+          "rows": 3,
           "status": "[Supported]",
           "tables": 0,
           "title": "Abandoned cart saver emails",
@@ -1297,6 +1303,7 @@
           "name": "Transactional emails",
           "notes": [],
           "path": "/manage/transactional-emails",
+          "rows": 14,
           "status": "[Supported]",
           "tables": 0,
           "title": "Transactional emails",
@@ -1321,14 +1328,18 @@
         {
           "actions": [
             "standard promotions editor",
-            "Create a coupon code"
+            "Create a coupon code",
+            "Coupon name",
+            "Coupon code",
+            "Discount",
+            "Expiration",
+            "Uses",
+            "Enabled"
           ],
           "fields": [],
           "image": "images/marketing/marketing-coupons.jpg",
           "name": "Coupon codes",
-          "notes": [
-            "6 links inside table rows"
-          ],
+          "notes": [],
           "path": "/manage/marketing/coupons",
           "status": "[Supported]",
           "tables": 0,
@@ -1347,8 +1358,11 @@
           "fields": [],
           "image": "images/marketing/settings-email-marketing.jpg",
           "name": "Email marketing",
-          "notes": [],
+          "notes": [
+            "1 links inside table rows"
+          ],
           "path": "/manage/settings/email-marketing",
+          "rows": 2,
           "status": "[Supported]",
           "tables": 0,
           "title": "Email marketing",
@@ -1356,7 +1370,10 @@
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/email-marketing"
         },
         {
-          "actions": [],
+          "actions": [
+            "Cancel",
+            "Save"
+          ],
           "fields": [
             {
               "name": "currencyCode",
@@ -1370,10 +1387,9 @@
           ],
           "image": "images/marketing/settings-gift-certificates.jpg",
           "name": "Gift certificates",
-          "notes": [
-            "2 links inside table rows"
-          ],
+          "notes": [],
           "path": "/manage/settings/gift-certificates",
+          "rows": 5,
           "status": "[Supported]",
           "tables": 0,
           "title": "Gift certificates",
@@ -1388,7 +1404,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/marketing/b2b.jpg",
+          "image": "images/analytics/b2b.jpg",
           "name": "B2B",
           "notes": [],
           "path": "/manage/b2b",
@@ -1403,7 +1419,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/marketing/finance.jpg",
+          "image": "images/analytics/finance.jpg",
           "name": "Financing",
           "notes": [],
           "path": "/manage/finance",
@@ -1463,7 +1479,7 @@
               "type": "text"
             }
           ],
-          "image": "images/marketing/settings-list.jpg",
+          "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
           "path": "/manage/settings-list",
@@ -1874,7 +1890,9 @@
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/view-shipments"
         },
         {
-          "actions": [],
+          "actions": [
+            "Next »"
+          ],
           "fields": [
             {
               "name": "updateOrderStatus",
@@ -1921,11 +1939,11 @@
           "image": "images/orders/orders-tracking-numbers-step-1.jpg",
           "name": "Tracking numbers",
           "notes": [
-            "file input: importfile",
-            "2 links inside table rows"
+            "1 links inside table rows"
           ],
           "path": "/manage/orders/tracking-numbers?step=1",
-          "status": "[WIP]",
+          "rows": 9,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Tracking numbers",
           "updated": "2026-12-16",
@@ -1938,7 +1956,14 @@
             "Custom views",
             "Clear filter",
             "Filter",
-            "Advanced search"
+            "Advanced search",
+            "Code",
+            "Customer name",
+            "Amount",
+            "Balance",
+            "Date purchased",
+            "Status",
+            "Action"
           ],
           "fields": [
             {
@@ -1951,9 +1976,7 @@
           ],
           "image": "images/orders/orders-gift-certificates.jpg",
           "name": "Gift certificates",
-          "notes": [
-            "7 links inside table rows"
-          ],
+          "notes": [],
           "path": "/manage/orders/gift-certificates",
           "status": "[Supported]",
           "tables": 0,
@@ -1969,7 +1992,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/orders/b2b.jpg",
+          "image": "images/analytics/b2b.jpg",
           "name": "B2B",
           "notes": [],
           "path": "/manage/b2b",
@@ -1984,7 +2007,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/orders/finance.jpg",
+          "image": "images/analytics/finance.jpg",
           "name": "Financing",
           "notes": [],
           "path": "/manage/finance",
@@ -2044,7 +2067,7 @@
               "type": "text"
             }
           ],
-          "image": "images/orders/settings-list.jpg",
+          "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
           "path": "/manage/settings-list",
@@ -2078,7 +2101,13 @@
             "View 20",
             "small table",
             "large table",
-            "grid"
+            "grid",
+            "Product SKU",
+            "Stock Level",
+            "Product Name",
+            "Price",
+            "Not Featured",
+            "Options"
           ],
           "fields": [
             {
@@ -2104,9 +2133,10 @@
           "image": "images/products/products.jpg",
           "name": "All products",
           "notes": [
-            "56 links inside table rows"
+            "13 links inside table rows"
           ],
           "path": "/manage/products",
+          "rows": 13,
           "status": "[Supported]",
           "tables": 0,
           "title": "View Products",
@@ -2527,6 +2557,7 @@
             "7 links inside table rows"
           ],
           "path": "/manage/products/search",
+          "rows": 24,
           "status": "[Supported]",
           "tables": 0,
           "title": "Search",
@@ -2534,7 +2565,11 @@
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/search"
         },
         {
-          "actions": [],
+          "actions": [
+            "View updates",
+            "Cancel",
+            "Next »"
+          ],
           "fields": [
             {
               "name": "importfile",
@@ -2576,11 +2611,11 @@
           "image": "images/products/products-import-step-1.jpg",
           "name": "Import",
           "notes": [
-            "file input: importfile",
-            "5 links inside table rows"
+            "2 links inside table rows"
           ],
           "path": "/manage/products/import?step=1",
-          "status": "[WIP]",
+          "rows": 13,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Import",
           "updated": "2026-12-16",
@@ -2613,6 +2648,7 @@
           "name": "Export",
           "notes": [],
           "path": "/manage/products/export",
+          "rows": 5,
           "status": "[Supported]",
           "tables": 0,
           "title": "Export products",
@@ -2624,7 +2660,9 @@
             "Learn more",
             "Update now",
             "Remind me later",
-            "Create a Category"
+            "Create a Category",
+            "Visible In Menu?",
+            "Options"
           ],
           "fields": [
             {
@@ -2641,9 +2679,10 @@
           "image": "images/products/products-categories.jpg",
           "name": "Categories",
           "notes": [
-            "19 links inside table rows"
+            "12 links inside table rows"
           ],
           "path": "/manage/products/categories",
+          "rows": 6,
           "status": "[Supported]",
           "tables": 0,
           "title": "Categories",
@@ -2684,6 +2723,13 @@
             "Enable Product Filters",
             "Enable Later",
             "toggle menu",
+            "Category",
+            "Brand",
+            "Color",
+            "Size",
+            "Price",
+            "Rating",
+            "Other",
             "Save"
           ],
           "fields": [
@@ -2711,10 +2757,9 @@
           ],
           "image": "images/products/products-filters.jpg",
           "name": "Filtering",
-          "notes": [
-            "7 links inside table rows"
-          ],
+          "notes": [],
           "path": "/manage/products/filters",
+          "rows": 7,
           "status": "[Supported]",
           "tables": 0,
           "title": "Filtering products",
@@ -2727,7 +2772,13 @@
             "Approve Selected",
             "Disapprove Selected",
             "Clear filter",
-            "Filter"
+            "Filter",
+            "Product",
+            "Rating",
+            "Posted By",
+            "Date",
+            "Status",
+            "Options"
           ],
           "fields": [
             {
@@ -2741,9 +2792,10 @@
           "image": "images/products/products-product-reviews.jpg",
           "name": "Reviews",
           "notes": [
-            "14 links inside table rows"
+            "7 links inside table rows"
           ],
           "path": "/manage/products/product-reviews",
+          "rows": 2,
           "status": "[Supported]",
           "tables": 0,
           "title": "Reviews",
@@ -2796,6 +2848,7 @@
             "5 links inside table rows"
           ],
           "path": "/manage/products/brands",
+          "rows": 3,
           "status": "[Supported]",
           "tables": 0,
           "title": "Brands",
@@ -2803,7 +2856,11 @@
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/brands"
         },
         {
-          "actions": [],
+          "actions": [
+            "View updates",
+            "Cancel",
+            "Next »"
+          ],
           "fields": [
             {
               "name": "importfile",
@@ -2830,11 +2887,11 @@
           "image": "images/products/products-import-skus-step-1.jpg",
           "name": "Import SKUs",
           "notes": [
-            "file input: importfile",
-            "6 links inside table rows"
+            "3 links inside table rows"
           ],
           "path": "/manage/products/import-skus?step=1",
-          "status": "[WIP]",
+          "rows": 8,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Import SKUs",
           "updated": "2026-12-16",
@@ -2866,6 +2923,7 @@
           "name": "Export SKUs",
           "notes": [],
           "path": "/manage/products/export-skus",
+          "rows": 5,
           "status": "[Supported]",
           "tables": 0,
           "title": "Export SKUs",
@@ -2880,7 +2938,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/products/b2b.jpg",
+          "image": "images/analytics/b2b.jpg",
           "name": "B2B",
           "notes": [],
           "path": "/manage/b2b",
@@ -2895,7 +2953,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/products/finance.jpg",
+          "image": "images/analytics/finance.jpg",
           "name": "Financing",
           "notes": [],
           "path": "/manage/finance",
@@ -2955,7 +3013,7 @@
               "type": "text"
             }
           ],
-          "image": "images/products/settings-list.jpg",
+          "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
           "path": "/manage/settings-list",
@@ -3021,7 +3079,7 @@
               "type": "text"
             }
           ],
-          "image": "images/settings/settings-list.jpg",
+          "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
           "path": "/manage/settings-list",
@@ -3032,244 +3090,505 @@
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
         },
         {
-          "actions": [],
-          "fields": [],
+          "actions": [
+            "Go to Localization settings",
+            "Settings",
+            "upload an image logo instead.",
+            "toggle menu",
+            "Save"
+          ],
+          "fields": [
+            {
+              "name": "Store display name",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Address *",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "textarea"
+            },
+            {
+              "name": "Address type *",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Email *",
+              "options": null,
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Phone",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
           "image": "images/settings/microapps-store-profile-ui.jpg",
           "name": "Store profile Basic information about your business",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/store-profile-ui",
-          "status": "[WIP]",
+          "status": "[Supported]",
           "tables": 0,
           "title": "Store profile",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/store-profile-ui"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/store-profile",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
-          "fields": [],
+          "actions": [
+            "Settings",
+            "Country",
+            "Storefront Languages",
+            "Physical dimensions",
+            "Date and timezone",
+            "toggle menu",
+            "Show format settings",
+            "Set standard formats for Australia",
+            "Save",
+            "Cancel"
+          ],
+          "fields": [
+            {
+              "name": "Default country",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
           "image": "images/settings/microapps-localization-settings-ui.jpg",
           "name": "Localization Languages and regional settings for your storef",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/localization-settings-ui",
-          "status": "[WIP]",
+          "rows": 1,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Localization",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/localization-settings-ui"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/localization",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
+          "actions": [
+            "Settings",
+            "Learn more about currencies",
+            "supported plans",
+            "more",
+            "Add new currency"
+          ],
           "fields": [],
           "image": "images/settings/microapps-ng-currencies.jpg",
           "name": "Currencies Currencies customers will see and be charged in a",
           "notes": [
-            "embedded app page: open it from its section page, not directly"
+            "2 links inside table rows"
           ],
           "path": "/manage/microapps/ng-currencies",
-          "status": "[WIP]",
+          "rows": 1,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Currencies",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/ng-currencies"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/currencies",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
-          "fields": [],
+          "actions": [
+            "Settings",
+            "Learn more",
+            "toggle menu",
+            "Payment configuration",
+            "+ 2 more",
+            "Learn More",
+            "Set up",
+            "Embedded and Open providers explained"
+          ],
+          "fields": [
+            {
+              "name": "Show payment methods for: *",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Embedded",
+              "options": null,
+              "required": false,
+              "role": "switch",
+              "type": "submit"
+            },
+            {
+              "name": "Open",
+              "options": null,
+              "required": false,
+              "role": "switch",
+              "type": "submit"
+            }
+          ],
           "image": "images/settings/microapps-payments-settings-ui.jpg",
           "name": "Payments Payment methods for the currencies you support in y",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/payments-settings-ui",
-          "status": "[WIP]",
+          "status": "[Supported]",
           "tables": 0,
           "title": "Payment methods",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/payments-settings-ui"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/payment",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
+          "actions": [
+            "Settings",
+            "Add new",
+            "shipping methods",
+            "pickup methods",
+            "Learn more",
+            "Give feedback"
+          ],
           "fields": [],
           "image": "images/settings/microapps-inventory-locations-app.jpg",
           "name": "Locations Locations represent the physical places where you",
           "notes": [
-            "embedded app page: open it from its section page, not directly"
+            "1 links inside table rows"
           ],
           "path": "/manage/microapps/inventory-locations-app",
-          "status": "[WIP]",
+          "rows": 1,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Locations",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/inventory-locations-app"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/locations",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
+          "actions": [
+            "Settings",
+            "Manage locations",
+            "Add new",
+            "0 of 0"
+          ],
           "fields": [],
           "image": "images/settings/microapps-pickup-methods.jpg",
           "name": "Pick up methods Create and edit in-person pick up methods fo",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/pickup-methods",
-          "status": "[WIP]",
+          "status": "[Supported]",
           "tables": 0,
           "title": "Pick up in-store",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/pickup-methods"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/pickup-methods",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
+          "actions": [
+            "Settings",
+            "Learn more",
+            "Video tutorial",
+            "Edit shipping origin address",
+            "Add shipping zone",
+            "Basic shipping rules",
+            "Advanced shipping rules",
+            "View the ShipperHQ privacy policy",
+            "Install ShipperHQ",
+            "Edit out of delivery zone message"
+          ],
           "fields": [],
           "image": "images/settings/microapps-ng-shipping-manager.jpg",
           "name": "Shipping Store's origin address, shipping zones, and shippin",
           "notes": [
-            "embedded app page: open it from its section page, not directly"
+            "2 links inside table rows"
           ],
           "path": "/manage/microapps/ng-shipping-manager",
-          "status": "[WIP]",
+          "rows": 2,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Shipping",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/ng-shipping-manager"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/shipping",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
+          "actions": [
+            "Settings",
+            "Add tax service",
+            "Dismiss",
+            "Install",
+            "Edit Basic Tax",
+            "Edit tax settings"
+          ],
           "fields": [],
           "image": "images/settings/microapps-tax.jpg",
           "name": "Tax Your own tax rules and recommended services",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/tax",
-          "status": "[WIP]",
+          "status": "[Supported]",
           "tables": 0,
           "title": "Tax Add tax service",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/tax/configured-providers"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/tax/configured-providers",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
+          "actions": [
+            "Settings",
+            "Learn more",
+            "Edit"
+          ],
           "fields": [],
           "image": "images/settings/microapps-ng-order-statuses.jpg",
           "name": "Statuses Order statuses and order status descriptions",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/ng-order-statuses",
-          "status": "[WIP]",
+          "rows": 15,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Order Statuses",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/ng-order-statuses"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/order-statuses",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
-          "fields": [],
+          "actions": [
+            "Settings",
+            "toggle menu",
+            "Learn more",
+            "Add new message",
+            "Cancel",
+            "Save"
+          ],
+          "fields": [
+            {
+              "name": "When a product can no longer be sold",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "When a product option can no longer be sold",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Update stock levels",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Stock level display",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Out of stock message",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Blank message",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "textarea"
+            },
+            {
+              "name": "",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "textarea"
+            },
+            {
+              "name": "Backorder availability prompt input",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Shipping expectation message input",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Low stock level reached",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Out of stock reached",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
           "image": "images/settings/microapps-inventory-settings-ui.jpg",
           "name": "Inventory What shoppers will see when a product is out of st",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/inventory-settings-ui",
-          "status": "[WIP]",
+          "rows": 1,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Inventory",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/inventory-settings-ui"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/inventory",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
-          "fields": [],
+          "actions": [
+            "promotion prioritization",
+            "toggle menu",
+            "Save"
+          ],
+          "fields": [
+            {
+              "name": "Number of coupons allowed at checkout on a single order",
+              "options": null,
+              "required": true,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
           "image": "images/settings/microapps-promotions-settings-ui.jpg",
           "name": "Promotions and coupons Promotion calculation rules and coupo",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/promotions-settings-ui",
-          "status": "[WIP]",
+          "status": "[Supported]",
           "tables": 0,
           "title": "Promotions and coupons",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/promotions-settings-ui"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/promotions",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
-          "fields": [],
+          "actions": [
+            "Settings",
+            "Export All",
+            "Import",
+            "Create Redirect",
+            "Search"
+          ],
+          "fields": [
+            {
+              "name": "Search redirects",
+              "options": null,
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
           "image": "images/settings/microapps-redirects-page-limit-sort-direction.jpg",
           "name": "301 Redirects 301 redirect tells search engines that a page",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/redirects?page&limit&sort&direction",
-          "status": "[WIP]",
+          "status": "[Supported]",
           "tables": 0,
           "title": "Redirects",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/redirects"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/redirects",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
+          "actions": [
+            "Settings",
+            "Learn more",
+            "Connect",
+            "Show advanced settings"
+          ],
           "fields": [],
           "image": "images/settings/microapps-data-solutions-ui.jpg",
           "name": "Data solutions Web analytics, data warehouses, business inte",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/data-solutions-ui",
-          "status": "[WIP]",
+          "status": "[Supported]",
           "tables": 0,
           "title": "Data solutions",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/data-solutions-ui"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/data-solutions",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
+          "actions": [
+            "Settings",
+            "Learn More",
+            "Export CSV",
+            "Create API account",
+            "Click here"
+          ],
           "fields": [],
           "image": "images/settings/microapps-api-accounts-ui.jpg",
           "name": "Store-level API accounts Create specific permissions for som",
           "notes": [
-            "embedded app page: open it from its section page, not directly"
+            "2 links inside table rows"
           ],
           "path": "/manage/microapps/api-accounts-ui",
-          "status": "[WIP]",
+          "rows": 2,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Store-level API accounts",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/api-accounts-ui"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/api-accounts",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
+          "actions": [
+            "Learn More",
+            "Storefront tokens",
+            "Private tokens",
+            "Customer impersonation tokens"
+          ],
           "fields": [],
           "image": "images/settings/microapps-api-accounts-ui-storefront-tokens.jpg",
           "name": "Storefront API tokens View and revoke tokens used to access",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/api-accounts-ui/storefront-tokens",
-          "status": "[WIP]",
+          "status": "[Supported]",
           "tables": 0,
           "title": "Storefront API tokens",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/api-accounts-ui/storefront-tokens"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/storefront-api-tokens",
+          "via": "/manage/settings-list"
         },
         {
-          "actions": [],
+          "actions": [
+            "API and MCP",
+            "Early access"
+          ],
           "fields": [],
           "image": "images/settings/microapps-ai-labs-ui-mcp-settings.jpg",
           "name": "MCP NEW Enable and configure Model Context Protocol endpoint",
-          "notes": [
-            "embedded app page: open it from its section page, not directly"
-          ],
+          "notes": [],
           "path": "/manage/microapps/ai-labs-ui/mcp-settings",
-          "status": "[WIP]",
+          "status": "[Supported]",
           "tables": 0,
           "title": "MCP",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/ai-labs-ui/mcp-settings"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/mcp",
+          "via": "/manage/settings-list"
         }
       ],
       "section": "Settings"
@@ -3511,6 +3830,7 @@
           "name": "Home page carousel",
           "notes": [],
           "path": "/manage/storefront-manager/carousel",
+          "rows": 2,
           "status": "[Supported]",
           "tables": 0,
           "title": "THE TASK LAMP",
@@ -3537,6 +3857,7 @@
           "name": "Social media links",
           "notes": [],
           "path": "/manage/storefront-manager/social",
+          "rows": 2,
           "status": "[Supported]",
           "tables": 0,
           "title": "Social media links",
@@ -3554,6 +3875,7 @@
           "name": "Script manager",
           "notes": [],
           "path": "/manage/script-manager",
+          "rows": 1,
           "status": "[Supported]",
           "tables": 0,
           "title": "Script Manager",
@@ -3562,15 +3884,17 @@
         },
         {
           "actions": [
-            "Create a Web Page"
+            "Create a Web Page",
+            "Options"
           ],
           "fields": [],
           "image": "images/storefront/content-pages.jpg",
           "name": "Web pages",
           "notes": [
-            "44 links inside table rows"
+            "29 links inside table rows"
           ],
           "path": "/manage/content/pages",
+          "rows": 15,
           "status": "[Supported]",
           "tables": 0,
           "title": "View Web Pages",
@@ -3582,15 +3906,17 @@
             "View blog",
             "Published",
             "Draft",
+            "Options",
             "View 10"
           ],
           "fields": [],
           "image": "images/storefront/content-blog.jpg",
           "name": "Blog",
           "notes": [
-            "2 links inside table rows"
+            "1 links inside table rows"
           ],
           "path": "/manage/content/blog",
+          "rows": 1,
           "status": "[Supported]",
           "tables": 0,
           "title": "Blog",
@@ -3598,16 +3924,17 @@
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/blog"
         },
         {
-          "actions": [],
-          "fields": [],
-          "image": null,
-          "name": "Image manager",
-          "notes": [
-            "2 links inside table rows",
-            "no controls resolved: the page may be an empty list or image-only"
+          "actions": [
+            "Upload Images...",
+            "Delete Selected"
           ],
+          "fields": [],
+          "image": "images/storefront/content-image-manager.jpg",
+          "name": "Image manager",
+          "notes": [],
           "path": "/manage/content/image-manager",
-          "status": "[Todo]",
+          "rows": 3,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Image manager",
           "updated": "2026-12-16",
@@ -3616,13 +3943,14 @@
         {
           "actions": [],
           "fields": [],
-          "image": null,
+          "image": "images/storefront/storefront-manager-gift-certificates.jpg",
           "name": "Gift certificate templates",
           "notes": [
-            "no controls resolved: the page may be an empty list or image-only"
+            "12 controls with no accessible name, reachable by ref only"
           ],
           "path": "/manage/storefront-manager/gift-certificates",
-          "status": "[Todo]",
+          "rows": 8,
+          "status": "[Supported]",
           "tables": 0,
           "title": "Gift certificate templates",
           "updated": "2026-12-16",
@@ -3636,7 +3964,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/storefront/b2b.jpg",
+          "image": "images/analytics/b2b.jpg",
           "name": "B2B",
           "notes": [],
           "path": "/manage/b2b",
@@ -3651,7 +3979,7 @@
             "Learn more"
           ],
           "fields": [],
-          "image": "images/storefront/finance.jpg",
+          "image": "images/analytics/finance.jpg",
           "name": "Financing",
           "notes": [],
           "path": "/manage/finance",
@@ -3711,7 +4039,7 @@
               "type": "text"
             }
           ],
-          "image": "images/storefront/settings-list.jpg",
+          "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
           "path": "/manage/settings-list",
@@ -3725,5 +4053,5 @@
       "section": "Storefront"
     }
   ],
-  "supported": 78
+  "supported": 100
 }

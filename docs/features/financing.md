@@ -8,6 +8,6 @@ Status legend is in [README.md](README.md).
 
 `/manage/finance` - updated 2026-12-16
 
-![Financing](images/financing/finance.jpg)
+![Financing](images/analytics/finance.jpg)
 
 Actions: Learn more.

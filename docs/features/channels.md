@@ -8,7 +8,7 @@ Status legend is in [README.md](README.md).
 
 `/manage/b2b` - updated 2026-12-16
 
-![Supercharge your B2B selling with B2B Edition](images/channels/b2b.jpg)
+![Supercharge your B2B selling with B2B Edition](images/analytics/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
@@ -24,15 +24,13 @@ Actions: Close, See how it works, Create channel, Play the video, Enable Makeswi
 
 `/manage/app/58914` - updated 2026-12-16
 
-Actions: Apps, Install, Terms of Service, privacy policy, terms of service.
-
-Notes: third-party app page: installed and managed by the app.
+Notes: third-party app page: installed and managed by the app, not a control panel screen.
 
 ## Financing [Supported]
 
 `/manage/finance` - updated 2026-12-16
 
-![Financing](images/channels/finance.jpg)
+![Financing](images/analytics/finance.jpg)
 
 Actions: Learn more.
 
@@ -40,7 +38,7 @@ Actions: Learn more.
 
 `/manage/settings-list` - updated 2026-12-16
 
-![Settings](images/channels/settings-list.jpg)
+![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 

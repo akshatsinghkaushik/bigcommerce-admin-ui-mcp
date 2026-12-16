@@ -51,6 +51,22 @@ fn drives_the_control_panel() {
 }
 
 #[test]
+fn attaches_a_file_to_a_file_input() {
+    if !enabled() {
+        return;
+    }
+    let csv = std::env::temp_dir().join("bc-mcp-upload-test.csv");
+    std::fs::write(&csv, "sku,name\n").expect("write fixture");
+    let (ok, _) = op(&["goto", "/manage/products/import?step=1"]);
+    assert!(ok, "goto import failed");
+    let (ok, out) = op(&["upload", &csv.to_string_lossy(), "--selector", "input[type=file]"]);
+    assert!(ok, "upload failed: {out}");
+    // Chrome reports the attached file as a fakepath value on the input.
+    assert!(out.contains("fakepath") || out.contains("bc-mcp-upload-test"), "upload did not take: {out}");
+    let _ = std::fs::remove_file(&csv);
+}
+
+#[test]
 fn stale_refs_are_reported_not_guessed() {
     if !enabled() {
         return;

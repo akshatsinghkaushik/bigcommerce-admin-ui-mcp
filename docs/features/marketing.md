@@ -10,7 +10,7 @@ Status legend is in [README.md](README.md).
 
 ![Promotions](images/marketing/marketing-promotion-manager.jpg)
 
-Actions: Automatic, Coupon, Manage priority, Create, All, Active, Inactive, Archived, toggle menu.
+Actions: Close, Learn more, Automatic, Coupon, Manage priority, Create, All, Active, Inactive, Archived, toggle menu.
 
 - field `Choose currency` (text, required)
 - field `Choose type` (text, required)
@@ -60,9 +60,7 @@ Actions: Activate.
 
 ![Coupon codes](images/marketing/marketing-coupons.jpg)
 
-Actions: standard promotions editor, Create a coupon code.
-
-Notes: 6 links inside table rows.
+Actions: standard promotions editor, Create a coupon code, Coupon name, Coupon code, Discount, Expiration, Uses, Enabled.
 
 ## Email marketing [Supported]
 
@@ -72,21 +70,23 @@ Notes: 6 links inside table rows.
 
 Actions: [Learn more], General settings, Subscribers, Cancel, Save.
 
+Notes: 1 links inside table rows.
+
 ## Gift certificates [Supported]
 
 `/manage/settings/gift-certificates` - updated 2026-12-16
 
 ![Gift certificates](images/marketing/settings-gift-certificates.jpg)
 
-- field `currencyCode` (select-one, options: Australian Dollars - AUD)
+Actions: Cancel, Save.
 
-Notes: 2 links inside table rows.
+- field `currencyCode` (select-one, options: Australian Dollars - AUD)
 
 ## Supercharge your B2B selling with B2B Edition [Supported]
 
 `/manage/b2b` - updated 2026-12-16
 
-![Supercharge your B2B selling with B2B Edition](images/marketing/b2b.jpg)
+![Supercharge your B2B selling with B2B Edition](images/analytics/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
@@ -94,7 +94,7 @@ Actions: independent IDC study, case studies, Book a demo, Learn more.
 
 `/manage/finance` - updated 2026-12-16
 
-![Financing](images/marketing/finance.jpg)
+![Financing](images/analytics/finance.jpg)
 
 Actions: Learn more.
 
@@ -102,7 +102,7 @@ Actions: Learn more.
 
 `/manage/settings-list` - updated 2026-12-16
 
-![Settings](images/marketing/settings-list.jpg)
+![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 

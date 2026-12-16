@@ -106,6 +106,12 @@ fn call(ops: &mut AdminOps, name: &str, a: &Value) -> Result<String> {
             a.get("submit").and_then(Value::as_bool).unwrap_or(false),
         )?),
         "bc_select" => text(ops.select(a.get("ref"), opt_str(a, "selector"), need_str(a, "value")?)?),
+        "bc_upload" => text(ops.upload(
+            a.get("ref"),
+            opt_str(a, "selector"),
+            opt_str(a, "text"),
+            need_str(a, "path")?,
+        )?),
         "bc_key" => text(ops.key(need_str(a, "combo")?)?),
         "bc_scroll" => text(ops.scroll(
             opt_str(a, "direction").unwrap_or("down"),
@@ -263,6 +269,18 @@ fn tools() -> Value {
                 "value": { "type": "string" }
             }, "required": ["value"] },
             "annotations": { "openWorldHint": true }
+        },
+        {
+            "name": "bc_upload",
+            "title": "Attach a file",
+            "description": "Put a local file on a file input by ref, selector or visible label, then report what the field shows. The only action a page cannot perform itself, and the one that used to need a person at the keyboard.",
+            "inputSchema": { "type": "object", "properties": {
+                "ref": { "type": "integer", "minimum": 0 },
+                "selector": { "type": "string" },
+                "text": { "type": "string", "description": "visible label of the file input" },
+                "path": { "type": "string", "description": "absolute path to the file" }
+            }, "required": ["path"] },
+            "annotations": { "openWorldHint": true, "destructiveHint": true }
         },
         {
             "name": "bc_key",

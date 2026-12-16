@@ -92,6 +92,7 @@ agent for `bc_session` with `{"action": "stop"}`, or run
 | `bc_open`, `bc_goto` | go to a control panel path |
 | `bc_page` | read the screen as numbered elements plus text |
 | `bc_click`, `bc_type`, `bc_select`, `bc_key`, `bc_scroll` | act on it |
+| `bc_upload` | attach a local file to a file input |
 | `bc_wait` | wait for a selector, text or URL instead of sleeping |
 | `bc_query` | read a table or list as structured rows |
 | `bc_find`, `bc_read` | locate text, read the page |

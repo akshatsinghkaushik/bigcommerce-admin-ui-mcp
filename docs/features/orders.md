@@ -1,6 +1,6 @@
 # Orders
 
-11 pages, 10 supported by the MCP driver. Updated 2026-12-16.
+11 pages, 11 supported by the MCP driver. Updated 2026-12-16.
 
 Status legend is in [README.md](README.md).
 
@@ -84,18 +84,20 @@ Actions: All shipments, Custom views, SaveContinueButton1, Export all, Clear fil
 
 - field `Filter by keyword` (text)
 
-## Tracking numbers [WIP]
+## Tracking numbers [Supported]
 
 `/manage/orders/tracking-numbers?step=1` - updated 2026-12-16
 
 ![Tracking numbers](images/orders/orders-tracking-numbers-step-1.jpg)
+
+Actions: Next ».
 
 - field `updateOrderStatus` (select-one, options: -- Do not update --, Pending, Awaiting payment, Awaiting fulfillment, Awaiting shipment, Awaiting pickup, Partially shipped, Completed, Shipped, Cancelled, Declined, Refunded)
 - field `importfile` (file)
 - field `FieldSeparator` (text)
 - field `FieldEnclosure` (text)
 
-Notes: file input: importfile; 2 links inside table rows.
+Notes: 1 links inside table rows.
 
 ## Gift certificates [Supported]
 
@@ -103,17 +105,15 @@ Notes: file input: importfile; 2 links inside table rows.
 
 ![Gift certificates](images/orders/orders-gift-certificates.jpg)
 
-Actions: customize your gift certificate email, All gift certificates, Custom views, Clear filter, Filter, Advanced search.
+Actions: customize your gift certificate email, All gift certificates, Custom views, Clear filter, Filter, Advanced search, Code, Customer name, Amount, Balance, Date purchased, Status, Action.
 
 - field `Filter by keyword` (text)
-
-Notes: 7 links inside table rows.
 
 ## Supercharge your B2B selling with B2B Edition [Supported]
 
 `/manage/b2b` - updated 2026-12-16
 
-![Supercharge your B2B selling with B2B Edition](images/orders/b2b.jpg)
+![Supercharge your B2B selling with B2B Edition](images/analytics/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
@@ -121,7 +121,7 @@ Actions: independent IDC study, case studies, Book a demo, Learn more.
 
 `/manage/finance` - updated 2026-12-16
 
-![Financing](images/orders/finance.jpg)
+![Financing](images/analytics/finance.jpg)
 
 Actions: Learn more.
 
@@ -129,7 +129,7 @@ Actions: Learn more.
 
 `/manage/settings-list` - updated 2026-12-16
 
-![Settings](images/orders/settings-list.jpg)
+![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 

@@ -81,7 +81,7 @@ Actions: toggle menu.
 
 ![Carts](images/analytics/analytics-carts.jpg)
 
-Actions: Customer, toggle menu, Unlock Insights report, Maybe later, Export, Abandoned carts, Carts converted on initial visit, Recovered carts, Live carts, All carts, 0 of 0, Open Resource Center.
+Actions: Customer, toggle menu, Unlock Insights report, Maybe later, Export, Abandoned carts, Carts converted on initial visit, Recovered carts, Live carts, All carts, 0 of 0.
 
 - field `Search` (text)
 - field `All channels` (text)
@@ -94,9 +94,11 @@ Actions: Customer, toggle menu, Unlock Insights report, Maybe later, Export, Aba
 
 ![In-Store search](images/analytics/reports-in-store-search.jpg)
 
+Actions: Delete Statistics, Go.
+
 - field `Calendar[DateType]` (select-one, options: Today, Yesterday, Last 24 Hours, Last 7 Days, Last 30 Days, This Month, Last Month, All Time, Custom)
 
-Notes: 8 links inside table rows.
+Notes: 6 links inside table rows.
 
 ## Sales tax report [Supported]
 
@@ -104,10 +106,12 @@ Notes: 8 links inside table rows.
 
 ![Sales tax report](images/analytics/reports-sales-tax.jpg)
 
+Actions: Go, View 20, Period, Tax Type, Rate, Number of Orders, Tax Amount.
+
 - field `Calendar[DateType]` (select-one, options: Today, Yesterday, Last 24 Hours, Last 7 Days, Last 30 days, This Month, Last Month, All Time, Custom)
 - field `TaxListBy` (select-one, options: Day, Month, Year)
 
-Notes: 18 links inside table rows.
+Notes: 10 links inside table rows.
 
 ## Supercharge your B2B selling with B2B Edition [Supported]
 

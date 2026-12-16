@@ -67,6 +67,7 @@ fn usage() {
          read [--limit N]          page text\n  \
          click [ref] [--selector S] [--text T]\n  \
          type <value> [--ref N] [--selector S] [--text T] [--submit]\n  \
+         upload <path> [--ref N] [--selector S] [--text T]   attach a file\n  \
          select <value> [--ref N] [--selector S]\n  \
          key <combo>               Enter, Escape, Tab, Meta+a\n  \
          scroll [up|down|top|bottom] [--amount N]\n  \
@@ -77,7 +78,8 @@ fn usage() {
          nav [query]               control panel map\n  \
          access [role]             role access matrix\n  \
          crawl                     rebuild knowledge/navmap.json from the side navigation\n  \
-         inventory [--out docs]    walk every route and write docs/features/*.md\n  \
+         inventory [--out docs] [--retry] [--only path-fragment]\n  \
+                                             --retry only revisits pages not yet supported\n  \
          changelog [--update]      what changed on docs.bigcommerce.com since last run\n",
         env!("CARGO_PKG_VERSION")
     );
@@ -211,6 +213,12 @@ fn cli(cmd: &str, rest: &[String]) -> Result<i32> {
             flag("selector"),
             positional.first().map(String::as_str).unwrap_or(""),
         )?,
+        "upload" => ops.upload(
+            flag("ref").map(|r| json!(r.parse::<u64>().unwrap_or(0))).as_ref(),
+            flag("selector"),
+            flag("text"),
+            positional.first().map(String::as_str).unwrap_or(""),
+        )?,
         "key" => ops.key(positional.first().map(String::as_str).unwrap_or("Enter"))?,
         "scroll" => ops.scroll(
             positional.first().map(String::as_str).unwrap_or("down"),
@@ -232,7 +240,7 @@ fn cli(cmd: &str, rest: &[String]) -> Result<i32> {
         }
         "inventory" => {
             let out = flag("out").unwrap_or("docs");
-            inventory::build(&mut ops, std::path::Path::new(out))?
+            inventory::build(&mut ops, std::path::Path::new(out), flags.contains_key("retry"), flag("only"))?
         }
         other => {
             return Err(error::AppError::new("unknown_command", format!("unknown command {other}. Try --help.")))

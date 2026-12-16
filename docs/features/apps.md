@@ -18,11 +18,9 @@ Actions: BigCommerce AI for Ecommerce Operations by Noibu, TaxCloud, Mailchimp, 
 
 ![My Apps](images/apps/marketplace-apps-my-apps.jpg)
 
-Actions: App Marketplace, Search, Using the App Marketplace, Help Center Community.
+Actions: App Marketplace, Search, More actions, Using the App Marketplace, Help Center Community.
 
 - field `Search` (search)
-
-Notes: 1 links inside table rows.
 
 ## Develop [Supported]
 
@@ -38,13 +36,13 @@ Actions: Developer Portal, Search, Introduction to building apps, Guide: Getting
 
 `/manage/app/57695` - updated 2026-12-16
 
-Notes: third-party app page: installed and managed by the app.
+Notes: third-party app page: installed and managed by the app, not a control panel screen.
 
 ## Supercharge your B2B selling with B2B Edition [Supported]
 
 `/manage/b2b` - updated 2026-12-16
 
-![Supercharge your B2B selling with B2B Edition](images/apps/b2b.jpg)
+![Supercharge your B2B selling with B2B Edition](images/analytics/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
@@ -52,7 +50,7 @@ Actions: independent IDC study, case studies, Book a demo, Learn more.
 
 `/manage/finance` - updated 2026-12-16
 
-![Financing](images/apps/finance.jpg)
+![Financing](images/analytics/finance.jpg)
 
 Actions: Learn more.
 
@@ -60,7 +58,7 @@ Actions: Learn more.
 
 `/manage/settings-list` - updated 2026-12-16
 
-![Settings](images/apps/settings-list.jpg)
+![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 

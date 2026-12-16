@@ -1,6 +1,6 @@
 # Products
 
-16 pages, 14 supported by the MCP driver. Updated 2026-12-16.
+16 pages, 16 supported by the MCP driver. Updated 2026-12-16.
 
 Status legend is in [README.md](README.md).
 
@@ -10,12 +10,12 @@ Status legend is in [README.md](README.md).
 
 ![View Products](images/products/products.jpg)
 
-Actions: All Products, Featured, Free Shipping, Last Import, Out Of Stock, Not Visible, Visible, Custom Views, Add, Confirm, Clear filter, Filter, Advanced Search, View 20, small table, large table, grid.
+Actions: All Products, Featured, Free Shipping, Last Import, Out Of Stock, Not Visible, Visible, Custom Views, Add, Confirm, Clear filter, Filter, Advanced Search, View 20, small table, large table, grid, Product SKU, Stock Level, Product Name, Price, Not Featured, Options.
 
 - field `select` (select-one, options: -- Choose an Action --, Bulk Edit, List These Products on eBay..., Export These Products...)
 - field `Filter by Keyword` (text)
 
-Notes: 56 links inside table rows.
+Notes: 13 links inside table rows.
 
 ## Add product [Supported]
 
@@ -80,18 +80,20 @@ Actions: Cancel, Search.
 
 Notes: 7 links inside table rows.
 
-## Import [WIP]
+## Import [Supported]
 
 `/manage/products/import?step=1` - updated 2026-12-16
 
 ![Import](images/products/products-import-step-1.jpg)
+
+Actions: View updates, Cancel, Next ».
 
 - field `importfile` (file)
 - field `Checkbox Multi-choice (radio) Multi-choice (rectangle) Multi-choice (select) Product Pick List Product Pick List with images Swatch` (select-one, options: Checkbox, Multi-choice (radio), Multi-choice (rectangle), Multi-choice (select), Product Pick List, Product Pick List with images, Swatch)
 - field `FieldSeparator` (text)
 - field `FieldEnclosure` (text)
 
-Notes: file input: importfile; 5 links inside table rows.
+Notes: 2 links inside table rows.
 
 ## Export products [Supported]
 
@@ -109,11 +111,11 @@ Actions: create a new export template, Learn more, View updates, tutorial, Expor
 
 ![Categories](images/products/products-categories.jpg)
 
-Actions: Learn more, Update now, Remind me later, Create a Category.
+Actions: Learn more, Update now, Remind me later, Create a Category, Visible In Menu?, Options.
 
 - field `bulk` (select-one, options: -- Choose an Action --, Bulk Update Google Product Categories)
 
-Notes: 19 links inside table rows.
+Notes: 12 links inside table rows.
 
 ## Options [Supported]
 
@@ -131,13 +133,11 @@ Actions: Shared options, Shared modifiers, Learn more, Add shared option, Search
 
 ![Filtering products](images/products/products-filters.jpg)
 
-Actions: Learn More, Enable Product Filters, Enable Later, toggle menu, Save.
+Actions: Learn More, Enable Product Filters, Enable Later, toggle menu, Category, Brand, Color, Size, Price, Rating, Other, Save.
 
 - field `` (combobox)
 - field `Storefront (all categories)` (text)
 - field `Visible product filters` (text)
-
-Notes: 7 links inside table rows.
 
 ## Reviews [Supported]
 
@@ -145,11 +145,11 @@ Notes: 7 links inside table rows.
 
 ![Reviews](images/products/products-product-reviews.jpg)
 
-Actions: Delete Selected, Approve Selected, Disapprove Selected, Clear filter, Filter.
+Actions: Delete Selected, Approve Selected, Disapprove Selected, Clear filter, Filter, Product, Rating, Posted By, Date, Status, Options.
 
 - field `Filter by Keyword` (text)
 
-Notes: 14 links inside table rows.
+Notes: 7 links inside table rows.
 
 ## Price lists [Supported]
 
@@ -172,17 +172,19 @@ Actions: Add a Brand…, Delete, Filter.
 
 Notes: 5 links inside table rows.
 
-## Import SKUs [WIP]
+## Import SKUs [Supported]
 
 `/manage/products/import-skus?step=1` - updated 2026-12-16
 
 ![Import SKUs](images/products/products-import-skus-step-1.jpg)
 
+Actions: View updates, Cancel, Next ».
+
 - field `importfile` (file)
 - field `FieldSeparator` (text)
 - field `FieldEnclosure` (text)
 
-Notes: file input: importfile; 6 links inside table rows.
+Notes: 3 links inside table rows.
 
 ## Export SKUs [Supported]
 
@@ -198,7 +200,7 @@ Actions: create a new export template, Learn more, View updates, tutorial, Expor
 
 `/manage/b2b` - updated 2026-12-16
 
-![Supercharge your B2B selling with B2B Edition](images/products/b2b.jpg)
+![Supercharge your B2B selling with B2B Edition](images/analytics/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
@@ -206,7 +208,7 @@ Actions: independent IDC study, case studies, Book a demo, Learn more.
 
 `/manage/finance` - updated 2026-12-16
 
-![Financing](images/products/finance.jpg)
+![Financing](images/analytics/finance.jpg)
 
 Actions: Learn more.
 
@@ -214,7 +216,7 @@ Actions: Learn more.
 
 `/manage/settings-list` - updated 2026-12-16
 
-![Settings](images/products/settings-list.jpg)
+![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 

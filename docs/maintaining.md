@@ -18,8 +18,13 @@ Walks every route in the map and records what each page offers, with a status
 tag. This is the slow one: about one page every six seconds.
 
 ```bash
-bigcommerce-admin-ui-mcp inventory            # writes docs/features/
+bigcommerce-admin-ui-mcp inventory              # every route, about 12 minutes
+bigcommerce-admin-ui-mcp inventory --retry      # only the pages not yet supported
+bigcommerce-admin-ui-mcp inventory --only add   # one matching route, for a fix
 ```
+
+`--retry` is the one to use while working through the tail: it keeps every page
+that already came out `[Supported]` and re-inspects the rest.
 
 It produces one markdown file per section, an index, and `_inventory.json` for
 anything that wants to diff two runs.
