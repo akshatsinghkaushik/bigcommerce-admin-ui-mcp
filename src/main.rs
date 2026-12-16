@@ -130,7 +130,7 @@ fn cli(cmd: &str, rest: &[String]) -> Result<i32> {
         "find" => ops.find(&positional.join(" "))?,
         "shot" => ops.screenshot(positional.first().map(String::as_str).unwrap_or("shot"))?,
         "session" => ops.control(positional.first().map(String::as_str).unwrap_or("status"), None)?,
-        "nav" => ops.nav(positional.first().map(String::as_str))?,
+        "nav" => ops.nav(flag("query").or_else(|| positional.first().map(String::as_str)))?,
         "access" => ops.access(positional.first().map(String::as_str)),
         "crawl" => crawl(&ops, positional.first().map(String::as_str))?,
         other => return Err(error::AppError::new("unknown_command", format!("unknown command {other}. Try --help."))),
