@@ -470,7 +470,7 @@ fn capture(ops: &mut AdminOps, out_dir: &Path, section: &str, path: &str, status
         return None;
     }
     let name = format!("{}.jpg", slug(path.trim_start_matches("/manage/").trim_matches('/')));
-    let dir = out_dir.join("features").join("images").join(slug(section));
+    let dir = out_dir.join("images").join(slug(section));
     let file = dir.join(&name);
     ops.screenshot_jpeg_to(&file, 60).ok()?;
     Some(format!(

@@ -280,6 +280,21 @@ fn crawl(ops: &mut AdminOps, out: Option<&str>) -> Result<Value> {
         // "Analytics NEW" is the badge, not the name.
         .map(|n| n.trim_end_matches(" NEW").trim().to_string())
         .collect();
+    // B2B, Financing and Settings are plain links rather than menus with a
+    // menuitem wrapper, so they are read from the same scan, not from labels.
+    let mut leafs: Vec<(String, String)> = Vec::new();
+    for e in &first {
+        if e.get("f").and_then(Value::as_u64) != Some(0)
+            || e.get("role").and_then(Value::as_str) != Some("link")
+        {
+            continue;
+        }
+        let name = e.get("name").and_then(Value::as_str).unwrap_or("").trim().to_string();
+        let href = e.get("href").and_then(Value::as_str).unwrap_or("");
+        if TOP_LEVEL.contains(&name.as_str()) && name != "Home" && href.contains("/manage") && !labels.contains(&name) {
+            leafs.push((name, href.to_string()));
+        }
+    }
 
     let mut sections: Vec<Value> = Vec::new();
     for label in labels {
@@ -320,6 +335,11 @@ fn crawl(ops: &mut AdminOps, out: Option<&str>) -> Result<Value> {
         }
         if !pages.is_empty() {
             sections.push(json!({ "name": label, "pages": pages }));
+        }
+    }
+    for (name, href) in leafs {
+        if let Some(page) = page_from_with(&name, &href, true) {
+            sections.push(json!({ "name": name, "pages": [page] }));
         }
     }
     // Leaf sections (Settings, B2B) hold their real pages inside the section
@@ -459,11 +479,19 @@ fn leaf_page(ops: &mut AdminOps, label: &str) -> Result<Option<Value>> {
 
 /// Top-level entries, which show up inside every expanded panel and belong to
 /// the menu itself rather than to the section being read.
-const TOP_LEVEL: [&str; 8] =
-    ["Home", "Orders", "Products", "Customers", "Storefront", "Marketing", "Analytics", "Apps"];
+const TOP_LEVEL: [&str; 12] = [
+    "Home", "Orders", "Products", "Customers", "Storefront", "Marketing", "Analytics", "Apps", "B2B",
+    "Channels", "Financing", "Settings",
+];
 
 fn page_from(name: &str, href: &str) -> Option<Value> {
-    if !href.contains("/manage") || name.is_empty() || TOP_LEVEL.contains(&name) {
+    page_from_with(name, href, false)
+}
+
+/// A leaf section's own menu link is its page, even though the label matches a
+/// top-level menu name.
+fn page_from_with(name: &str, href: &str, allow_top_level: bool) -> Option<Value> {
+    if !href.contains("/manage") || name.is_empty() || (!allow_top_level && TOP_LEVEL.contains(&name)) {
         return None;
     }
     let path = href

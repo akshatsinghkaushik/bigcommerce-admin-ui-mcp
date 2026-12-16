@@ -1,0 +1,2117 @@
+{
+  "generatedAt": "2026-12-16T10:53:24Z",
+  "pages": 102,
+  "sections": [
+    {
+      "file": "docs/features/roles/content-editor/analytics.md",
+      "pages": [
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Overview",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/analytics/overview",
+          "status": "[Todo]",
+          "title": "Overview",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Insights",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/analytics/insights",
+          "status": "[Todo]",
+          "title": "Insights",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Real time",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/analytics/realtime",
+          "status": "[Todo]",
+          "title": "Real time",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Merchandising",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/analytics/merchandising",
+          "status": "[Todo]",
+          "title": "Merchandising",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Traffic NEW",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/analytics/traffic",
+          "status": "[Todo]",
+          "title": "Traffic NEW",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Purchase funnel",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/analytics/purchase-funnel",
+          "status": "[Todo]",
+          "title": "Purchase funnel",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Carts",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/analytics/carts",
+          "status": "[Todo]",
+          "title": "Carts",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "In-Store search",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/reports/in-store-search",
+          "status": "[Todo]",
+          "title": "In-Store search",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Sales tax report",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/reports/sales-tax",
+          "status": "[Todo]",
+          "title": "Sales tax report",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/analytics/b2b.jpg",
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/analytics/finance.jpg",
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "File access (WebDAV)",
+            "Storefront API Playground"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "image": "images/analytics/settings-list.jpg",
+          "name": "Settings",
+          "notes": [],
+          "optionSpace": 2,
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Analytics"
+    },
+    {
+      "file": "docs/features/roles/content-editor/apps.md",
+      "pages": [
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "App marketplace",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/marketplace/apps/homepage",
+          "status": "[Todo]",
+          "title": "App marketplace",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "My apps",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/marketplace/apps/my-apps",
+          "status": "[Todo]",
+          "title": "My apps",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Develop",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/marketplace/apps/develop",
+          "status": "[Todo]",
+          "title": "Develop",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "B2B Dev",
+          "notes": [
+            "third-party app page: installed and managed by the app, not a control panel screen"
+          ],
+          "path": "/manage/app/57695",
+          "status": "[Todo]",
+          "title": "B2B Dev",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "B2B",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/b2b",
+          "status": "[Todo]",
+          "title": "B2B",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Financing",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/finance",
+          "status": "[Todo]",
+          "title": "Financing",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Settings",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/settings-list",
+          "status": "[Todo]",
+          "title": "Settings",
+          "updated": "2026-12-16"
+        }
+      ],
+      "section": "Apps"
+    },
+    {
+      "file": "docs/features/roles/content-editor/b2b.md",
+      "pages": [
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "B2B",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/b2b",
+          "status": "[Todo]",
+          "title": "B2B",
+          "updated": "2026-12-16"
+        }
+      ],
+      "section": "B2B"
+    },
+    {
+      "file": "docs/features/roles/content-editor/channels.md",
+      "pages": [
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "B2B",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/b2b",
+          "status": "[Todo]",
+          "title": "B2B",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Channel Manager",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/channel-manager",
+          "status": "[Todo]",
+          "title": "Channel Manager",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Feedonomics Surface",
+          "notes": [
+            "third-party app page: installed and managed by the app, not a control panel screen"
+          ],
+          "path": "/manage/app/58914",
+          "status": "[Todo]",
+          "title": "Feedonomics Surface",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Financing",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/finance",
+          "status": "[Todo]",
+          "title": "Financing",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Settings",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/settings-list",
+          "status": "[Todo]",
+          "title": "Settings",
+          "updated": "2026-12-16"
+        }
+      ],
+      "section": "Channels"
+    },
+    {
+      "file": "docs/features/roles/content-editor/customers.md",
+      "pages": [
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "All customers",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/customers",
+          "status": "[Todo]",
+          "title": "All customers",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Add",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/customers/add",
+          "status": "[Todo]",
+          "title": "Add",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Import",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/customers/import",
+          "status": "[Todo]",
+          "title": "Import",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Export",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/customers/export",
+          "status": "[Todo]",
+          "title": "Export",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Customer groups",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/customers/groups",
+          "status": "[Todo]",
+          "title": "Customer groups",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/customers/b2b.jpg",
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/customers/finance.jpg",
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "File access (WebDAV)",
+            "Storefront API Playground"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "image": "images/customers/settings-list.jpg",
+          "name": "Settings",
+          "notes": [],
+          "optionSpace": 2,
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Customers"
+    },
+    {
+      "file": "docs/features/roles/content-editor/financing.md",
+      "pages": [
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Financing",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/finance",
+          "status": "[Todo]",
+          "title": "Financing",
+          "updated": "2026-12-16"
+        }
+      ],
+      "section": "Financing"
+    },
+    {
+      "file": "docs/features/roles/content-editor/marketing.md",
+      "pages": [
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Promotions",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/marketing/promotion-manager",
+          "status": "[Todo]",
+          "title": "Promotions",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "Learn more",
+            "Create a banner"
+          ],
+          "fields": [],
+          "image": "images/marketing/marketing-banners.jpg",
+          "name": "Banners",
+          "notes": [],
+          "path": "/manage/marketing/banners",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Banners",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/banners"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Abandoned cart emails",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/abandoned-cart-emails",
+          "status": "[Todo]",
+          "title": "Abandoned cart emails",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Transactional emails",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/transactional-emails",
+          "status": "[Todo]",
+          "title": "Transactional emails",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Google customer reviews",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/marketing/google-customer-reviews",
+          "status": "[Todo]",
+          "title": "Google customer reviews",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Coupon codes",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/marketing/coupons",
+          "status": "[Todo]",
+          "title": "Coupon codes",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Email marketing",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/settings/email-marketing",
+          "status": "[Todo]",
+          "title": "Email marketing",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Gift certificates",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/settings/gift-certificates",
+          "status": "[Todo]",
+          "title": "Gift certificates",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/marketing/b2b.jpg",
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/marketing/finance.jpg",
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "File access (WebDAV)",
+            "Storefront API Playground"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "image": "images/marketing/settings-list.jpg",
+          "name": "Settings",
+          "notes": [],
+          "optionSpace": 2,
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Marketing"
+    },
+    {
+      "file": "docs/features/roles/content-editor/orders.md",
+      "pages": [
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "All orders",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/orders",
+          "status": "[Todo]",
+          "title": "All orders",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Add",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/orders/add-order",
+          "status": "[Todo]",
+          "title": "Add",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Search",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/orders/search",
+          "status": "[Todo]",
+          "title": "Search",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Export",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/orders/export",
+          "status": "[Todo]",
+          "title": "Export",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Draft orders",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/orders/draft-orders",
+          "status": "[Todo]",
+          "title": "Draft orders",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Shipments",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/orders/view-shipments",
+          "status": "[Todo]",
+          "title": "Shipments",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Tracking numbers",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/orders/tracking-numbers?step=1",
+          "status": "[Todo]",
+          "title": "Tracking numbers",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Gift certificates",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/orders/gift-certificates",
+          "status": "[Todo]",
+          "title": "Gift certificates",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/orders/b2b.jpg",
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/orders/finance.jpg",
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "File access (WebDAV)",
+            "Storefront API Playground"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "image": "images/orders/settings-list.jpg",
+          "name": "Settings",
+          "notes": [],
+          "optionSpace": 2,
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Orders"
+    },
+    {
+      "file": "docs/features/roles/content-editor/products.md",
+      "pages": [
+        {
+          "actions": [
+            "All Products",
+            "Featured",
+            "Free Shipping",
+            "Last Import",
+            "Out Of Stock",
+            "Not Visible",
+            "Visible",
+            "Custom Views",
+            "Add",
+            "Confirm",
+            "Clear filter",
+            "Filter",
+            "Advanced Search",
+            "View 20",
+            "small table",
+            "large table",
+            "grid",
+            "Product SKU",
+            "Stock Level",
+            "Product Name",
+            "Price",
+            "Not Featured",
+            "Options"
+          ],
+          "columns": [
+            "Select All",
+            "Toggle Update Inventory Levels",
+            "Image",
+            "Product SKU",
+            "Stock Level",
+            "Product Name",
+            "Price",
+            "Action"
+          ],
+          "fields": [
+            {
+              "name": "select",
+              "options": [
+                "-- Choose an Action --",
+                "Bulk Edit"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "Filter by Keyword",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "image": "images/products/products.jpg",
+          "name": "All products",
+          "notes": [
+            "13 links inside table rows"
+          ],
+          "optionSpace": 4,
+          "path": "/manage/products",
+          "rows": 13,
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "View Products",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products"
+        },
+        {
+          "actions": [
+            "toggle menu",
+            "More pricing",
+            "Add category",
+            "Formats",
+            "Font Family",
+            "Font Sizes",
+            "Bullet list",
+            "Numbered list",
+            "Increase indent",
+            "Decrease indent",
+            "Fullscreen",
+            "Undo",
+            "Redo",
+            "Bold",
+            "Italic",
+            "Underline",
+            "Cut",
+            "Copy",
+            "Paste",
+            "Clear formatting",
+            "Insert/edit link",
+            "Remove link",
+            "Insert/edit image",
+            "Insert/edit media",
+            "Table",
+            "Page break",
+            "Text color",
+            "Background color",
+            "Source code",
+            "Add from URL",
+            "Upload Images",
+            "Show Advanced Pricing",
+            "Edit inventory",
+            "Add Variant Option",
+            "Add Modifier Option",
+            "+ Add Custom Fields",
+            "Reset",
+            "Cancel",
+            "Save",
+            "More Actions"
+          ],
+          "fields": [
+            {
+              "name": "Product Name *",
+              "options": [],
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "SKU",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Product Type",
+              "options": [],
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Default Price * (including tax)",
+              "options": [],
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Brand",
+              "options": [],
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Weight *",
+              "options": [],
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Manufacturer Part Number (MPN)",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Product UPC/EAN",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Global Trade Item Number (GTIN)",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Bin Picking Number (BPN)",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Tax Class",
+              "options": [],
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Search Keywords",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Sort Order",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Warranty Information",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "textarea"
+            },
+            {
+              "name": "Availability Text",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Condition",
+              "options": [],
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            },
+            {
+              "name": "Weight (KGS) *",
+              "options": [],
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Width (Centimeters)",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Height (Centimeters)",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Depth (Centimeters)",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Fixed Shipping Price",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Minimum Purchase Quantity",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Maximum Purchase Quantity",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Page Title",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Product URL *",
+              "options": [],
+              "required": true,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Meta Description",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "Object Type",
+              "options": [],
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
+          "image": "images/products/products-add.jpg",
+          "name": "Add",
+          "notes": [],
+          "optionSpace": 1000000,
+          "path": "/manage/products/add",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Add product",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add"
+        },
+        {
+          "actions": [
+            "Cancel",
+            "Search"
+          ],
+          "fields": [
+            {
+              "name": "searchQuery",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "letter",
+              "options": [
+                "-- Any Letter --",
+                "0-9",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "M",
+                "N",
+                "O",
+                "P",
+                "Q",
+                "R",
+                "S",
+                "T",
+                "U",
+                "V",
+                "W",
+                "X",
+                "Y",
+                "Z"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "brand",
+              "options": [
+                "-- All Brand Names --",
+                "Common Good",
+                "OFS",
+                "Sagaform"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "priceFrom",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "priceTo",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "soldFrom",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "soldTo",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "inventoryFrom",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "inventoryTo",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "visibility",
+              "options": [
+                "No Preference",
+                "Only visible products",
+                "Only invisible products"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "featured",
+              "options": [
+                "No Preference",
+                "Only featured products",
+                "Only non-featured products"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "freeShipping",
+              "options": [
+                "No Preference",
+                "Only free shipping",
+                "Only paid shipping"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "status",
+              "options": [
+                "No Preference",
+                "Products that can be purchased",
+                "Products that can be pre-ordered",
+                "Products that cannot be purchased"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "sortField",
+              "options": [
+                "ID",
+                "SKU",
+                "In Stock",
+                "Product Name",
+                "Price",
+                "Visible"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            },
+            {
+              "name": "sortOrder",
+              "options": [
+                "Ascending Order",
+                "Descending Order"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "image": "images/products/products-search.jpg",
+          "name": "Search",
+          "notes": [
+            "7 links inside table rows"
+          ],
+          "optionSpace": 1000000,
+          "path": "/manage/products/search",
+          "rows": 24,
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Search",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/search"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Import",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/products/import?step=1",
+          "status": "[Todo]",
+          "title": "Import",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Export",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/products/export",
+          "status": "[Todo]",
+          "title": "Export",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "Learn more",
+            "Update now",
+            "Remind me later",
+            "Create a Category",
+            "Visible In Menu?",
+            "Options"
+          ],
+          "columns": [
+            "Select All Categories",
+            "Category Name",
+            "Products",
+            "Products In Sub Cats",
+            "Visible In Menu?",
+            "Action"
+          ],
+          "fields": [
+            {
+              "name": "bulk",
+              "options": [
+                "-- Choose an Action --",
+                "Bulk Update Google Product Categories"
+              ],
+              "required": false,
+              "role": "combobox",
+              "type": "select-one"
+            }
+          ],
+          "image": "images/products/products-categories.jpg",
+          "name": "Categories",
+          "notes": [
+            "12 links inside table rows"
+          ],
+          "optionSpace": 2,
+          "path": "/manage/products/categories",
+          "rows": 6,
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Categories",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/categories"
+        },
+        {
+          "actions": [
+            "Shared options",
+            "Shared modifiers",
+            "Learn more",
+            "Add shared option",
+            "Search",
+            "0 of 0"
+          ],
+          "columns": [
+            "Option name",
+            "Display name",
+            "Type",
+            "Values",
+            "Products",
+            "Actions"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "search"
+            }
+          ],
+          "image": "images/products/products-shared-product-options.jpg",
+          "name": "Options",
+          "notes": [],
+          "optionSpace": 2,
+          "path": "/manage/products/shared-product-options",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Options",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/shared-product-options/variant"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Filtering",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/products/filters",
+          "status": "[Todo]",
+          "title": "Filtering",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Reviews",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/products/product-reviews",
+          "status": "[Todo]",
+          "title": "Reviews",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Price lists",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/products/pricelists",
+          "status": "[Todo]",
+          "title": "Price lists",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "Add a Brand…",
+            "Delete",
+            "Filter"
+          ],
+          "columns": [
+            "Brand Name",
+            "Products",
+            "Action"
+          ],
+          "fields": [
+            {
+              "name": "Filter by Keyword",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            },
+            {
+              "name": "on",
+              "options": [],
+              "required": false,
+              "role": "checkbox",
+              "type": "checkbox"
+            }
+          ],
+          "image": "images/products/products-brands.jpg",
+          "name": "Brands",
+          "notes": [
+            "5 links inside table rows"
+          ],
+          "optionSpace": 4,
+          "path": "/manage/products/brands",
+          "rows": 3,
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Brands",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/brands"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Import SKUs",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/products/import-skus?step=1",
+          "status": "[Todo]",
+          "title": "Import SKUs",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Export SKUs",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/products/export-skus",
+          "status": "[Todo]",
+          "title": "Export SKUs",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/products/b2b.jpg",
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/products/finance.jpg",
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "File access (WebDAV)",
+            "Storefront API Playground"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "image": "images/products/settings-list.jpg",
+          "name": "Settings",
+          "notes": [],
+          "optionSpace": 2,
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Products"
+    },
+    {
+      "file": "docs/features/roles/content-editor/settings.md",
+      "pages": [
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Settings",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/settings-list",
+          "status": "[Todo]",
+          "title": "Settings",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Store profile Basic information about your business",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/store-profile-ui",
+          "status": "[Todo]",
+          "title": "Store profile Basic information about your business",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Localization Languages and regional settings for your storef",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/localization-settings-ui",
+          "status": "[Todo]",
+          "title": "Localization Languages and regional settings for your storef",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Currencies Currencies customers will see and be charged in a",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/ng-currencies",
+          "status": "[Todo]",
+          "title": "Currencies Currencies customers will see and be charged in a",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Payments Payment methods for the currencies you support in y",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/payments-settings-ui",
+          "status": "[Todo]",
+          "title": "Payments Payment methods for the currencies you support in y",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Locations Locations represent the physical places where you",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/inventory-locations-app",
+          "status": "[Todo]",
+          "title": "Locations Locations represent the physical places where you",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Pick up methods Create and edit in-person pick up methods fo",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/pickup-methods",
+          "status": "[Todo]",
+          "title": "Pick up methods Create and edit in-person pick up methods fo",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Shipping Store's origin address, shipping zones, and shippin",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/ng-shipping-manager",
+          "status": "[Todo]",
+          "title": "Shipping Store's origin address, shipping zones, and shippin",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Tax Your own tax rules and recommended services",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/tax",
+          "status": "[Todo]",
+          "title": "Tax Your own tax rules and recommended services",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Statuses Order statuses and order status descriptions",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/ng-order-statuses",
+          "status": "[Todo]",
+          "title": "Statuses Order statuses and order status descriptions",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Inventory What shoppers will see when a product is out of st",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/inventory-settings-ui",
+          "status": "[Todo]",
+          "title": "Inventory What shoppers will see when a product is out of st",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "Preferences",
+            "Dismiss Makeswift on Stencil promo",
+            "Enable in Channels",
+            "Learn more",
+            "0",
+            "2",
+            "13",
+            "6"
+          ],
+          "fields": [],
+          "image": "images/settings/microapps-promotions-settings-ui.jpg",
+          "name": "Promotions and coupons Promotion calculation rules and coupo",
+          "notes": [
+            "controls appear after scrolling"
+          ],
+          "path": "/manage/microapps/promotions-settings-ui",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Promotions and coupons Promotion calculation rules and coupo",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/promotions-settings-ui"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "301 Redirects 301 redirect tells search engines that a page",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/redirects?page&limit&sort&direction",
+          "status": "[Todo]",
+          "title": "301 Redirects 301 redirect tells search engines that a page",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Data solutions Web analytics, data warehouses, business inte",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/microapps/data-solutions-ui",
+          "status": "[Todo]",
+          "title": "Data solutions Web analytics, data warehouses, business inte",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "Preferences",
+            "Dismiss Makeswift on Stencil promo",
+            "Enable in Channels",
+            "Learn more",
+            "0",
+            "2",
+            "13",
+            "6"
+          ],
+          "fields": [],
+          "image": "images/settings/microapps-api-accounts-ui.jpg",
+          "name": "Store-level API accounts Create specific permissions for som",
+          "notes": [],
+          "path": "/manage/microapps/api-accounts-ui",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Design your storefront in a new way",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/dashboard"
+        },
+        {
+          "actions": [
+            "Preferences",
+            "Dismiss Makeswift on Stencil promo",
+            "Enable in Channels",
+            "Learn more",
+            "0",
+            "2",
+            "13",
+            "6"
+          ],
+          "fields": [],
+          "image": "images/settings/microapps-api-accounts-ui-storefront-tokens.jpg",
+          "name": "Storefront API tokens View and revoke tokens used to access",
+          "notes": [],
+          "path": "/manage/microapps/api-accounts-ui/storefront-tokens",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Design your storefront in a new way",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/dashboard"
+        },
+        {
+          "actions": [
+            "Preferences",
+            "Dismiss Makeswift on Stencil promo",
+            "Enable in Channels",
+            "Learn more",
+            "0",
+            "2",
+            "13",
+            "6"
+          ],
+          "fields": [],
+          "image": "images/settings/microapps-ai-labs-ui-mcp-settings.jpg",
+          "name": "MCP NEW Enable and configure Model Context Protocol endpoint",
+          "notes": [],
+          "path": "/manage/microapps/ai-labs-ui/mcp-settings",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Design your storefront in a new way",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/dashboard"
+        }
+      ],
+      "section": "Settings"
+    },
+    {
+      "file": "docs/features/roles/content-editor/storefront.md",
+      "pages": [
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Themes",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/storefront-manager/my-themes",
+          "status": "[Todo]",
+          "title": "Themes",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Themes marketplace",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/marketplace/themes",
+          "status": "[Todo]",
+          "title": "Themes marketplace",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Logo",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/storefront-manager/logo",
+          "status": "[Todo]",
+          "title": "Logo",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Home page carousel",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/storefront-manager/carousel",
+          "status": "[Todo]",
+          "title": "Home page carousel",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Social media links",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/storefront-manager/social",
+          "status": "[Todo]",
+          "title": "Social media links",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Script manager",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/script-manager",
+          "status": "[Todo]",
+          "title": "Script manager",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "Create a Web Page",
+            "Options"
+          ],
+          "columns": [
+            "Select All",
+            "Page Name",
+            "Page Type",
+            "Created",
+            "Last Modified",
+            "Visible",
+            "Action"
+          ],
+          "fields": [],
+          "image": "images/storefront/content-pages.jpg",
+          "name": "Web pages",
+          "notes": [
+            "29 links inside table rows"
+          ],
+          "path": "/manage/content/pages",
+          "rows": 15,
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "View Web Pages",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/pages"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Blog",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/content/blog",
+          "status": "[Todo]",
+          "title": "Blog",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "Upload Images...",
+            "Delete Selected"
+          ],
+          "fields": [],
+          "image": "images/storefront/content-image-manager.jpg",
+          "name": "Image manager",
+          "notes": [],
+          "path": "/manage/content/image-manager",
+          "rows": 3,
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Image manager",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/image-manager"
+        },
+        {
+          "actions": [],
+          "fields": [],
+          "image": null,
+          "name": "Gift certificate templates",
+          "notes": [
+            "page did not load"
+          ],
+          "path": "/manage/storefront-manager/gift-certificates",
+          "status": "[Todo]",
+          "title": "Gift certificate templates",
+          "updated": "2026-12-16"
+        },
+        {
+          "actions": [
+            "independent IDC study",
+            "case studies",
+            "Book a demo",
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/storefront/b2b.jpg",
+          "name": "B2B",
+          "notes": [],
+          "path": "/manage/b2b",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Supercharge your B2B selling with B2B Edition",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/b2b"
+        },
+        {
+          "actions": [
+            "Learn more"
+          ],
+          "fields": [],
+          "image": "images/storefront/finance.jpg",
+          "name": "Financing",
+          "notes": [],
+          "path": "/manage/finance",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Financing",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/finance"
+        },
+        {
+          "actions": [
+            "File access (WebDAV)",
+            "Storefront API Playground"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "options": [],
+              "required": false,
+              "role": "textbox",
+              "type": "text"
+            }
+          ],
+          "image": "images/storefront/settings-list.jpg",
+          "name": "Settings",
+          "notes": [],
+          "optionSpace": 2,
+          "path": "/manage/settings-list",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Settings",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list"
+        }
+      ],
+      "section": "Storefront"
+    }
+  ],
+  "supported": 31
+}

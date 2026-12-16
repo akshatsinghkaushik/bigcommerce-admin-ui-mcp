@@ -17,6 +17,19 @@ def load(path):
         return json.load(fh)
 
 
+def reachable(page):
+    """Supported, and the page it landed on is the page asked for.
+
+    A denied route often redirects to the dashboard, which loads perfectly well;
+    counting that as reachable would overstate what the role can do.
+    """
+    if page.get("status") != "[Supported]":
+        return False
+    url = (page.get("url") or "").split("?")[0].split("#")[0]
+    want = page.get("path", "").split("?")[0]
+    return want in url
+
+
 def by_path(doc):
     out = {}
     for section in doc.get("sections", []):
@@ -30,7 +43,7 @@ def main(argv):
         print(__doc__)
         return 2
     base, role = by_path(load(argv[1])), by_path(load(argv[2]))
-    denied = sorted(p for p in base if p not in role or role[p][1].get("status") != "[Supported]")
+    denied = sorted(p for p in base if p not in role or not reachable(role[p][1]))
     allowed = sorted(p for p in base if p not in denied)
     print(f"# Role diff\n")
     print(f"- administrator routes: {len(base)}")

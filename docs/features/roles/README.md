@@ -9,7 +9,7 @@ role, so "what can this person do" is a diff rather than an opinion.
 | Role | Profile | Inventory | Status |
 | --- | --- | --- | --- |
 | Store owner / administrator | `~/.local/share/bigcommerce-admin-ui-mcp/profile` | [../README.md](../README.md) | 100 of 102 routes supported |
-| Content editor (custom) | `~/.local/share/bigcommerce-admin-ui-mcp/profile-editor` | `roles/content-editor/` | awaiting sign-in |
+| Content editor (custom) | `~/.local/share/bigcommerce-admin-ui-mcp/profile-editor` | `roles/content-editor/` | 13 of 78 routes reachable, see [content-editor.md](content-editor.md) |
 
 ## The content editor account
 

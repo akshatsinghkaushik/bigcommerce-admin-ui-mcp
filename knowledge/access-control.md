@@ -69,6 +69,17 @@ name are still different roles; match on the role id, not the label.
 3. Never use this reference to plan around a permission the account does not
    have. Ask the human to act as an account that does.
 
+## Observed: a products-only role
+
+A user with products and storefront content, and nothing else, reached 13 of the
+78 routes an administrator reaches: products 6 of 13, content 2 of 3, the B2B,
+Financing and Settings landing pages, and one microapp. Everything under orders,
+customers, settings, microapps and marketplace was refused.
+
+The full matrix, including every denied route, is
+`docs/features/roles/content-editor.md`. It was produced by driving the control
+panel as that account, not by reading a permission table.
+
 ## Evidence
 
 Everything above is checkable in the UI: Settings > Staff accounts lists staff

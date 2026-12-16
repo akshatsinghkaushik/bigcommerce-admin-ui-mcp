@@ -84,6 +84,10 @@ Columns: Select Orders, Coupon name, Coupon code, Discount, Expiration, Uses, En
 
 Actions: [Learn more], General settings, Subscribers, Cancel, Save.
 
+Rows on screen: 2.
+
+Notes: 1 links inside table rows.
+
 ## Gift certificates [Supported]
 
 `/manage/settings/gift-certificates` - updated 2026-12-16
