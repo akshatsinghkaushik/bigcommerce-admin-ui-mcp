@@ -127,6 +127,13 @@ the matrix below is the evidence.
 - `/manage/storefront-manager/social`
 - `/manage/transactional-emails`
 
+## The same account in the permission matrix
+
+The [permission matrix](matrix/README.md) sets this account's permissions one
+configuration at a time and probes a fixed route set. With the curated set it
+reaches 9 of those 18 routes, and [findings.md](matrix/findings.md) names the
+permission behind each page.
+
 ## How this was produced
 
 The invite was accepted and a password set through the control panel, driven by

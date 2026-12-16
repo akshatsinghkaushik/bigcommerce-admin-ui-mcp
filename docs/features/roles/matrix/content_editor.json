@@ -344,6 +344,18 @@
         "Open Resource Center"
       ]
     },
+    "/manage/settings/users": {
+      "area": "settings",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/users",
+      "actions": []
+    },
+    "/manage/microapps/tax": {
+      "area": "settings",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/tax",
+      "actions": []
+    },
     "/manage/storefront-manager/my-themes": {
       "area": "storefront",
       "state": "refused",

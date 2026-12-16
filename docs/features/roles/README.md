@@ -9,7 +9,8 @@ role, so "what can this person do" is a diff rather than an opinion.
 | Role | Profile | Inventory | Status |
 | --- | --- | --- | --- |
 | Store owner / administrator | `~/.local/share/bigcommerce-admin-ui-mcp/profile` | [../README.md](../README.md) | 100 of 102 routes supported |
-| Content editor (custom) | `~/.local/share/bigcommerce-admin-ui-mcp/profile-editor` | `roles/content-editor/` | 13 of 78 routes reachable, see [content-editor.md](content-editor.md) |
+| Content editor (custom) | `~/.local/share/bigcommerce-admin-ui-mcp/profile-editor` | `roles/content-editor/` | 13 of 78 routes reachable, 9 of 18 in the matrix probe, see [content-editor.md](content-editor.md) |
+| Every other permission set | same profile, permissions edited between runs | [matrix/](matrix/README.md) | 19 configurations measured; [findings.md](matrix/findings.md) says what gates what |
 
 ## The content editor account
 
