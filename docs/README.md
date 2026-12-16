@@ -8,6 +8,7 @@
 | [architecture.md](architecture.md) | how the driver works: browser, frames, input, screenshots |
 | [audit-and-reports.md](audit-and-reports.md) | the audit line, both reports, the network map, the video |
 | [maintaining.md](maintaining.md) | refreshing the map, the inventory and the changelog |
+| [media/](media/README.md) | sample GIFs of real operations, generated from run videos |
 
 The features inventory is generated, not hand written. Everything else here is
 prose that a person maintains.

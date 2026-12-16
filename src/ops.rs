@@ -154,6 +154,12 @@ impl AdminOps {
         }
         let started = Instant::now();
         let outcome = f(self);
+        // Give the renderer a beat to paint the settled page: screencast frames
+        // only exist when something was painted, and the result is the frame
+        // that matters.
+        if let Ok(browser) = self.browser() {
+            browser.pump(400);
+        }
         self.touch();
         let network = self.browser().map(|b| b.take_network()).unwrap_or_default();
         let calls: Vec<Value> = network
@@ -632,6 +638,12 @@ impl AdminOps {
                 };
                 if let Some(browser) = self.browser.as_mut() {
                     browser.pump(500);
+                    // End the video on the run's final state, not on whichever
+                    // paint happened to be the last one we read.
+                    let frame = session.dir.join("frames").join("zz-final.jpg");
+                    if browser.screenshot_jpeg(&frame, 70).is_ok() {
+                        session.add_frame("frames/zz-final.jpg");
+                    }
                 }
                 session.stop(&self.cfg.store_url)
             }
@@ -716,6 +728,11 @@ impl AdminOps {
                 }
             },
         }
+    }
+
+    /// Capture the current page as a JPEG, for the feature docs.
+    pub fn screenshot_jpeg_to(&mut self, file: &std::path::Path, quality: u8) -> Result<()> {
+        self.browser()?.screenshot_jpeg(file, quality)
     }
 
     /// Raw position lookup and press, used by the map crawler: it drives dozens

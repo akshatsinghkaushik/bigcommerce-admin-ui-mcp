@@ -8,6 +8,9 @@ The pattern is always the same: read, act by reference, read again. Refs expire
 when the page changes, which is why every recipe between two actions has a
 `bc_page` in it.
 
+Four of these have a recorded sample in [../media/](../media/README.md), cut from
+the video a run produces.
+
 ## Read a list, and the calls behind it
 
 > "Show me the first 20 products and tell me the shape of the table."
@@ -20,6 +23,8 @@ bc_query  { "selector": "table tbody tr", "limit": 20 }
 
 The `bc_query` rows carry the text, the href and any checkbox state, which is
 usually enough without reading the page as prose.
+
+![browse products](../media/browse-products.gif)
 
 ## Filter a list
 
@@ -36,6 +41,8 @@ bc_query  { "selector": "table tbody tr" }
 The click returns the network calls it made, so the run records the request that
 did the work.
 
+![filter products](../media/filter-products.gif)
+
 ## Open a create form without saving
 
 > "Open the add product form and tell me every field it wants."
@@ -47,6 +54,8 @@ bc_page   { "mode": "elements", "max": 200 }
 
 The form is a React screen inside the content frame. Its fields come back with
 their required state and, for selects, their options.
+
+![open the add product form](../media/open-add-product.gif)
 
 ## Fill a text field, verify it stuck
 

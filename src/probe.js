@@ -77,8 +77,13 @@ const __bc = (() => {
     if (el.tagName === 'SELECT') {
       return coll(el.getAttribute('aria-label') || el.getAttribute('name') || '') || 'select';
     }
-    const txt = coll(el.innerText);
-    if (txt) return txt.slice(0, 90);
+    // Cards and links often carry a title and a description in one block. The
+    // first line is the name; the rest is prose about it.
+    const first = String(el.innerText || '')
+      .split('\n')
+      .map(coll)
+      .find((line) => line.length > 0);
+    if (first) return first.slice(0, 90);
     return coll(el.getAttribute('placeholder') || el.getAttribute('title') || el.getAttribute('alt') || el.getAttribute('name') || el.value).slice(0, 90);
   }
 

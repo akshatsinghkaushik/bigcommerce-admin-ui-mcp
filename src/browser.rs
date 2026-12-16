@@ -488,6 +488,24 @@ impl Browser {
         Ok(())
     }
 
+    /// A JPEG straight from the renderer, for pages that go into a document.
+    pub fn screenshot_jpeg(&mut self, file: &Path, quality: u8) -> Result<()> {
+        let result = self.send(
+            "Page.captureScreenshot",
+            json!({ "format": "jpeg", "quality": quality }),
+            None,
+        )?;
+        let data = result.get("data").and_then(Value::as_str).unwrap_or("");
+        let bytes = base64::engine::general_purpose::STANDARD
+            .decode(data)
+            .map_err(|e| AppError::new("bad_output", e.to_string()))?;
+        if let Some(parent) = file.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        std::fs::write(file, bytes)?;
+        Ok(())
+    }
+
     pub fn screenshot(&mut self, file: &Path) -> Result<()> {
         let result = self.send("Page.captureScreenshot", json!({ "format": "png" }), None)?;
         let data = result.get("data").and_then(Value::as_str).unwrap_or("");

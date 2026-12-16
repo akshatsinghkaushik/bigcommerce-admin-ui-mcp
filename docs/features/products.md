@@ -1,12 +1,14 @@
 # Products
 
-16 pages, 14 supported by the MCP driver.
+16 pages, 14 supported by the MCP driver. Updated 2026-12-16.
 
 Status legend is in [README.md](README.md).
 
 ## View Products [Supported]
 
-`/manage/products`
+`/manage/products` - updated 2026-12-16
+
+![View Products](images/products/products.jpg)
 
 Actions: All Products, Featured, Free Shipping, Last Import, Out Of Stock, Not Visible, Visible, Custom Views, Add, Confirm, Clear filter, Filter, Advanced Search, View 20, small table, large table, grid.
 
@@ -17,7 +19,9 @@ Notes: 56 links inside table rows.
 
 ## Add product [Supported]
 
-`/manage/products/add`
+`/manage/products/add` - updated 2026-12-16
+
+![Add product](images/products/products-add.jpg)
 
 Actions: toggle menu, More pricing, Add category, Formats, Font Family, Font Sizes, Bullet list, Numbered list, Increase indent, Decrease indent, Fullscreen, Undo, Redo, Bold, Italic, Underline, Cut, Copy, Paste, Clear formatting, Insert/edit link, Remove link, Insert/edit image, Insert/edit media, Table, Page break, Text color, Background color, Source code, Add from URL, Upload Images, Show Advanced Pricing, Edit inventory, Add Variant Option, Add Modifier Option, + Add Custom Fields, Reset, Cancel, Save, More Actions.
 
@@ -52,7 +56,9 @@ Actions: toggle menu, More pricing, Add category, Formats, Font Family, Font Siz
 
 ## Search [Supported]
 
-`/manage/products/search`
+`/manage/products/search` - updated 2026-12-16
+
+![Search](images/products/products-search.jpg)
 
 Actions: Cancel, Search.
 
@@ -76,7 +82,9 @@ Notes: 7 links inside table rows.
 
 ## Import [WIP]
 
-`/manage/products/import?step=1`
+`/manage/products/import?step=1` - updated 2026-12-16
+
+![Import](images/products/products-import-step-1.jpg)
 
 - field `importfile` (file)
 - field `Checkbox Multi-choice (radio) Multi-choice (rectangle) Multi-choice (select) Product Pick List Product Pick List with images Swatch` (select-one, options: Checkbox, Multi-choice (radio), Multi-choice (rectangle), Multi-choice (select), Product Pick List, Product Pick List with images, Swatch)
@@ -87,7 +95,9 @@ Notes: file input: importfile; 5 links inside table rows.
 
 ## Export products [Supported]
 
-`/manage/products/export`
+`/manage/products/export` - updated 2026-12-16
+
+![Export products](images/products/products-export.jpg)
 
 Actions: create a new export template, Learn more, View updates, tutorial, Export options, Export preview, Cancel, Continue.
 
@@ -95,7 +105,9 @@ Actions: create a new export template, Learn more, View updates, tutorial, Expor
 
 ## Categories [Supported]
 
-`/manage/products/categories`
+`/manage/products/categories` - updated 2026-12-16
+
+![Categories](images/products/products-categories.jpg)
 
 Actions: Learn more, Update now, Remind me later, Create a Category.
 
@@ -105,7 +117,9 @@ Notes: 19 links inside table rows.
 
 ## Options [Supported]
 
-`/manage/products/shared-product-options`
+`/manage/products/shared-product-options` - updated 2026-12-16
+
+![Options](images/products/products-shared-product-options.jpg)
 
 Actions: Shared options, Shared modifiers, Learn more, Add shared option, Search, 0 of 0.
 
@@ -113,7 +127,9 @@ Actions: Shared options, Shared modifiers, Learn more, Add shared option, Search
 
 ## Filtering products [Supported]
 
-`/manage/products/filters`
+`/manage/products/filters` - updated 2026-12-16
+
+![Filtering products](images/products/products-filters.jpg)
 
 Actions: Learn More, Enable Product Filters, Enable Later, toggle menu, Save.
 
@@ -125,7 +141,9 @@ Notes: 7 links inside table rows.
 
 ## Reviews [Supported]
 
-`/manage/products/product-reviews`
+`/manage/products/product-reviews` - updated 2026-12-16
+
+![Reviews](images/products/products-product-reviews.jpg)
 
 Actions: Delete Selected, Approve Selected, Disapprove Selected, Clear filter, Filter.
 
@@ -135,13 +153,17 @@ Notes: 14 links inside table rows.
 
 ## Price lists [Supported]
 
-`/manage/products/pricelists`
+`/manage/products/pricelists` - updated 2026-12-16
+
+![Price lists](images/products/products-pricelists.jpg)
 
 Actions: Create new, Support and resources, Share your feedback, Continue.
 
 ## Brands [Supported]
 
-`/manage/products/brands`
+`/manage/products/brands` - updated 2026-12-16
+
+![Brands](images/products/products-brands.jpg)
 
 Actions: Add a Brand…, Delete, Filter.
 
@@ -152,7 +174,9 @@ Notes: 5 links inside table rows.
 
 ## Import SKUs [WIP]
 
-`/manage/products/import-skus?step=1`
+`/manage/products/import-skus?step=1` - updated 2026-12-16
+
+![Import SKUs](images/products/products-import-skus-step-1.jpg)
 
 - field `importfile` (file)
 - field `FieldSeparator` (text)
@@ -162,7 +186,9 @@ Notes: file input: importfile; 6 links inside table rows.
 
 ## Export SKUs [Supported]
 
-`/manage/products/export-skus`
+`/manage/products/export-skus` - updated 2026-12-16
+
+![Export SKUs](images/products/products-export-skus.jpg)
 
 Actions: create a new export template, Learn more, View updates, tutorial, Export options, Export preview, Cancel, Continue.
 
@@ -170,20 +196,26 @@ Actions: create a new export template, Learn more, View updates, tutorial, Expor
 
 ## Supercharge your B2B selling with B2B Edition [Supported]
 
-`/manage/b2b`
+`/manage/b2b` - updated 2026-12-16
+
+![Supercharge your B2B selling with B2B Edition](images/products/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
 ## Financing [Supported]
 
-`/manage/finance`
+`/manage/finance` - updated 2026-12-16
+
+![Financing](images/products/finance.jpg)
 
 Actions: Learn more.
 
 ## Settings [Supported]
 
-`/manage/settings-list`
+`/manage/settings-list` - updated 2026-12-16
 
-Actions: Store profile Basic information about your business, Localization Languages and regional settings for your storefronts, Currencies Currencies customers will see and be charged in at your store, Payments Payment methods for the currencies you support in your store, Locations Locations represent the physical places where you stock inventory, Pick up methods Create and edit in-person pick up methods for online orders., Shipping Store's origin address, shipping zones, and shipping services, Tax Your own tax rules and recommended services, Display Settings related to displaying products, categories, control panel etc., Share Social sharing settings on product pages and blog posts, URL structure Product, category and web pages URL settings, Search NEW Default product sort, default content sort, search logic, Security & Privacy Security & privacy settings for storefront and control panel, Miscellaneous Email settings, advanced store settings, order settings, throttler, Returns Products return rules, Statuses Order statuses and order status descriptions, Inventory What shoppers will see when a product is out of stock, etc., Gift wrapping Name your gift wrapping option, set a price, etc., Comments Shoppers comments about products, Promotions and coupons Promotion calculation rules and coupon limits, Domain name Buy a new domain or add an existing one, Email & DNS records Manage your domain, subdomain, and email records, SSL certificates Encrypting Internet traffic and verifying server identity, Accounting Connecting accounting software, Checkout Features that minimize friction and smooth process of checkout, Account sign up form List of form fields for signup, addresses on checkout etc., Export templates Orders, customers and products export settings, Store logs System logs and staff action logs rules, File access (WebDAV) Application that allows uploading files to store's server, Users Providing access to the administration area of your store, Storefront API Playground API queries examples and additional information, Storefront API tokens View and revoke tokens used to access the Storefront API, MCP NEW Enable and configure Model Context Protocol endpoints for AI agents.
+![Settings](images/products/settings-list.jpg)
+
+Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 
 - field `Search` (text)

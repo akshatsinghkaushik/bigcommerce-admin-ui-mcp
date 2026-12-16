@@ -1,12 +1,14 @@
 # Orders
 
-11 pages, 10 supported by the MCP driver.
+11 pages, 10 supported by the MCP driver. Updated 2026-12-16.
 
 Status legend is in [README.md](README.md).
 
 ## View orders [Supported]
 
-`/manage/orders`
+`/manage/orders` - updated 2026-12-16
+
+![View orders](images/orders/orders.jpg)
 
 Actions: All orders, Awaiting payment, Awaiting fulfillment, Awaiting shipment, High risk, Pre-orders, On Backorder, More, Custom views, Add, Export all, Confirm, Clear filter, Filter, Advanced search.
 
@@ -15,7 +17,9 @@ Actions: All orders, Awaiting payment, Awaiting fulfillment, Awaiting shipment, 
 
 ## Add an order [Supported]
 
-`/manage/orders/add-order`
+`/manage/orders/add-order` - updated 2026-12-16
+
+![Add an order](images/orders/orders-add-order.jpg)
 
 Actions: Learn more, Take me there, Cancel, Back, Next.
 
@@ -33,7 +37,9 @@ Actions: Learn more, Take me there, Cancel, Back, Next.
 
 ## Search orders [Supported]
 
-`/manage/orders/search`
+`/manage/orders/search` - updated 2026-12-16
+
+![Search orders](images/orders/orders-search.jpg)
 
 Actions: Cancel, Search.
 
@@ -54,19 +60,25 @@ Actions: Cancel, Search.
 
 ## Export orders [Supported]
 
-`/manage/orders/export`
+`/manage/orders/export` - updated 2026-12-16
+
+![Export orders](images/orders/orders-export.jpg)
 
 Actions: create a new one..
 
 ## Draft orders Add new [Supported]
 
-`/manage/orders/draft-orders`
+`/manage/orders/draft-orders` - updated 2026-12-16
+
+![Draft orders Add new](images/orders/orders-draft-orders.jpg)
 
 Actions: Add new.
 
 ## View shipments [Supported]
 
-`/manage/orders/view-shipments`
+`/manage/orders/view-shipments` - updated 2026-12-16
+
+![View shipments](images/orders/orders-view-shipments.jpg)
 
 Actions: All shipments, Custom views, SaveContinueButton1, Export all, Clear filter, Filter, Search.
 
@@ -74,7 +86,9 @@ Actions: All shipments, Custom views, SaveContinueButton1, Export all, Clear fil
 
 ## Tracking numbers [WIP]
 
-`/manage/orders/tracking-numbers?step=1`
+`/manage/orders/tracking-numbers?step=1` - updated 2026-12-16
+
+![Tracking numbers](images/orders/orders-tracking-numbers-step-1.jpg)
 
 - field `updateOrderStatus` (select-one, options: -- Do not update --, Pending, Awaiting payment, Awaiting fulfillment, Awaiting shipment, Awaiting pickup, Partially shipped, Completed, Shipped, Cancelled, Declined, Refunded)
 - field `importfile` (file)
@@ -85,7 +99,9 @@ Notes: file input: importfile; 2 links inside table rows.
 
 ## Gift certificates [Supported]
 
-`/manage/orders/gift-certificates`
+`/manage/orders/gift-certificates` - updated 2026-12-16
+
+![Gift certificates](images/orders/orders-gift-certificates.jpg)
 
 Actions: customize your gift certificate email, All gift certificates, Custom views, Clear filter, Filter, Advanced search.
 
@@ -95,20 +111,26 @@ Notes: 7 links inside table rows.
 
 ## Supercharge your B2B selling with B2B Edition [Supported]
 
-`/manage/b2b`
+`/manage/b2b` - updated 2026-12-16
+
+![Supercharge your B2B selling with B2B Edition](images/orders/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
 ## Financing [Supported]
 
-`/manage/finance`
+`/manage/finance` - updated 2026-12-16
+
+![Financing](images/orders/finance.jpg)
 
 Actions: Learn more.
 
 ## Settings [Supported]
 
-`/manage/settings-list`
+`/manage/settings-list` - updated 2026-12-16
 
-Actions: Store profile Basic information about your business, Localization Languages and regional settings for your storefronts, Currencies Currencies customers will see and be charged in at your store, Payments Payment methods for the currencies you support in your store, Locations Locations represent the physical places where you stock inventory, Pick up methods Create and edit in-person pick up methods for online orders., Shipping Store's origin address, shipping zones, and shipping services, Tax Your own tax rules and recommended services, Display Settings related to displaying products, categories, control panel etc., Share Social sharing settings on product pages and blog posts, URL structure Product, category and web pages URL settings, Search NEW Default product sort, default content sort, search logic, Security & Privacy Security & privacy settings for storefront and control panel, Miscellaneous Email settings, advanced store settings, order settings, throttler, Returns Products return rules, Statuses Order statuses and order status descriptions, Inventory What shoppers will see when a product is out of stock, etc., Gift wrapping Name your gift wrapping option, set a price, etc., Comments Shoppers comments about products, Promotions and coupons Promotion calculation rules and coupon limits, Domain name Buy a new domain or add an existing one, Email & DNS records Manage your domain, subdomain, and email records, SSL certificates Encrypting Internet traffic and verifying server identity, Accounting Connecting accounting software, Checkout Features that minimize friction and smooth process of checkout, Account sign up form List of form fields for signup, addresses on checkout etc., Export templates Orders, customers and products export settings, Store logs System logs and staff action logs rules, File access (WebDAV) Application that allows uploading files to store's server, Users Providing access to the administration area of your store, Storefront API Playground API queries examples and additional information, Storefront API tokens View and revoke tokens used to access the Storefront API, MCP NEW Enable and configure Model Context Protocol endpoints for AI agents.
+![Settings](images/orders/settings-list.jpg)
+
+Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 
 - field `Search` (text)

@@ -127,6 +127,12 @@ impl Session {
             .unwrap_or_default()
     }
 
+    /// Register a frame the caller already wrote, so it lands in the video.
+    pub fn add_frame(&self, relative: &str) {
+        let line = json!({ "file": relative, "ts": now_ms() });
+        let _ = append_line(&self.dir.join("frames.jsonl"), &line.to_string());
+    }
+
     pub fn tail(&self, limit: usize) -> Vec<Value> {
         let Ok(raw) = fs::read_to_string(self.dir.join("audit.jsonl")) else {
             return Vec::new();

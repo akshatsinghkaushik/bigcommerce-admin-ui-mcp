@@ -1,109 +1,143 @@
 # Settings
 
-17 pages, 1 supported by the MCP driver.
+17 pages, 1 supported by the MCP driver. Updated 2026-12-16.
 
 Status legend is in [README.md](README.md).
 
 ## Settings [Supported]
 
-`/manage/settings-list`
+`/manage/settings-list` - updated 2026-12-16
 
-Actions: Store profile Basic information about your business, Localization Languages and regional settings for your storefronts, Currencies Currencies customers will see and be charged in at your store, Payments Payment methods for the currencies you support in your store, Locations Locations represent the physical places where you stock inventory, Pick up methods Create and edit in-person pick up methods for online orders., Shipping Store's origin address, shipping zones, and shipping services, Tax Your own tax rules and recommended services, Display Settings related to displaying products, categories, control panel etc., Share Social sharing settings on product pages and blog posts, URL structure Product, category and web pages URL settings, Search NEW Default product sort, default content sort, search logic, Security & Privacy Security & privacy settings for storefront and control panel, Miscellaneous Email settings, advanced store settings, order settings, throttler, Returns Products return rules, Statuses Order statuses and order status descriptions, Inventory What shoppers will see when a product is out of stock, etc., Gift wrapping Name your gift wrapping option, set a price, etc., Comments Shoppers comments about products, Promotions and coupons Promotion calculation rules and coupon limits, Domain name Buy a new domain or add an existing one, Email & DNS records Manage your domain, subdomain, and email records, SSL certificates Encrypting Internet traffic and verifying server identity, Accounting Connecting accounting software, Checkout Features that minimize friction and smooth process of checkout, Account sign up form List of form fields for signup, addresses on checkout etc., Export templates Orders, customers and products export settings, Store logs System logs and staff action logs rules, File access (WebDAV) Application that allows uploading files to store's server, Users Providing access to the administration area of your store, Storefront API Playground API queries examples and additional information, Storefront API tokens View and revoke tokens used to access the Storefront API, MCP NEW Enable and configure Model Context Protocol endpoints for AI agents.
+![Settings](images/settings/settings-list.jpg)
+
+Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 
 - field `Search` (text)
 
 ## Store profile [WIP]
 
-`/manage/microapps/store-profile-ui`
+`/manage/microapps/store-profile-ui` - updated 2026-12-16
+
+![Store profile](images/settings/microapps-store-profile-ui.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Localization [WIP]
 
-`/manage/microapps/localization-settings-ui`
+`/manage/microapps/localization-settings-ui` - updated 2026-12-16
+
+![Localization](images/settings/microapps-localization-settings-ui.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Currencies [WIP]
 
-`/manage/microapps/ng-currencies`
+`/manage/microapps/ng-currencies` - updated 2026-12-16
+
+![Currencies](images/settings/microapps-ng-currencies.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Payment methods [WIP]
 
-`/manage/microapps/payments-settings-ui`
+`/manage/microapps/payments-settings-ui` - updated 2026-12-16
+
+![Payment methods](images/settings/microapps-payments-settings-ui.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Locations [WIP]
 
-`/manage/microapps/inventory-locations-app`
+`/manage/microapps/inventory-locations-app` - updated 2026-12-16
+
+![Locations](images/settings/microapps-inventory-locations-app.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Pick up in-store [WIP]
 
-`/manage/microapps/pickup-methods`
+`/manage/microapps/pickup-methods` - updated 2026-12-16
+
+![Pick up in-store](images/settings/microapps-pickup-methods.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Shipping [WIP]
 
-`/manage/microapps/ng-shipping-manager`
+`/manage/microapps/ng-shipping-manager` - updated 2026-12-16
+
+![Shipping](images/settings/microapps-ng-shipping-manager.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Tax Add tax service [WIP]
 
-`/manage/microapps/tax`
+`/manage/microapps/tax` - updated 2026-12-16
+
+![Tax Add tax service](images/settings/microapps-tax.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Order Statuses [WIP]
 
-`/manage/microapps/ng-order-statuses`
+`/manage/microapps/ng-order-statuses` - updated 2026-12-16
+
+![Order Statuses](images/settings/microapps-ng-order-statuses.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Inventory [WIP]
 
-`/manage/microapps/inventory-settings-ui`
+`/manage/microapps/inventory-settings-ui` - updated 2026-12-16
+
+![Inventory](images/settings/microapps-inventory-settings-ui.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Promotions and coupons [WIP]
 
-`/manage/microapps/promotions-settings-ui`
+`/manage/microapps/promotions-settings-ui` - updated 2026-12-16
+
+![Promotions and coupons](images/settings/microapps-promotions-settings-ui.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Redirects [WIP]
 
-`/manage/microapps/redirects?page&limit&sort&direction`
+`/manage/microapps/redirects?page&limit&sort&direction` - updated 2026-12-16
+
+![Redirects](images/settings/microapps-redirects-page-limit-sort-direction.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Data solutions [WIP]
 
-`/manage/microapps/data-solutions-ui`
+`/manage/microapps/data-solutions-ui` - updated 2026-12-16
+
+![Data solutions](images/settings/microapps-data-solutions-ui.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Store-level API accounts [WIP]
 
-`/manage/microapps/api-accounts-ui`
+`/manage/microapps/api-accounts-ui` - updated 2026-12-16
+
+![Store-level API accounts](images/settings/microapps-api-accounts-ui.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## Storefront API tokens [WIP]
 
-`/manage/microapps/api-accounts-ui/storefront-tokens`
+`/manage/microapps/api-accounts-ui/storefront-tokens` - updated 2026-12-16
+
+![Storefront API tokens](images/settings/microapps-api-accounts-ui-storefront-tokens.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.
 
 ## MCP [WIP]
 
-`/manage/microapps/ai-labs-ui/mcp-settings`
+`/manage/microapps/ai-labs-ui/mcp-settings` - updated 2026-12-16
+
+![MCP](images/settings/microapps-ai-labs-ui-mcp-settings.jpg)
 
 Notes: embedded app page: open it from its section page, not directly.

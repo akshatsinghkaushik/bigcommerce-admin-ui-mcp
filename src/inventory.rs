@@ -44,6 +44,7 @@ pub fn build(ops: &mut AdminOps, out_dir: &Path) -> Result<Value> {
     let mut sections_out: BTreeMap<String, (String, Vec<Value>)> = BTreeMap::new();
     let mut pages_total = 0;
     let mut supported = 0;
+    let updated = session::iso_now().chars().take(10).collect::<String>();
 
     for section in map.get("sections").and_then(Value::as_array).cloned().unwrap_or_default() {
         let name = section.get("name").and_then(Value::as_str).unwrap_or("Other").to_string();
@@ -56,12 +57,16 @@ pub fn build(ops: &mut AdminOps, out_dir: &Path) -> Result<Value> {
             }
             pages_total += 1;
             eprint!("{pages_total:>3} {path} ... ");
-            let (status, entry) = inspect(ops, &label, &path);
+            let (status, mut entry) = inspect(ops, &label, &path);
+            let image = capture(ops, out_dir, &name, &path, &status);
+            if let Some(obj) = entry.as_object_mut() {
+                obj.insert("image".into(), json!(image));
+                obj.insert("updated".into(), json!(updated));
+            }
             eprintln!("{}", status.tag());
             if status == Status::Supported {
                 supported += 1;
             }
-            let mut entry = entry;
             if let Some(obj) = entry.as_object_mut() {
                 obj.insert("status".into(), json!(status.tag()));
             }
@@ -75,7 +80,7 @@ pub fn build(ops: &mut AdminOps, out_dir: &Path) -> Result<Value> {
     // One markdown file per section plus the machine record.
     let mut record = Vec::new();
     for (key, (name, pages)) in &sections_out {
-        let md = render_section(name, pages);
+        let md = render_section(name, pages, &updated);
         let file = out_dir.join("features").join(format!("{}.md", slug(key)));
         std::fs::write(&file, md)?;
         record.push(json!({ "section": name, "file": file.to_string_lossy(), "pages": pages }));
@@ -238,14 +243,31 @@ fn inspect(ops: &mut AdminOps, label: &str, path: &str) -> (Status, Value) {
     (status, entry)
 }
 
+/// One JPEG per page, at the moment the inventory ran.
+fn capture(ops: &mut AdminOps, out_dir: &Path, section: &str, path: &str, status: &Status) -> Option<String> {
+    // A page the crawl could not confirm has nothing worth a picture.
+    if *status == Status::Todo {
+        return None;
+    }
+    let name = format!("{}.jpg", slug(path.trim_start_matches("/manage/").trim_matches('/')));
+    let dir = out_dir.join("features").join("images").join(slug(section));
+    let file = dir.join(&name);
+    ops.screenshot_jpeg_to(&file, 60).ok()?;
+    Some(format!(
+        "images/{}/{}",
+        slug(section),
+        name
+    ))
+}
+
 fn section_name(raw: Option<&Value>) -> String {
     raw.and_then(Value::as_str).unwrap_or("Other").to_string()
 }
 
-fn render_section(name: &str, pages: &[Value]) -> String {
+fn render_section(name: &str, pages: &[Value], updated: &str) -> String {
     let supported = pages.iter().filter(|p| p["status"] == "[Supported]").count();
     let mut out = format!(
-        "# {name}\n\n{} pages, {} supported by the MCP driver.\n\nStatus legend is in [README.md](README.md).\n",
+        "# {name}\n\n{} pages, {} supported by the MCP driver. Updated {updated}.\n\nStatus legend is in [README.md](README.md).\n",
         pages.len(),
         supported
     );
@@ -253,7 +275,12 @@ fn render_section(name: &str, pages: &[Value]) -> String {
         let title = p.get("title").and_then(Value::as_str).unwrap_or("");
         let status = p.get("status").and_then(Value::as_str).unwrap_or("");
         let path = p.get("path").and_then(Value::as_str).unwrap_or("");
-        out.push_str(&format!("\n## {title} {status}\n\n`{path}`\n"));
+        let date = p.get("updated").and_then(Value::as_str).unwrap_or("");
+        out.push_str(&format!("\n## {title} {status}\n\n`{path}` - updated {date}\n"));
+        if let Some(image) = p.get("image").and_then(Value::as_str) {
+            let alt = title.replace('[', "(").replace(']', ")");
+            out.push_str(&format!("\n![{alt}]({image})\n"));
+        }
         if let Some(actions) = p.get("actions").and_then(Value::as_array)
             && !actions.is_empty() {
                 let list: Vec<&str> = actions.iter().filter_map(Value::as_str).collect();
@@ -372,7 +399,7 @@ mod tests {
             "fields": [{ "name": "Product Name *", "type": "text", "required": true }],
             "notes": [],
         })];
-        let md = render_section("Products", &pages);
+        let md = render_section("Products", &pages, "2026-12-16");
         assert!(md.contains("## Add product [Supported]"));
         assert!(md.contains("`/manage/products/add`"));
         assert!(md.contains("Actions: Save, Cancel."));
