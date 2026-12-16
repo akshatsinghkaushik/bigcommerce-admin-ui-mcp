@@ -36,6 +36,7 @@ fn run(args: &[String]) -> Result<i32> {
             usage();
             Ok(0)
         }
+        Some("setup") => setup(),
         Some(cmd) => cli(cmd, &args[1..]),
     }
 }
@@ -53,6 +54,7 @@ fn usage() {
          With no arguments: MCP server on stdio, driving headless Chrome with a\n\
          persistent profile.\n\n\
          CLI:\n  \
+         setup                     check Chrome and ffmpeg, install what is missing\n  \
          config [--store URL] [--profile DIR]   show or change settings\n  \
          login [open|done]         open a visible window to sign in once\n  \
          status                    where am I, browser, run\n  \
@@ -74,6 +76,86 @@ fn usage() {
          crawl                     rebuild knowledge/navmap.json from the side navigation\n",
         env!("CARGO_PKG_VERSION")
     );
+}
+
+/// One command that gets a fresh machine ready: check the browser, install the
+/// video muxer if a package manager can, and print the config to paste.
+fn setup() -> Result<i32> {
+    let mut ready = true;
+    match browser::chrome_executable() {
+        Ok(path) => println!("chrome   ok      {}", path.display()),
+        Err(_) => {
+            ready = false;
+            println!("chrome   missing install Google Chrome, or set BC_CHROME to a Chromium binary");
+        }
+    }
+    match session::ffmpeg_path() {
+        Some(path) => println!("ffmpeg   ok      {}", path.display()),
+        None => {
+            println!("ffmpeg   missing {}", session::ffmpeg_install_hint());
+            let (done, tried) = install_ffmpeg();
+            match (done, tried) {
+                (true, cmd) => println!("         installed with: {cmd}"),
+                (false, cmd) => println!("         could not install automatically; run: {cmd}"),
+            }
+        }
+    }
+    let cfg = config::load()?;
+    if cfg.store_url.is_empty() {
+        println!("\nnext     set your store:  bigcommerce-admin-ui-mcp config --store https://store-abc.mybigcommerce.com");
+    }
+    println!("         sign in once:    bigcommerce-admin-ui-mcp login open");
+    let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_else(|_| "bigcommerce-admin-ui-mcp".into());
+    println!(
+        "\nMCP config for Claude Code, Cursor or OpenCode:\n\n  \"bigcommerce-admin\": {{ \"command\": \"{exe}\" }}\n"
+    );
+    Ok(if ready { 0 } else { 1 })
+}
+
+/// Try the platform's package manager, without prompting for a password.
+fn install_ffmpeg() -> (bool, String) {
+    let candidates: Vec<(&str, Vec<&str>)> = if cfg!(target_os = "macos") {
+        vec![("brew", vec!["install", "ffmpeg"])]
+    } else if cfg!(target_os = "windows") {
+        vec![
+            ("winget", vec!["install", "--id", "Gyan.FFmpeg", "-e", "--accept-source-agreements", "--accept-package-agreements"]),
+            ("scoop", vec!["install", "ffmpeg"]),
+        ]
+    } else {
+        vec![
+            ("apt-get", vec!["install", "-y", "ffmpeg"]),
+            ("dnf", vec!["install", "-y", "ffmpeg"]),
+            ("pacman", vec!["-S", "--noconfirm", "ffmpeg"]),
+        ]
+    };
+    for (tool, args) in candidates {
+        if which(tool).is_none() {
+            continue;
+        }
+        let shown = format!("{tool} {}", args.join(" "));
+        // sudo -n: if it needs a password we say so instead of hanging.
+        // brew and winget install into the user's space; the distro managers
+        // need root, so they go through sudo -n and fail instead of prompting.
+        let needs_root = !cfg!(any(target_os = "windows", target_os = "macos"));
+        let status = if needs_root {
+            std::process::Command::new("sudo").arg("-n").arg(tool).args(&args).status()
+        } else {
+            std::process::Command::new(tool).args(&args).status()
+        };
+        if status.map(|s| s.success()).unwrap_or(false) && session::ffmpeg_path().is_some() {
+            return (true, shown);
+        }
+    }
+    (false, session::ffmpeg_install_hint())
+}
+
+fn which(bin: &str) -> Option<String> {
+    let out = std::process::Command::new("which").arg(bin).output().ok()?;
+    if !out.status.success() {
+        return None;
+    }
+    let path = String::from_utf8_lossy(&out.stdout).trim().to_string();
+    if path.is_empty() { None } else { Some(path) }
 }
 
 fn cli(cmd: &str, rest: &[String]) -> Result<i32> {

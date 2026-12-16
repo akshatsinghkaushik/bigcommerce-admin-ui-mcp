@@ -30,6 +30,8 @@ pub struct Browser {
     next_id: u64,
     pub profile: PathBuf,
     headless: bool,
+    target: String,
+    owns_target: bool,
     screencast: Option<Screencast>,
 }
 
@@ -45,7 +47,14 @@ impl Browser {
     /// Chrome, so the CLI joins the running browser instead of fighting it.
     pub fn open(profile: &Path, headless: bool) -> Result<Self> {
         if let Some((port, path)) = live_devtools(profile) {
-            return Self::connect(port, path, profile, headless, None);
+            match Self::connect(port, path, profile, headless, None) {
+                Ok(browser) => return Ok(browser),
+                // A socket that accepts but never answers is a dead Chrome that
+                // still owns the profile: clear it and start clean.
+                Err(_) => {
+                    stop_profile_browsers(profile);
+                }
+            }
         }
         let exe = chrome_executable()?;
         if let Some(dir) = profile.parent() {
@@ -96,29 +105,35 @@ impl Browser {
             next_id: 0,
             profile: profile.to_path_buf(),
             headless,
+            target: String::new(),
+            owns_target: false,
             screencast: None,
         };
 
-        // Drive the window the browser already has. Creating a target per call
-        // would leave a trail of tabs, one per CLI invocation.
-        let target_id = match first_page_target(&mut browser) {
-            Some(id) => id,
-            None => {
-                let created = browser.send("Target.createTarget", json!({ "url": "about:blank" }), None)?;
-                created.get("targetId").and_then(Value::as_str).unwrap_or("").to_string()
-            }
-        };
-        let attached = browser.send(
-            "Target.attachToTarget",
-            json!({ "targetId": target_id, "flatten": true }),
-            None,
-        )?;
-        browser.session = attached.get("sessionId").and_then(Value::as_str).unwrap_or("").to_string();
+        // Reuse the page the browser already has, so a second CLI call does not
+        // leave a trail of tabs. A page another client abandoned can answer
+        // attach and then ignore everything, so give it a short leash and fall
+        // back to a target of our own.
+        if let Some(target_id) = first_page_target(&mut browser)
+            && let Some(sid) = attach(&mut browser, &target_id)
+            && browser
+                .send_within("Page.enable", json!({}), Some(&sid), Duration::from_millis(1500))
+                .is_ok()
+        {
+            browser.session = sid;
+            browser.target = target_id;
+        }
         if browser.session.is_empty() {
-            return Err(AppError::new("browser_connect", "Chrome refused to attach to a page"));
+            let created = browser.send("Target.createTarget", json!({ "url": "about:blank" }), None)?;
+            let target_id = created.get("targetId").and_then(Value::as_str).unwrap_or("").to_string();
+            let sid = attach(&mut browser, &target_id)
+                .ok_or_else(|| AppError::new("browser_connect", "Chrome refused to attach to a page"))?;
+            browser.session = sid;
+            browser.target = target_id;
+            browser.owns_target = true;
+            browser.send("Page.enable", json!({}), None)?;
         }
         for (method, params) in [
-            ("Page.enable", json!({})),
             ("Runtime.enable", json!({})),
             (
                 "Emulation.setDeviceMetricsOverride",
@@ -138,6 +153,16 @@ impl Browser {
 
     /// Send one command and wait for its reply, handling events on the way.
     pub fn send(&mut self, method: &str, params: Value, session: Option<&str>) -> Result<Value> {
+        self.send_within(method, params, session, Duration::from_secs(60))
+    }
+
+    fn send_within(
+        &mut self,
+        method: &str,
+        params: Value,
+        session: Option<&str>,
+        timeout: Duration,
+    ) -> Result<Value> {
         self.next_id += 1;
         let id = self.next_id;
         let mut msg = json!({ "id": id, "method": method, "params": params });
@@ -147,12 +172,20 @@ impl Browser {
         self.ws
             .send(Message::Text(msg.to_string().into()))
             .map_err(|e| AppError::new("browser_io", e.to_string()))?;
-        let deadline = Instant::now() + Duration::from_secs(60);
+        let started = Instant::now();
+        let trace = std::env::var("BC_TRACE").is_ok();
+        let deadline = started + timeout;
         loop {
             let Some(value) = self.read_message(deadline)? else {
+                if trace {
+                    eprintln!("cdp {method} TIMEOUT after {}ms", started.elapsed().as_millis());
+                }
                 return Err(AppError::new("browser_timeout", format!("{method} got no reply")));
             };
             if value.get("id").and_then(Value::as_u64) == Some(id) {
+                if trace {
+                    eprintln!("cdp {method} {}ms", started.elapsed().as_millis());
+                }
                 if let Some(err) = value.get("error") {
                     let text = err.get("message").and_then(Value::as_str).unwrap_or("CDP error");
                     return Err(AppError::new("cdp_error", format!("{method}: {text}")));
@@ -253,11 +286,16 @@ impl Browser {
                     }
                 }
             }
-        let _ = self.send(
-            "Page.screencastFrameAck",
-            json!({ "sessionId": frame_session }),
-            None,
-        );
+        // Write the ack straight out. Going through send() would read again from
+        // inside the caller's read loop and swallow the reply it is waiting for.
+        self.next_id += 1;
+        let ack = json!({
+            "id": self.next_id,
+            "method": "Page.screencastFrameAck",
+            "params": { "sessionId": frame_session },
+            "sessionId": self.session,
+        });
+        let _ = self.ws.send(Message::Text(ack.to_string().into()));
     }
 
     /* --------------------------------------------------------------- actions */
@@ -421,6 +459,9 @@ impl Browser {
 
     pub fn shutdown(&mut self) {
         let _ = self.send("Page.stopScreencast", json!({}), None);
+        if self.owns_target && !self.target.is_empty() {
+            let _ = self.send("Target.closeTarget", json!({ "targetId": self.target }), None);
+        }
         let _ = self.ws.close(None);
         if let Some(child) = self.child.as_mut() {
             let _ = child.kill();
@@ -431,6 +472,9 @@ impl Browser {
 
 impl Drop for Browser {
     fn drop(&mut self) {
+        if self.owns_target && !self.target.is_empty() {
+            let _ = self.send("Target.closeTarget", json!({ "targetId": self.target.clone() }), None);
+        }
         if let Some(child) = self.child.as_mut() {
             let _ = child.kill();
             let _ = child.wait();
@@ -440,7 +484,7 @@ impl Drop for Browser {
 
 /* ------------------------------------------------------------------ helpers */
 
-fn chrome_executable() -> Result<PathBuf> {
+pub fn chrome_executable() -> Result<PathBuf> {
     if let Ok(path) = std::env::var("BC_CHROME") {
         return Ok(PathBuf::from(path));
     }
@@ -483,6 +527,14 @@ pub fn stop_profile_browsers(profile: &Path) -> usize {
         sleep(600);
     }
     killed
+}
+
+fn attach(browser: &mut Browser, target_id: &str) -> Option<String> {
+    let attached = browser
+        .send("Target.attachToTarget", json!({ "targetId": target_id, "flatten": true }), None)
+        .ok()?;
+    let sid = attached.get("sessionId").and_then(Value::as_str).unwrap_or("").to_string();
+    (!sid.is_empty()).then_some(sid)
 }
 
 /// The first real page in the browser, if it has one.

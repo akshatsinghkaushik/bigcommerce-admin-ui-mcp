@@ -204,38 +204,109 @@ impl Session {
         Some(out)
     }
 
+    /// The human report: a timeline a person can read in one pass, and the
+    /// first thing that loads when the run ends.
     fn build_report(&self, store: &str, video: bool) -> Result<PathBuf> {
         let lines = self.tail(1000);
+        let failed = lines.iter().filter(|l| l.get("ok").and_then(Value::as_bool) == Some(false)).count();
+        let changed = lines
+            .iter()
+            .filter(|l| l.get("screenshot").and_then(Value::as_str).is_some())
+            .count();
         let mut rows = String::new();
         for l in &lines {
             let ok = l.get("ok").and_then(Value::as_bool).unwrap_or(true);
             let at = l.get("at").and_then(Value::as_str).unwrap_or("");
             let shot = l.get("screenshot").and_then(Value::as_str);
+            let summary = l
+                .get("summary")
+                .and_then(Value::as_str)
+                .or_else(|| l.get("error").and_then(Value::as_str))
+                .unwrap_or("");
             rows.push_str(&format!(
-                "<tr{cls}><td>{seq}</td><td>{time}</td><td><b>{tool}</b></td><td>{label}</td><td>{section}</td><td>{result}</td><td>{shot}</td></tr>\n",
-                cls = if ok { "" } else { " class=\"bad\"" },
+                r#"<tr{C}><td class="n">{seq}</td><td class="t">{time}</td><td class="a">{tool}</td><td class="p">{section}</td><td class="s">{summary}{shot}</td></tr>
+"#,
+                C = if ok { "" } else { r#" class="bad""# },
                 seq = l.get("seq").and_then(Value::as_u64).unwrap_or(0),
-                time = time_of(at),
+                time = esc(&time_of(at)),
                 tool = esc(l.get("tool").and_then(Value::as_str).unwrap_or("")),
-                label = esc(
-                    l.get("summary")
-                        .and_then(Value::as_str)
-                        .or_else(|| l.get("label").and_then(Value::as_str))
-                        .unwrap_or("")
-                ),
                 section = esc(l.get("section").and_then(Value::as_str).unwrap_or("")),
-                result = esc(l.get("error").and_then(Value::as_str).unwrap_or("ok")),
-                shot = shot.map(|s| format!("<a href=\"{}\">shot</a>", esc(s))).unwrap_or_default(),
+                summary = if ok {
+                    esc(summary)
+                } else {
+                    format!("<span class=\"tag\">failed</span> {}", esc(summary))
+                },
+                shot = shot
+                    .map(|s| format!(r#" <a class="shot" href="{}">shot</a>"#, esc(s)))
+                    .unwrap_or_default(),
             ));
         }
-        let video_link = if video { "<a href=\"video.mp4\">recording</a>" } else { "no recording" };
+        let video_block = if video {
+            r#"<video src="video.mp4" controls preload="metadata"></video>"#.to_string()
+        } else {
+            r#"<p class="muted">No recording for this run.</p>"#.to_string()
+        };
         let html = format!(
-            "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>BigCommerce admin run {name}</title>\n<style>\n:root{{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#e5e5e5;--bad:#b00020}}\n@media (prefers-color-scheme:dark){{:root{{--fg:#eee;--bg:#161616;--mut:#9a9a9a;--line:#2c2c2c;--bad:#ff6b6b}}}}\nbody{{margin:0;padding:2rem;font:15px/1.5 ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg)}}\nh1{{font-size:1.15rem;margin:0 0 .25rem}}\np.meta{{color:var(--mut);margin:0 0 1.5rem}}\ntable{{border-collapse:collapse;width:100%;font-size:13px}}\nth,td{{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}}\nth{{color:var(--mut);font-weight:600}}\ntr.bad td{{color:var(--bad)}}\na{{color:inherit}}\n</style></head><body>\n<h1>BigCommerce control panel run</h1>\n<p class=\"meta\">{store} - {count} audited steps - started {started} - {video}</p>\n<table><thead><tr><th>#</th><th>time</th><th>action</th><th>what</th><th>section</th><th>result</th><th></th></tr></thead>\n<tbody>\n{rows}</tbody></table>\n</body></html>\n",
-            name = esc(&self.dir.file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()),
+            r#"<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run {run}</title>
+<style>
+:root{{color-scheme:light dark;--bg:#fbfbfa;--card:#fff;--fg:#16150f;--mut:#6b6a63;--line:#e3e2dc;--accent:#1f4d3d;--bad:#a4262c;--ok:#1f4d3d;--radius:10px}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#111110;--card:#191918;--fg:#ecebe4;--mut:#9a988f;--line:#2a2a27;--accent:#8fc7ae;--bad:#ff8a80;--ok:#8fc7ae}}}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}}
+main{{max-width:64rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}}
+header{{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:1.25rem}}
+h1{{font-size:1.05rem;margin:0 0 .2rem;font-weight:600;letter-spacing:-.01em}}
+p.sub{{margin:0;color:var(--mut);font-size:.85rem}}
+.stats{{display:flex;gap:1.75rem;margin:0;padding:0;list-style:none}}
+.stats b{{display:block;font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}}
+.stats span{{font-size:.8rem;color:var(--mut)}}
+section{{margin-top:2rem}}
+h2{{font-size:.95rem;font-weight:600;margin:0 0 .6rem}}
+table{{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}}
+thead th{{text-align:left;font-weight:600;color:var(--mut);font-size:.8rem;padding:.5rem .6rem;border-bottom:1px solid var(--line)}}
+td{{padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}}
+td.n,td.t{{color:var(--mut);white-space:nowrap}}
+td.a{{font-weight:600;white-space:nowrap}}
+td.p{{color:var(--mut);white-space:nowrap}}
+tr.bad td{{color:var(--bad)}}
+.tag{{font-weight:600;margin-right:.25rem}}
+a{{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}}
+a:focus-visible,video:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
+a.shot{{font-size:.78rem;white-space:nowrap}}
+video{{width:100%;border-radius:var(--radius);border:1px solid var(--line);background:#000}}
+p.muted{{color:var(--mut);font-size:.85rem}}
+@media (max-width:40rem){{td.p{{display:none}}}}
+</style></head>
+<body><main>
+<header>
+  <div>
+    <h1>Control panel run</h1>
+    <p class="sub">{store} - started {started}</p>
+  </div>
+  <ul class="stats">
+    <li><b>{steps}</b><span>steps</span></li>
+    <li><b>{changed}</b><span>changes</span></li>
+    <li><b>{failed}</b><span>failed</span></li>
+  </ul>
+</header>
+<section><h2>Recording</h2>{video_block}</section>
+<section><h2>Timeline</h2>
+<table><thead><tr><th>#</th><th>Time (UTC)</th><th>Action</th><th>Page</th><th>Result</th></tr></thead>
+<tbody>
+{rows}</tbody></table>
+</section>
+</main></body></html>
+"#,
+            run = esc(&self.dir.file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()),
             store = esc(store),
-            count = lines.len(),
             started = esc(&self.started),
-            video = video_link,
+            steps = lines.len(),
+            changed = changed,
+            failed = failed,
+            video_block = video_block,
             rows = rows,
         );
         let file = self.dir.join("report.html");
@@ -244,15 +315,94 @@ impl Session {
     }
 
     pub fn stop(&self, store: &str) -> Result<Value> {
-        let video = self.build_video();
+        let ffmpeg = ffmpeg_path();
+        let video = if ffmpeg.is_some() { self.build_video() } else { None };
+        let markdown = self.dir.join("report.md");
+        fs::write(&markdown, self.markdown(store, video.is_some()))?;
         let report = self.build_report(store, video.is_some())?;
         Ok(json!({
             "dir": self.dir.to_string_lossy(),
             "video": video.map(|v| v.to_string_lossy().to_string()),
+            "videoCommand": if ffmpeg.is_none() { Some(ffmpeg_install_hint()) } else { None },
             "report": report.to_string_lossy(),
+            "markdown": markdown.to_string_lossy(),
             "events": self.seq,
             "steps": self.steps,
         }))
+    }
+
+    /// The same run as a compact markdown document: a header an agent can scan,
+    /// a step table, the failures, and the whole record as fenced JSON.
+    fn markdown(&self, store: &str, video: bool) -> String {
+        let lines = self.tail(1000);
+        let failures: Vec<&Value> = lines
+            .iter()
+            .filter(|l| l.get("ok").and_then(Value::as_bool) == Some(false))
+            .collect();
+        let mut out = String::new();
+        out.push_str(&format!("# Run {}\n\n", self.dir.file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()));
+        out.push_str(&format!("- store: {store}\n"));
+        out.push_str(&format!("- started: {}\n", self.started));
+        out.push_str(&format!("- ended: {}\n", iso_now()));
+        out.push_str(&format!(
+            "- outcome: {} steps, {} with a screenshot, {} failed\n",
+            lines.len(),
+            self.steps,
+            failures.len()
+        ));
+        out.push_str(&format!("- video: {}\n\n", if video { "video.mp4" } else { "none" }));
+        out.push_str("## Steps\n\n| # | at | action | page | summary |\n|---|---|---|---|---|\n");
+        for l in &lines {
+            let row = |k: &str| l.get(k).and_then(Value::as_str).unwrap_or("");
+            let summary = l
+                .get("summary")
+                .and_then(Value::as_str)
+                .or_else(|| l.get("error").and_then(Value::as_str))
+                .unwrap_or("");
+            out.push_str(&format!(
+                "| {} | {} | {} | {} | {} |\n",
+                l.get("seq").and_then(Value::as_u64).unwrap_or(0),
+                row("at").chars().skip(11).collect::<String>(),
+                cell(row("tool")),
+                cell(row("section")),
+                cell(summary)
+            ));
+        }
+        if !failures.is_empty() {
+            out.push_str("\n## Failures\n\n");
+            for f in &failures {
+                out.push_str(&format!(
+                    "- #{} {} at {}: {}\n",
+                    f.get("seq").and_then(Value::as_u64).unwrap_or(0),
+                    f.get("tool").and_then(Value::as_str).unwrap_or(""),
+                    f.get("url").and_then(Value::as_str).unwrap_or(""),
+                    f.get("error").and_then(Value::as_str).unwrap_or("")
+                ));
+            }
+        }
+        out.push_str("\n## Record\n\n```json\n");
+        let record = json!({
+            "store": store,
+            "run": self.dir.file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default(),
+            "started": self.started,
+            "count": lines.len(),
+            "failed": failures.len(),
+            "steps": lines.iter().map(|l| json!({
+                "seq": l.get("seq"),
+                "at": l.get("at"),
+                "tool": l.get("tool"),
+                "ok": l.get("ok"),
+                "ms": l.get("ms"),
+                "section": l.get("section"),
+                "url": l.get("url"),
+                "summary": l.get("summary"),
+                "error": l.get("error"),
+                "screenshot": l.get("screenshot"),
+            })).collect::<Vec<_>>(),
+        });
+        out.push_str(&serde_json::to_string_pretty(&record).unwrap_or_default());
+        out.push_str("\n```\n");
+        out
     }
 }
 
@@ -384,6 +534,41 @@ fn civil_from_days(z: i64) -> (i64, u32, u32) {
     (if m <= 2 { y + 1 } else { y }, m, d)
 }
 
+/// Markdown table cell: pipes and newlines would break the table.
+fn cell(s: &str) -> String {
+    s.replace('|', "\\|").replace('\n', " ")
+}
+
+pub fn ffmpeg_path() -> Option<std::path::PathBuf> {
+    if let Ok(path) = std::env::var("BC_FFMPEG") {
+        let path = std::path::PathBuf::from(path);
+        return path.exists().then_some(path);
+    }
+    let out = std::process::Command::new("which").arg("ffmpeg").output().ok()?;
+    if !out.status.success() {
+        return None;
+    }
+    let path = String::from_utf8_lossy(&out.stdout).trim().to_string();
+    if path.is_empty() { None } else { Some(std::path::PathBuf::from(path)) }
+}
+
+/// The exact command for this machine, so a missing video is one paste away.
+pub fn ffmpeg_install_hint() -> String {
+    if cfg!(target_os = "macos") {
+        "brew install ffmpeg".to_string()
+    } else if cfg!(target_os = "windows") {
+        "winget install Gyan.FFmpeg".to_string()
+    } else if std::path::Path::new("/usr/bin/apt-get").exists() {
+        "sudo apt-get install -y ffmpeg".to_string()
+    } else if std::path::Path::new("/usr/bin/dnf").exists() {
+        "sudo dnf install -y ffmpeg".to_string()
+    } else if std::path::Path::new("/usr/bin/pacman").exists() {
+        "sudo pacman -S --noconfirm ffmpeg".to_string()
+    } else {
+        "install ffmpeg from https://ffmpeg.org/download.html".to_string()
+    }
+}
+
 fn esc(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
@@ -431,6 +616,50 @@ mod tests {
         assert!(now.ends_with('Z'));
         assert_eq!(now.as_bytes()[4], b'-');
         assert_eq!(now.as_bytes()[10], b'T');
+    }
+
+    fn test_event(tool: &str, ok: bool, error: Option<&str>) -> Event {
+        Event {
+            tool: tool.to_string(),
+            args: json!({}),
+            ok,
+            ms: 5,
+            label: tool.to_string(),
+            section: "products".to_string(),
+            url: "https://store.test/manage/products".to_string(),
+            summary: Some(format!("{tool} ran")),
+            error: error.map(str::to_string),
+        }
+    }
+
+    #[test]
+    fn markdown_report_carries_a_table_a_failure_list_and_parseable_json() {
+        let mut s = Session::create("test-run").expect("session");
+        s.event(test_event("goto", true, None), None).expect("event");
+        s.event(test_event("click", false, Some("not_found: boom")), None).expect("event");
+        let md = s.markdown("https://store.test", false);
+        assert!(md.contains("| 1 |"), "{md}");
+        assert!(md.contains("## Failures"));
+        assert!(md.contains("not_found: boom"));
+        let block = md.split("```json\n").nth(1).expect("json block");
+        let body = block.split("\n```").next().expect("closing fence");
+        let record: Value = serde_json::from_str(body).expect("record parses");
+        assert_eq!(record["count"], 2);
+        assert_eq!(record["failed"], 1);
+        assert_eq!(record["steps"][1]["ok"], false);
+        let _ = fs::remove_dir_all(&s.dir);
+    }
+
+    #[test]
+    fn markdown_cells_do_not_break_the_table() {
+        assert_eq!(cell("a | b\nc"), "a \\| b c");
+    }
+
+    #[test]
+    fn ffmpeg_hint_is_a_command() {
+        let hint = ffmpeg_install_hint();
+        assert!(!hint.is_empty());
+        assert!(hint.contains("ffmpeg"));
     }
 
     #[test]

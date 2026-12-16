@@ -328,7 +328,7 @@ fn tools() -> Value {
         {
             "name": "bc_session",
             "title": "Audit run",
-            "description": "Control the audit run. status: where the log and recording are, with recent steps. log: the last 50 audited steps. stop: build the video (mp4, real timings) and the HTML report and return their paths. A run starts automatically on first use.",
+            "description": "Control the audit run. status: where the log and recording are, with recent steps. log: the last 50 audited steps. stop: build the video (mp4, real timings), the HTML report for a human and report.md for an agent, and return their paths. A run starts automatically on first use.",
             "inputSchema": { "type": "object", "properties": {
                 "action": { "type": "string", "enum": ["status", "start", "stop", "log", "list"] },
                 "label": { "type": "string" }

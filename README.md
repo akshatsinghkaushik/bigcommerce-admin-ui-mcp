@@ -1,180 +1,168 @@
 # bigcommerce-admin-ui-mcp
 
-An MCP server that drives the BigCommerce control panel in a headless Chrome it
-owns, with a step by step audit log and a screen recording of every run.
+A local MCP server that drives the BigCommerce control panel in a headless
+Chrome it owns, and leaves a step by step record of everything it did.
 
-Every action is a real click, a real keystroke and a real page load, in a
-browser signed in to your store. The tool never holds a password, a token or an
-API key: it drives the admin UI the way a staff member does, so it can only do
-what that account is allowed to do.
+You point it at your store, sign in once, and any agent that speaks MCP can run
+control panel work through it. Every action is audited, screenshotted and
+recorded, so a run can be reviewed afterwards instead of taken on trust.
 
-## Why it exists
+## Quickstart
 
-The control panel has hundreds of features, each with its own access rules. An
-agent that only knows the public API can do maybe half of what a staff member
-does in a day, and it cannot tell you whether the person in front of it is
-allowed to do the other half.
-
-This server gives an agent the same surface a human has: read the screen, act on
-it, and leave evidence. It works the same way for a store owner, an
-administrator or a custom role with two permissions, because it drives what that
-account can actually see.
-
-## Requirements
-
-- Google Chrome (or Chromium) installed. macOS and Linux are both handled;
-  `BC_CHROME` overrides the executable path.
-- A BigCommerce store on `*.mybigcommerce.com`.
-- ffmpeg, for the run video.
-
-No BigCommerce API token, no `.env`, no OAuth app.
-
-## Install
+**macOS or Linux**
 
 ```bash
 git clone https://github.com/akshatsinghkaushik/bigcommerce-admin-ui-mcp
 cd bigcommerce-admin-ui-mcp
-cargo build --release
+./scripts/install.sh
 ```
 
-The binary is `target/release/bigcommerce-admin-ui-mcp`. It speaks MCP on stdio,
-so every harness wires it the same way.
+**Windows** (PowerShell)
 
-**Claude Code** (`~/.claude.json` or a project `.mcp.json`):
+```powershell
+git clone https://github.com/akshatsinghkaushik/bigcommerce-admin-ui-mcp
+cd bigcommerce-admin-ui-mcp
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1
+```
+
+The installer builds the server, puts the binary on your PATH, checks Chrome and
+installs ffmpeg if it is missing. When it finishes you should see:
+
+```
+chrome   ok      /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+ffmpeg   ok      /opt/homebrew/bin/ffmpeg
+```
+
+Then, two commands:
+
+```bash
+bigcommerce-admin-ui-mcp config --store https://store-abc.mybigcommerce.com
+bigcommerce-admin-ui-mcp login open
+```
+
+A Chrome window opens at your store. Sign in, then call `bc_login` with
+`{"action": "done"}` from your agent, or run:
+
+```bash
+bigcommerce-admin-ui-mcp login done
+```
+
+It should answer `"signedIn": true`. That is the whole setup. The profile keeps
+the session, so you never sign in again.
+
+## Connect your agent
+
+Add this to your agent's MCP config, with the path the installer printed:
 
 ```json
 {
   "mcpServers": {
     "bigcommerce-admin": {
-      "command": "/Users/you/Code/bigcommerce-admin-ui-mcp/target/release/bigcommerce-admin-ui-mcp"
+      "command": "/Users/you/.local/bin/bigcommerce-admin-ui-mcp"
     }
   }
 }
 ```
 
-**Cursor** (`~/.cursor/mcp.json`) and **OpenCode** (`opencode.json`) take the same
-command shape:
+That shape works for Claude Code, Cursor and OpenCode. Start a new session and
+ask for `bc_status`; it answers with the store, the browser and the current page.
 
-```json
-{ "mcp": { "bigcommerce-admin": { "type": "local", "command": ["/path/to/bigcommerce-admin-ui-mcp"] } } }
-```
+## What a run leaves behind
 
-## Set it up once
+Each run writes to `~/.local/share/bigcommerce-admin-ui-mcp/sessions/<run>/`:
 
-Point it at the store:
+| File | For |
+| --- | --- |
+| `report.html` | you: a timeline with the steps, the pages and a screenshot per change |
+| `report.md` | your agent: the same run as compact markdown plus the full record as JSON |
+| `video.mp4` | the run as a screen recording, each frame held for its real duration |
+| `audit.jsonl` | the raw record, one line per action |
+| `steps/` | the screenshots |
 
-```bash
-bigcommerce-admin-ui-mcp config --store https://store-abc.mybigcommerce.com
-```
+Both reports and the video are built automatically when the run stops. Ask the
+agent for `bc_session` with `{"action": "stop"}`, or run
+`bigcommerce-admin-ui-mcp session stop`. It returns the paths.
 
-Then sign in. The server uses a persistent Chrome profile at
-`~/.local/share/bigcommerce-admin-ui-mcp/profile`, which has no session the
-first time. Ask the agent to run `bc_login` with `action: "open"`, or:
-
-```bash
-bigcommerce-admin-ui-mcp login open
-```
-
-A visible Chrome window opens at the store. Sign in by hand. Then:
-
-```bash
-bigcommerce-admin-ui-mcp login done    # or bc_login { "action": "done" }
-```
-
-It confirms the session and returns to headless. Every later run reuses the
-profile, so this happens once. `login status` reports whether the profile is
-signed in, and a store that signs itself out shows the login page instead of the
-control panel.
-
-Configuration lives in `~/.config/bigcommerce-admin-ui-mcp/config.json`:
-`storeUrl`, `profile`, `headless`, `keepFrames`. `BC_STORE_URL`, `BC_PROFILE`,
-`BC_HEADLESS=0`, `BC_CHROME` and `BC_RECORD=0` override it.
-
-## What it can do
+## Tools
 
 | Tool | Use |
 | --- | --- |
 | `bc_status` | where am I, browser, run |
-| `bc_login` | sign the profile in once, or check it |
-| `bc_open` / `bc_goto` | get to a control panel path |
+| `bc_login` | sign the profile in once, check it, restart the browser |
+| `bc_open`, `bc_goto` | go to a control panel path |
 | `bc_page` | read the screen as numbered elements plus text |
-| `bc_click` | click by ref, CSS selector or visible label |
-| `bc_type` | fill a field, replace its contents, optionally submit |
-| `bc_select` | choose a select option |
-| `bc_key` | Enter, Escape, Tab, Meta+a |
-| `bc_scroll` | move down a long form |
+| `bc_click`, `bc_type`, `bc_select`, `bc_key`, `bc_scroll` | act on it |
 | `bc_wait` | wait for a selector, text or URL instead of sleeping |
 | `bc_query` | read a table or list as structured rows |
-| `bc_find` / `bc_read` | locate text, read the page |
-| `bc_screenshot` | capture the current page into the run folder |
-| `bc_session` | status, log, stop (builds the video and the report) |
+| `bc_find`, `bc_read` | locate text, read the page |
+| `bc_screenshot` | save the current page into the run |
+| `bc_session` | status, log, stop (builds the reports and the video) |
 | `bc_nav` | the control panel map: sections, routes, what is on each page |
-| `bc_access` | what a role can reach and change, and how it is enforced |
-| `bc_config` | set the store |
+| `bc_access` | what a staff role can reach and change |
+| `bc_config` | show or set the store |
 
 The control panel renders every section inside a same-origin iframe, which no
 selector engine reaches from the top document. This server walks the whole frame
-tree, resolves a target by its child-index path, then dispatches real input at
-the element's on-screen position through the DevTools protocol. That is the same
-protocol Playwright uses underneath, without the extra runtime.
+tree, resolves the target, then dispatches real input at its on-screen position
+over the DevTools protocol.
 
-## Audit log and video
+## If something goes wrong
 
-A run starts on the first tool call. Each call appends a line to `audit.jsonl`
-(what was asked, against which section and URL, what came back, how long it
-took), and every call that could have changed something also stores a
-screenshot. Chrome streams screencast frames while the run is live.
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `chrome   missing` from `setup` | Chrome or Chromium not installed | install Chrome, or set `BC_CHROME` to the binary |
+| `"signedIn": false` after `login done` | the sign-in did not finish, or the store signed out | run `login open` again and finish signing in |
+| `browser_launch: Chrome did not open a debugging port` | a previous browser still owns the profile | `bigcommerce-admin-ui-mcp login restart` |
+| `video.mp4` is missing | ffmpeg not found | run `bigcommerce-admin-ui-mcp setup`, or install ffmpeg yourself |
+| `stale_ref` from `bc_click` | the page changed since the last read | call `bc_page` again, then act |
+| `not_found` for a visible element | the element is inside a cross-origin frame | out of scope; see Limits |
 
+## Configuration
+
+`~/.config/bigcommerce-admin-ui-mcp/config.json` holds `storeUrl`, `profile`,
+`headless` and `keepFrames`. Environment overrides:
+
+| Variable | Effect |
+| --- | --- |
+| `BC_STORE_URL` | the store to drive |
+| `BC_PROFILE` | a different Chrome profile directory |
+| `BC_HEADLESS=0` | run with a visible window |
+| `BC_CHROME` | path to Chrome or Chromium |
+| `BC_RECORD=0` | no screencast, no video |
+| `BC_KEEP_FRAMES=1` | keep the raw frames after the video is built |
+| `BC_TRACE=1` | log each DevTools call with its duration to stderr |
+
+## Control panel map
+
+`bc_nav` serves a map of the control panel crawled from the live side
+navigation, plus one level down for sections that hide their pages behind a
+landing page. To refresh it against your own store:
+
+```bash
+bigcommerce-admin-ui-mcp crawl   # needs the signed-in profile
+cargo build --release            # the map is embedded in the binary
 ```
-~/.local/share/bigcommerce-admin-ui-mcp/sessions/2026-12-16-101500-run/
-  audit.jsonl        one line per tool call
-  steps/             screenshot of each action that changed the page
-  frames/            screencast frames (deleted after the video is built)
-  video.mp4          the run, each frame held for its real duration
-  report.html        the timeline, readable without the video
-  refs.json          the last page scan, so a restarted agent keeps its refs
-```
 
-`bc_session stop` builds `video.mp4` and `report.html` and returns their paths.
-Runs last up to six hours of idle time; a second process joins the current run
-instead of starting a new one, so a CLI call and an MCP session share one trail.
-
-`BC_RECORD=0` turns recording off, `BC_KEEP_FRAMES=1` keeps the frames.
-
-## Knowledge
-
-- `knowledge/navmap.json` is the control panel map `bc_nav` serves, generated
-  from the real side navigation:
-
-  ```bash
-  bigcommerce-admin-ui-mcp crawl   # signed in; expands each menu, writes the map
-  cargo build                      # the map is embedded in the binary
-  ```
-
-- `knowledge/access-control.md` is the role and permission reference `bc_access`
-  serves. It is written from public documentation and from what the UI shows for
-  a given account.
+`bc_access` serves `knowledge/access-control.md`, the role and permission
+reference, written from public documentation and from what the UI shows for an
+account.
 
 ## Safety
 
-- The tool cannot sign in. The human signs in once, in a window it opens.
-- Reads and navigations are free. Anything that publishes, deletes, charges or
-  emails is the caller's decision; the server's instructions tell the agent to
-  confirm with the human first.
+- The tool cannot sign in. You sign in once, in a window it opens.
+- It drives its own Chrome profile, not your everyday browser, and closes the
+  browser when the server exits.
+- Reads and navigation are free. Publishing, deleting, charging or emailing is
+  the caller's decision; the server tells the agent to confirm with you first.
 - Every call is audited, including the ones that failed.
-- The browser runs on its own profile with its own window, and closes when the
-  server exits.
 
 ## Limits
 
 - Phase 1 is an admin level user on the control panel. Vendor and customer
   surfaces are out of scope for now.
-- Cross-origin iframes are not reached. Storefront preview and embedded app
-  frames live on other origins.
-- The map covers the side navigation, plus one level down for sections that hide
-  their pages behind a single landing page.
-- A run video is the tab's screencast, so a run with no page activity has a
-  near empty video.
+- Cross-origin iframes are not reached, so storefront preview and embedded app
+  frames are off limits.
+- The map covers the side navigation, not links that only exist inside a page.
 
 ## Development
 
@@ -183,8 +171,6 @@ cargo test                       # unit tests
 BC_E2E=1 cargo test --test live  # drives the real store through the CLI, read-only
 cargo clippy --all-targets
 ```
-
-The live test needs a signed-in profile. It navigates and reads; it never saves.
 
 ## Disclaimer
 
