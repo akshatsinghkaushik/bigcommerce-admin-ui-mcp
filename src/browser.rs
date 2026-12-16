@@ -436,7 +436,10 @@ impl Browser {
         // Wait for the requested path, not just the host: every control panel
         // URL shares one host, so a host check returns on the page we left.
         let want = url.split(['?', '#']).next().unwrap_or(url).to_string();
-        let deadline = Instant::now() + Duration::from_secs(20);
+        // A probe sweep visits pages that will refuse; waiting the full timeout
+        // on each one is most of the cost. BC_FAST shortens the patience.
+        let fast = std::env::var("BC_FAST").is_ok();
+        let deadline = Instant::now() + Duration::from_secs(if fast { 6 } else { 20 });
         let mut seen = String::new();
         let mut since = Instant::now();
         while Instant::now() < deadline {
@@ -461,7 +464,7 @@ impl Browser {
             sleep(100);
         }
         sleep(120);
-        self.settle(10_000);
+        self.settle(if std::env::var("BC_FAST").is_ok() { 3000 } else { 10_000 });
         Ok(())
     }
 

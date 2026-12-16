@@ -23,6 +23,7 @@ prints or stores a credential anywhere else.
 import argparse
 import json
 import os
+import select
 import subprocess
 import sys
 from pathlib import Path
@@ -124,11 +125,13 @@ class Session:
     """One MCP server process, driven over stdio."""
 
     def __init__(self, profile):
-        env = dict(os.environ, BC_PROFILE=str(profile), BC_RECORD="0", BC_SESSION_LABEL="matrix")
+        self.profile = profile
+        env = dict(os.environ, BC_PROFILE=str(profile), BC_RECORD="0", BC_SESSION_LABEL="matrix", BC_FAST="1")
         self.p = subprocess.Popen(
             [str(BIN)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1, env=env
         )
         self.n = 1
+        self.dead = False
         self.send(
             {
                 "jsonrpc": "2.0",
@@ -141,7 +144,12 @@ class Session:
                 },
             }
         )
+        ready, _, _ = select.select([self.p.stdout], [], [], 90)
+        if not ready:
+            self.dead = True
+            return
         self.p.stdout.readline()
+        self.dead = False
         self.p.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n")
         self.p.stdin.flush()
 
@@ -149,11 +157,18 @@ class Session:
         self.p.stdin.write(json.dumps(obj) + "\n")
         self.p.stdin.flush()
 
-    def call(self, name, args=None):
+    def call(self, name, args=None, timeout=120):
+        if self.dead:
+            return "ERR session dead"
         self.n += 1
         self.send(
             {"jsonrpc": "2.0", "id": self.n, "method": "tools/call", "params": {"name": name, "arguments": args or {}}}
         )
+        # A dead server leaves the pipe open and readline blocks for ever, which
+        # is how a long run used to wedge halfway through.
+        ready, _, _ = select.select([self.p.stdout], [], [], timeout)
+        if not ready:
+            return "ERR timeout"
         line = self.p.stdout.readline()
         if not line:
             return "ERR no reply"
@@ -163,7 +178,7 @@ class Session:
 
     def close(self):
         try:
-            self.call("bc_session", {"action": "stop"})
+            self.call("bc_session", {"action": "stop"}, timeout=20)
         except Exception:
             pass
         try:
@@ -171,6 +186,13 @@ class Session:
             self.p.wait(timeout=20)
         except Exception:
             self.p.kill()
+        # A browser left running by the last config is what the next one
+        # attaches to, and it is already half dead.
+        subprocess.run(
+            ["pkill", "-f", f"user-data-dir={self.profile}"], capture_output=True
+        )
+        import time as _t
+        _t.sleep(1)
 
 
 def apply_permissions(session, perms):
@@ -215,9 +237,11 @@ def actions_of(page_text):
 def probe(profile, routes):
     """Visit each route as whoever this profile is, and record the result."""
     session = Session(profile)
+    if session.dead:
+        return {path: {"area": area, "state": "error", "detail": "session dead"} for area, path in routes}
     results = {}
     for area, path in routes:
-        r = session.call("bc_goto", {"path": path})
+        r = session.call("bc_goto", {"path": path}, timeout=60)
         landed = ""
         try:
             landed = json.loads(r).get("url", "")
@@ -226,7 +250,7 @@ def probe(profile, routes):
         if r.startswith("ERR"):
             results[path] = {"area": area, "state": "error", "detail": r[:120]}
             continue
-        page = session.call("bc_page", {"mode": "elements", "max": 120})
+        page = session.call("bc_page", {"mode": "elements", "max": 120}, timeout=40)
         if page.startswith("ERR"):
             results[path] = {"area": area, "state": "error", "detail": page[:120]}
             continue
@@ -261,12 +285,15 @@ def main():
     ap.add_argument("--only", help="run one configuration by name")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--login", action="store_true", help="sign the test profile in before probing")
+    ap.add_argument("--resume", action="store_true", help="skip configurations already recorded")
     args = ap.parse_args()
     if args.list:
         print("\n".join(f"{k}: {', '.join(v) or '(none)'}" for k, v in CONFIGS.items()))
         return 0
 
     names = [args.only] if args.only else list(CONFIGS)
+    if args.resume and not args.only:
+        names = [n for n in names if not (OUT / f"{n}.json").exists()]
     OUT.mkdir(parents=True, exist_ok=True)
     if args.login:
         session = Session(USER_PROFILE)
@@ -283,7 +310,13 @@ def main():
         perms = CONFIGS[name]
         print(f"\n== {name}: {', '.join(perms) or '(none)'}")
         applied = apply_permissions(admin, perms)
-        print("   applied:", applied)
+        failed = isinstance(applied, str) or str(applied.get("apply", "")).startswith("ERR")
+        if failed:
+            # The admin session died mid-run: start a new one and retry once.
+            admin.close()
+            admin = Session(ADMIN_PROFILE)
+            applied = apply_permissions(admin, perms)
+        print("   applied:", applied, flush=True)
         results = probe(USER_PROFILE, ROUTES)
         reached = sum(1 for r in results.values() if r["state"] == "reached")
         print(f"   reached {reached} of {len(ROUTES)}")
