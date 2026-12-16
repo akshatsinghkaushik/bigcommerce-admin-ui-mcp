@@ -4,13 +4,23 @@
 
 Status legend is in [README.md](README.md).
 
-## All customers [Supported]
+## Customers [Supported]
 
 `/manage/customers` - updated 2026-12-16
 
-![All customers](images/customers/customers.jpg)
+![Customers](images/customers/customers.jpg)
 
-Actions: Learn more, Give feedback, Take me back.
+Actions: Add customer, Export, Learn more, Give feedback, Take me back, Search, Filters, 1 - 2 of 2, Edit store credit for Akshat Kaushik, current amount: $0.00, Edit store credit for test test, current amount: $0.00, Close, Take a quick tour, Read guide instead.
+
+Columns: Name, Email, Phone, Group, Orders, Store credit, Date joined, Actions.
+
+Rows on screen: 2.
+
+Option space: about 2 field combinations (estimate).
+
+- field `Search` (search)
+
+Notes: 4 links inside table rows.
 
 ## Add customer [Supported]
 
@@ -67,15 +77,19 @@ Option space: about 3 field combinations (estimate).
 
 ![Customer groups](images/customers/customers-groups.jpg)
 
-Actions: Try Again.
+Actions: Create new, Manage default customer groups, Search, 0 of 0.
 
-Notes: controls appeared on a second read.
+Columns: Name, Total discounts, Registered customers, Action.
+
+Option space: about 2 field combinations (estimate).
+
+- field `Search` (search)
 
 ## Supercharge your B2B selling with B2B Edition [Supported]
 
 `/manage/b2b` - updated 2026-12-16
 
-![Supercharge your B2B selling with B2B Edition](images/analytics/b2b.jpg)
+![Supercharge your B2B selling with B2B Edition](images/customers/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
@@ -83,7 +97,7 @@ Actions: independent IDC study, case studies, Book a demo, Learn more.
 
 `/manage/finance` - updated 2026-12-16
 
-![Financing](images/analytics/finance.jpg)
+![Financing](images/customers/finance.jpg)
 
 Actions: Learn more.
 
@@ -91,7 +105,7 @@ Actions: Learn more.
 
 `/manage/settings-list` - updated 2026-12-16
 
-![Settings](images/analytics/settings-list.jpg)
+![Settings](images/customers/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 

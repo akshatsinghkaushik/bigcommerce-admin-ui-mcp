@@ -1,54 +1,146 @@
 {
-  "generatedAt": "2026-12-16T08:28:49Z",
-  "pages": 1,
+  "generatedAt": "2026-12-16T10:18:42Z",
+  "pages": 2,
   "sections": [
     {
-      "file": "docs/features/products.md",
+      "file": "docs/features/storefront.md",
       "pages": [
         {
           "actions": [
-            "Add a Brand…",
-            "Delete",
-            "Filter"
-          ],
-          "columns": [
-            "Brand Name",
-            "Products",
-            "Action"
+            "Browse marketplace",
+            "Play the video",
+            "Enable Makeswift",
+            "Dismiss Makeswift banner",
+            "Current badge help",
+            "Update theme",
+            "Support",
+            "Edit in Page Builder",
+            "Advanced",
+            "toggle menu",
+            "Upload theme",
+            "View details for Cornerstone",
+            "Cornerstone",
+            "Update available badge help",
+            "Apply theme",
+            "Preview Samras Fashion",
+            "View details for Samras Fashion",
+            "Preview PartsWarehouse Classic",
+            "View details for PartsWarehouse Classic",
+            "Preview Dinosaur Woman",
+            "View details for Dinosaur Woman",
+            "View more themes in the marketplace"
           ],
           "fields": [
             {
-              "name": "Filter by Keyword",
+              "name": "Search your themes",
               "options": [],
               "required": false,
               "role": "textbox",
-              "type": "text"
+              "type": "search"
             },
             {
-              "name": "on",
+              "name": "Sort themes",
               "options": [],
               "required": false,
-              "role": "checkbox",
-              "type": "checkbox"
+              "role": "combobox",
+              "type": "text"
             }
           ],
-          "image": "images/products/products-brands.jpg",
-          "name": "Brands",
-          "notes": [
-            "5 links inside table rows"
-          ],
+          "image": "images/storefront/storefront-manager-my-themes.jpg",
+          "name": "Themes",
+          "notes": [],
           "optionSpace": 4,
-          "path": "/manage/products/brands",
-          "rows": 3,
+          "path": "/manage/storefront-manager/my-themes",
           "status": "[Supported]",
           "tables": 0,
-          "title": "Brands",
+          "title": "Themes",
           "updated": "2026-12-16",
-          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/brands"
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/my-themes"
+        },
+        {
+          "actions": [
+            "Themes",
+            "toggle menu",
+            "Price",
+            "Industry",
+            "Preview Samras Fashion",
+            "View details for Samras Fashion",
+            "Preview PartsWarehouse Classic",
+            "View details for PartsWarehouse Classic",
+            "Preview Dinosaur Woman",
+            "View details for Dinosaur Woman",
+            "Preview Austin Light",
+            "View details for Austin Light",
+            "Preview Halo Electronics",
+            "View details for Halo Electronics",
+            "Preview Supermarket Modern",
+            "View details for Supermarket Modern",
+            "Preview Cavio Natural",
+            "View details for Cavio Natural",
+            "Preview Vibrante Electronics",
+            "View details for Vibrante Electronics",
+            "Preview Halo One Tactical",
+            "View details for Halo One Tactical",
+            "Preview Cavio Active",
+            "View details for Cavio Active",
+            "Preview Austin Vogue",
+            "View details for Austin Vogue",
+            "Preview Nimo Decor",
+            "View details for Nimo Decor",
+            "Preview Samras Jewelry",
+            "View details for Samras Jewelry",
+            "Preview Cavio Parts",
+            "View details for Cavio Parts",
+            "Preview Viva Groceries",
+            "View details for Viva Groceries",
+            "Preview Spark Automotive",
+            "View details for Spark Automotive",
+            "Preview Eyeva Laptops",
+            "View details for Eyeva Laptops",
+            "Preview Vibrante Toys",
+            "View details for Vibrante Toys",
+            "Preview Austin Night",
+            "View details for Austin Night",
+            "Preview PartsWarehouse Champion",
+            "View details for PartsWarehouse Champion",
+            "Preview Samras Furniture",
+            "View details for Samras Furniture",
+            "Preview Spark Tools",
+            "View details for Spark Tools",
+            "Preview PartsWarehouse Dark",
+            "View details for PartsWarehouse Dark",
+            "Preview Supermarket Yellow",
+            "View details for Supermarket Yellow",
+            "Previous page",
+            "Page 2",
+            "Page 3",
+            "Page 4",
+            "Page 10",
+            "Next page"
+          ],
+          "fields": [
+            {
+              "name": "Sort",
+              "options": [],
+              "required": false,
+              "role": "combobox",
+              "type": "text"
+            }
+          ],
+          "image": "images/storefront/marketplace-themes.jpg",
+          "name": "Themes marketplace",
+          "notes": [],
+          "optionSpace": 2,
+          "path": "/manage/marketplace/themes",
+          "status": "[Supported]",
+          "tables": 0,
+          "title": "Theme marketplace",
+          "updated": "2026-12-16",
+          "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/themes"
         }
       ],
-      "section": "Products"
+      "section": "Storefront"
     }
   ],
-  "supported": 1
+  "supported": 2
 }

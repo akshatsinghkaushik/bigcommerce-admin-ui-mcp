@@ -213,6 +213,7 @@ fn cli(cmd: &str, rest: &[String]) -> Result<i32> {
         "select" => ops.select(
             flag("ref").map(|r| json!(r.parse::<u64>().unwrap_or(0))).as_ref(),
             flag("selector"),
+            flag("text"),
             positional.first().map(String::as_str).unwrap_or(""),
         )?,
         "check" => ops.check(

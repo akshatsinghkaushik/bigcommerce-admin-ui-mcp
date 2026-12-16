@@ -4,13 +4,19 @@
 
 Status legend is in [README.md](README.md).
 
-## An Error Occurred [Supported]
+## Promotions [Supported]
 
 `/manage/marketing/promotion-manager` - updated 2026-12-16
 
-![An Error Occurred](images/marketing/marketing-promotion-manager.jpg)
+![Promotions](images/marketing/marketing-promotion-manager.jpg)
 
-Actions: Close, Learn more, Try Again.
+Actions: Close, Learn more, Automatic, Coupon, Manage priority, Create, All, Active, Inactive, Archived, toggle menu, Read the setup guide, Okay, got it.
+
+Option space: about 8 field combinations (estimate).
+
+- field `Choose currency` (text, required)
+- field `Choose type` (text, required)
+- field `Search by promotion name` (text)
 
 ## Banners [Supported]
 
@@ -26,11 +32,17 @@ Actions: Learn more, Create a banner.
 
 ![Abandoned cart saver emails](images/marketing/abandoned-cart-emails.jpg)
 
-Actions: Learn more, toggle menu.
+Actions: Learn more, toggle menu, Add template.
+
+Columns: Send in, Coupon code, Emails sent, Status, Actions.
+
+Rows on screen: 3.
 
 Option space: about 2 field combinations (estimate).
 
 - field `Global (storefront defaults)` (text)
+
+Notes: 3 links inside table rows.
 
 ## Transactional emails [Supported]
 
@@ -62,6 +74,8 @@ Actions: Activate.
 
 Actions: standard promotions editor, Create a coupon code, Coupon name, Coupon code, Discount, Expiration, Uses, Enabled.
 
+Columns: Select Orders, Coupon name, Coupon code, Discount, Expiration, Uses, Enabled, Action.
+
 ## Email marketing [Supported]
 
 `/manage/settings/email-marketing` - updated 2026-12-16
@@ -69,10 +83,6 @@ Actions: standard promotions editor, Create a coupon code, Coupon name, Coupon c
 ![Email marketing](images/marketing/settings-email-marketing.jpg)
 
 Actions: [Learn more], General settings, Subscribers, Cancel, Save.
-
-Rows on screen: 2.
-
-Notes: 1 links inside table rows.
 
 ## Gift certificates [Supported]
 
@@ -92,7 +102,7 @@ Option space: about 2 field combinations (estimate).
 
 `/manage/b2b` - updated 2026-12-16
 
-![Supercharge your B2B selling with B2B Edition](images/analytics/b2b.jpg)
+![Supercharge your B2B selling with B2B Edition](images/marketing/b2b.jpg)
 
 Actions: independent IDC study, case studies, Book a demo, Learn more.
 
@@ -100,7 +110,7 @@ Actions: independent IDC study, case studies, Book a demo, Learn more.
 
 `/manage/finance` - updated 2026-12-16
 
-![Financing](images/analytics/finance.jpg)
+![Financing](images/marketing/finance.jpg)
 
 Actions: Learn more.
 
@@ -108,7 +118,7 @@ Actions: Learn more.
 
 `/manage/settings-list` - updated 2026-12-16
 
-![Settings](images/analytics/settings-list.jpg)
+![Settings](images/marketing/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 

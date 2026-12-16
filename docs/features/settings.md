@@ -8,7 +8,7 @@ Status legend is in [README.md](README.md).
 
 `/manage/settings-list` - updated 2026-12-16
 
-![Settings](images/analytics/settings-list.jpg)
+![Settings](images/settings/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 
@@ -40,6 +40,8 @@ Option space: about 32 field combinations (estimate).
 
 Actions: Settings, Country, Storefront Languages, Physical dimensions, Date and timezone, toggle menu, Show format settings, Set standard formats for Australia, Save, Cancel.
 
+Columns: Channel, Type, Default language, Additional languages, Actions.
+
 Rows on screen: 1.
 
 Option space: about 2 field combinations (estimate).
@@ -53,6 +55,8 @@ Option space: about 2 field combinations (estimate).
 ![Currencies](images/settings/microapps-ng-currencies.jpg)
 
 Actions: Settings, Learn more about currencies, supported plans, more, Add new currency.
+
+Columns: Currency name, Payment provider, Actions.
 
 Rows on screen: 1.
 
@@ -80,6 +84,8 @@ Option space: about 8 field combinations (estimate).
 
 Actions: Settings, Add new, shipping methods, pickup methods, Learn more, Give feedback.
 
+Columns: Id, Name, Address, Shipping Origin, Status.
+
 Rows on screen: 1.
 
 Notes: 1 links inside table rows.
@@ -92,6 +98,8 @@ Notes: 1 links inside table rows.
 
 Actions: Settings, Manage locations, Add new, 0 of 0.
 
+Columns: Name, Location.
+
 ## Shipping [Supported]
 
 `/manage/microapps/ng-shipping-manager` - updated 2026-12-16
@@ -99,6 +107,8 @@ Actions: Settings, Manage locations, Add new, 0 of 0.
 ![Shipping](images/settings/microapps-ng-shipping-manager.jpg)
 
 Actions: Settings, Learn more, Video tutorial, Edit shipping origin address, Add shipping zone, Basic shipping rules, Advanced shipping rules, View the ShipperHQ privacy policy, Install ShipperHQ, Edit out of delivery zone message.
+
+Columns: Name, Description, Toggle, Actions, Name, Description, Actions.
 
 Rows on screen: 2.
 
@@ -120,6 +130,8 @@ Actions: Settings, Add tax service, Dismiss, Install, Edit Basic Tax, Edit tax s
 
 Actions: Settings, Learn more, Edit.
 
+Columns: Status, Status description.
+
 Rows on screen: 15.
 
 ## Inventory [Supported]
@@ -129,6 +141,8 @@ Rows on screen: 15.
 ![Inventory](images/settings/microapps-inventory-settings-ui.jpg)
 
 Actions: Settings, toggle menu, Learn more, Add new message, Cancel, Save.
+
+Columns: ID, Name, Message, Default.
 
 Rows on screen: 1.
 
@@ -185,6 +199,8 @@ Actions: Settings, Learn more, Connect, Show advanced settings.
 ![Store-level API accounts](images/settings/microapps-api-accounts-ui.jpg)
 
 Actions: Settings, Learn More, Export CSV, Create API account, Click here.
+
+Columns: Account name, Scopes, Active webhooks.
 
 Rows on screen: 2.
 

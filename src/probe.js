@@ -428,10 +428,19 @@ const __bc = (() => {
     const el = at(d.doc, ref.p);
     if (!el) return { ok: false, reason: 'element gone' };
     const value = ref.value;
+    // A caller usually has the option's label, not its value: match the text
+    // when the value itself selects nothing.
+    let pick = String(value);
+    if (el.options && !Array.from(el.options).some((o) => o.value === pick)) {
+      const byText = Array.from(el.options).find(
+        (o) => coll(o.text).toLowerCase() === String(value).toLowerCase(),
+      );
+      if (byText) pick = byText.value;
+    }
     const proto = Object.getPrototypeOf(el);
     const desc = Object.getOwnPropertyDescriptor(proto, 'value');
-    if (desc && desc.set) desc.set.call(el, String(value));
-    else el.value = String(value);
+    if (desc && desc.set) desc.set.call(el, pick);
+    else el.value = pick;
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
     el.dispatchEvent(new Event('blur', { bubbles: true }));

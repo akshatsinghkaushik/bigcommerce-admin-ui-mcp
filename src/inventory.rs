@@ -85,8 +85,17 @@ pub fn build(
             if path.is_empty() {
                 continue;
             }
+            // A route this run is not inspecting still belongs in the document:
+            // carry its previous entry through instead of dropping it.
             if let Some(only) = only.filter(|o| !path.contains(o)) {
                 let _ = only;
+                if let Some(done) = previous.as_ref().and_then(|p| find_page(p, &path)) {
+                    pages_total += 1;
+                    if done.get("status").and_then(Value::as_str) == Some("[Supported]") {
+                        supported += 1;
+                    }
+                    pages.push(done);
+                }
                 continue;
             }
             // --only rewrites one route and keeps the rest as they were; --retry
@@ -396,12 +405,19 @@ fn describe(ops: &mut AdminOps, label: &str, path: &str) -> (Status, Value) {
             }
         }
     }
-    let pager: Vec<String> = actions_snapshot_actions(&page)
-        .into_iter()
-        .filter(|a| matches!(a.as_str(), "Next" | "Previous" | "Next page" | "Prev" | "«" | "»"))
+    // A list pages when it offers a way back as well as forward: a lone "Next"
+    // is the button of a wizard, not a pager.
+    let labels = actions_snapshot_actions(&page);
+    let forward: Vec<String> = labels
+        .iter()
+        .filter(|a| matches!(a.as_str(), "Next" | "Next page" | "»"))
+        .cloned()
         .collect();
-    if !pager.is_empty() {
-        entry["pagination"] = json!(pager);
+    let backward = labels
+        .iter()
+        .any(|a| matches!(a.as_str(), "Previous" | "Prev" | "«"));
+    if !forward.is_empty() && backward {
+        entry["pagination"] = json!(forward);
     }
     if table_links > 0 {
         notes.push(format!("{table_links} links inside table rows"));

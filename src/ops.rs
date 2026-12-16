@@ -609,16 +609,22 @@ impl AdminOps {
         })
     }
 
-    pub fn select(&mut self, ref_: Option<&Value>, selector: Option<&str>, value: &str) -> Result<Value> {
+    pub fn select(
+        &mut self,
+        ref_: Option<&Value>,
+        selector: Option<&str>,
+        text: Option<&str>,
+        value: &str,
+    ) -> Result<Value> {
         let label = format!(
             "select {value} in {}",
             ref_.map(|r| format!("ref {r}")).or_else(|| selector.map(str::to_string)).unwrap_or_else(|| "field".into())
         );
-        let args = json!({ "ref": ref_, "selector": selector, "value": value });
+        let args = json!({ "ref": ref_, "selector": selector, "text": text, "value": value });
         self.trace("select", args, label, |ops| {
             let target = match ref_ {
                 Some(r) => ops.resolve_ref(r)?,
-                None => ops.browser()?.op("seek", json!({ "selector": selector }))?,
+                None => ops.browser()?.op("seek", json!({ "selector": selector, "text": text }))?,
             };
             let result = ops.browser()?.op(
                 "setValue",

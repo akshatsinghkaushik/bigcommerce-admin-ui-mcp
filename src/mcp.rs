@@ -105,7 +105,7 @@ fn call(ops: &mut AdminOps, name: &str, a: &Value) -> Result<String> {
             need_str(a, "value")?,
             a.get("submit").and_then(Value::as_bool).unwrap_or(false),
         )?),
-        "bc_select" => text(ops.select(a.get("ref"), opt_str(a, "selector"), need_str(a, "value")?)?),
+        "bc_select" => text(ops.select(a.get("ref"), opt_str(a, "selector"), opt_str(a, "text"), need_str(a, "value")?)?),
         "bc_check" => text(ops.check(
             a.get("ref"),
             opt_str(a, "selector"),
@@ -273,6 +273,7 @@ fn tools() -> Value {
             "inputSchema": { "type": "object", "properties": {
                 "ref": { "type": "integer", "minimum": 0 },
                 "selector": { "type": "string" },
+                "text": { "type": "string", "description": "visible label of the select" },
                 "value": { "type": "string" }
             }, "required": ["value"] },
             "annotations": { "openWorldHint": true }

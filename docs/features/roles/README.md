@@ -49,15 +49,12 @@ back from the form before saving.
    present:
 
    ```bash
-   python3 - <<'PY'
-   import json
-   admin = json.load(open('docs/features/_inventory.json'))
-   role = json.load(open('docs/features/roles/content-editor/_inventory.json'))
-   def reachable(doc):
-       return {p['path'] for s in doc['sections'] for p in s['pages'] if p['status'] == '[Supported]'}
-   print('denied:', sorted(reachable(admin) - reachable(role)))
-   PY
+   python3 scripts/role-diff.py docs/features/_inventory.json \
+     docs/features/roles/content-editor/_inventory.json
    ```
+
+   The script prints denied and reachable routes, which is what
+   [content-editor.md](content-editor.md) records.
 
 ## Why not use one profile per role for everything
 
