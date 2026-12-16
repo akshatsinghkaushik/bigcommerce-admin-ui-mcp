@@ -355,11 +355,9 @@ impl AdminOps {
                 if let Ok(again) = ops
                     .browser()?
                     .scan(max, if mode == "elements" { 0 } else { limit }, mode != "elements")
-                {
-                    if !empty_content(&again) {
+                    && !empty_content(&again) {
                         scan = again;
                     }
-                }
             }
             let url = scan.get("url").and_then(Value::as_str).unwrap_or("").to_string();
             let (section, page) = parse_section(&url, &ops.cfg.store_url);
