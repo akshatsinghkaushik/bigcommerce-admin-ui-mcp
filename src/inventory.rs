@@ -10,10 +10,9 @@ use std::path::Path;
 
 use serde_json::{Value, json};
 
-use crate::browser::sleep;
 use crate::error::Result;
 use crate::paths;
-use crate::ops::{AdminOps, absolute_url};
+use crate::ops::AdminOps;
 use crate::session;
 
 /// What the inventory says about one page.
@@ -255,12 +254,11 @@ fn render_section(name: &str, pages: &[Value]) -> String {
         let status = p.get("status").and_then(Value::as_str).unwrap_or("");
         let path = p.get("path").and_then(Value::as_str).unwrap_or("");
         out.push_str(&format!("\n## {title} {status}\n\n`{path}`\n"));
-        if let Some(actions) = p.get("actions").and_then(Value::as_array) {
-            if !actions.is_empty() {
+        if let Some(actions) = p.get("actions").and_then(Value::as_array)
+            && !actions.is_empty() {
                 let list: Vec<&str> = actions.iter().filter_map(Value::as_str).collect();
                 out.push_str(&format!("\nActions: {}.\n", list.join(", ")));
             }
-        }
         if let Some(fields) = p.get("fields").and_then(Value::as_array) {
             for f in fields {
                 let name = f.get("name").and_then(Value::as_str).unwrap_or("");
@@ -298,7 +296,7 @@ fn render_index(sections: &BTreeMap<String, (String, Vec<Value>)>, pages: usize,
         "# Control panel features\n\nEvery page in the control panel map, what it offers, and whether the MCP driver can act on it.\n\n## Status\n\n| Tag | Meaning |\n| --- | --- |\n| `[Supported]` | The page loads and its controls resolve, so the driver can operate it today. |\n| `[WIP]` | Reachable, but something blocks a full task: a file upload needs a human, or a cross-origin frame is out of reach. |\n| `[Todo]` | Listed in the map or the docs, not verified here. The page did not load, or it needs a channel or app that is not connected. |\n\nA tag describes the driver, not the platform: `[Supported]` means an agent can see and press the controls. It does not mean every workflow on the page has a documented recipe.\n\n",
     );
     out.push_str(&format!("{} pages, {} `[Supported]`.\n\n## Sections\n", pages, supported));
-    for (_, (name, pages)) in sections {
+    for (name, pages) in sections.values() {
         let file = slug(name);
         let supported = pages.iter().filter(|p| p["status"] == "[Supported]").count();
         out.push_str(&format!(
@@ -344,38 +342,6 @@ fn dedupe_values(items: Vec<Value>) -> Vec<Value> {
         .collect()
 }
 
-/// Keep the crawler from hammering the store: a short beat between pages.
-pub fn pause() {
-    sleep(150);
-}
-
-/// The routes a crawl found, so `inventory --section products` works.
-pub fn paths_for_section(section: &str) -> Result<Vec<String>> {
-    let map: Value = serde_json::from_str(include_str!("../knowledge/navmap.json"))
-        .unwrap_or_else(|_| json!({ "sections": [] }));
-    Ok(map
-        .get("sections")
-        .and_then(Value::as_array)
-        .cloned()
-        .unwrap_or_default()
-        .into_iter()
-        .filter(|s| s.get("name").and_then(Value::as_str).map(|n| n.eq_ignore_ascii_case(section)).unwrap_or(false))
-        .flat_map(|s| {
-            s.get("pages")
-                .and_then(Value::as_array)
-                .cloned()
-                .unwrap_or_default()
-                .into_iter()
-                .filter_map(|p| p.get("path").and_then(Value::as_str).map(str::to_string))
-                .collect::<Vec<_>>()
-        })
-        .collect())
-}
-
-/// Absolute URL for a route, kept here so callers do not need the store.
-pub fn route(store: &str, path: &str) -> String {
-    absolute_url(store, path)
-}
 
 #[cfg(test)]
 mod tests {

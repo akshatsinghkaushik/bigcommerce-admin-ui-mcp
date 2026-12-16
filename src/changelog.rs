@@ -88,8 +88,8 @@ fn parse(body: &str) -> Vec<Value> {
     let mut date: Option<String> = None;
     for line in body.lines() {
         let trimmed = line.trim();
-        if let Some(rest) = trimmed.strip_prefix("**") {
-            if let Some(inner) = rest.strip_suffix("**") {
+        if let Some(rest) = trimmed.strip_prefix("**")
+            && let Some(inner) = rest.strip_suffix("**") {
                 let looks_like_date = inner.len() == 10
                     && inner.as_bytes()[4] == b'-'
                     && inner.as_bytes()[7] == b'-'
@@ -99,15 +99,13 @@ fn parse(body: &str) -> Vec<Value> {
                     continue;
                 }
             }
-        }
-        if let Some(title) = trimmed.strip_prefix("## ") {
-            if let Some(d) = date.take() {
+        if let Some(title) = trimmed.strip_prefix("## ")
+            && let Some(d) = date.take() {
                 let title = title.trim();
                 if !title.is_empty() && !title.eq_ignore_ascii_case("Changelog") {
                     out.push(json!({ "date": d, "title": title }));
                 }
             }
-        }
     }
     out
 }

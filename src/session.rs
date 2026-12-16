@@ -611,8 +611,7 @@ fn civil_from_days(z: i64) -> (i64, u32, u32) {
 
 /// Mermaid labels: a colon or a newline would end the statement early.
 fn mermaid_text(s: &str) -> String {
-    s.replace(':', " ")
-        .replace('\n', " ")
+    s.replace([':', '\n'], " ")
         .replace('|', "/")
         .chars()
         .take(60)
