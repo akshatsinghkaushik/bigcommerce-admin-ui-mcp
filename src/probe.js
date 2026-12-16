@@ -297,6 +297,18 @@ const __bc = (() => {
         }
       }
     }
+    // A label is the visible half of a control that is often hidden. Match it
+    // and hand back the control it owns.
+    for (let fi = 0; fi < ds.length; fi++) {
+      let labels = [];
+      try { labels = Array.from(ds[fi].doc.querySelectorAll('label')); } catch (e) { continue; }
+      for (const label of labels) {
+        if (!shown(label)) continue;
+        if (coll(label.innerText).toLowerCase() === need) {
+          return { f: fi, p: pathOf(label.control || label), el: label.control || label, d: ds[fi] };
+        }
+      }
+    }
     return null;
   }
 
@@ -454,8 +466,9 @@ const __bc = (() => {
     const ds = docs();
     const d = ds[Number(ref.f)];
     if (!d) return { ok: false, reason: 'frame gone' };
-    const el = at(d.doc, ref.p);
+    let el = at(d.doc, ref.p);
     if (!el) return { ok: false, reason: 'element gone' };
+    if (el.tagName === 'LABEL' && el.control) el = el.control;
     const want = ref.checked === undefined ? !el.checked : !!ref.checked;
     if (el.checked !== want) el.click();
     return { ok: true, checked: el.checked, name: nameOf(el) };
@@ -483,6 +496,11 @@ const __bc = (() => {
   // object rather than coordinates (setting files on a file input).
   function node(q) {
     const ds = docs();
+    if (q.text && !q.selector) {
+      const hit = firstMatch(ds, coll(q.text).toLowerCase());
+      if (!hit) return null;
+      return hit.el.tagName === 'LABEL' && hit.el.control ? hit.el.control : hit.el;
+    }
     if (q.f != null && q.p) {
       const d = ds[Number(q.f)];
       return d ? at(d.doc, q.p) : null;

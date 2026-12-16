@@ -55,7 +55,7 @@ pub fn build(
     std::fs::create_dir_all(&features_dir)?;
     // A retry keeps everything that already works and only revisits the rest,
     // so iterating on the last few pages costs minutes instead of a full sweep.
-    let previous: Option<Value> = if retry {
+    let previous: Option<Value> = if retry || only.is_some() {
         std::fs::read_to_string(features_dir.join("_inventory.json"))
             .ok()
             .and_then(|raw| serde_json::from_str(&raw).ok())
@@ -89,8 +89,16 @@ pub fn build(
                 let _ = only;
                 continue;
             }
-            if let Some(done) = previous.as_ref().and_then(|p| find_page(p, &path))
-                && done.get("status").and_then(Value::as_str) == Some("[Supported]") {
+            // --only rewrites one route and keeps the rest as they were; --retry
+            // keeps whatever already worked and revisits the tail.
+            let keep = previous.as_ref().and_then(|p| find_page(p, &path)).filter(|done| {
+                if only.is_some() {
+                    true
+                } else {
+                    done.get("status").and_then(Value::as_str) == Some("[Supported]")
+                }
+            });
+            if let Some(done) = keep {
                     pages_total += 1;
                     supported += 1;
                     pages.push(done);
@@ -377,6 +385,24 @@ fn describe(ops: &mut AdminOps, label: &str, path: &str) -> (Status, Value) {
         && rows > 0 {
             entry["rows"] = json!(rows);
         }
+    // Column headers are the other half of a list's shape. Older screens use a
+    // plain table, newer ones a grid with role-based headers.
+    for selector in ["table thead th", "table tr:first-child th", "[role=\"columnheader\"]"] {
+        if let Ok(columns) = ops.browser_texts(selector, 40) {
+            let columns = dedupe(columns);
+            if !columns.is_empty() {
+                entry["columns"] = json!(columns);
+                break;
+            }
+        }
+    }
+    let pager: Vec<String> = actions_snapshot_actions(&page)
+        .into_iter()
+        .filter(|a| matches!(a.as_str(), "Next" | "Previous" | "Next page" | "Prev" | "«" | "»"))
+        .collect();
+    if !pager.is_empty() {
+        entry["pagination"] = json!(pager);
+    }
     if table_links > 0 {
         notes.push(format!("{table_links} links inside table rows"));
     }

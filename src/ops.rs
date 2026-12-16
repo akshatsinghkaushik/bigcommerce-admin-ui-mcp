@@ -335,9 +335,32 @@ impl AdminOps {
 
     pub fn page(&mut self, mode: &str, max: u32, limit: u32) -> Result<Value> {
         self.trace("page", json!({ "mode": mode }), "page".into(), |ops| {
-            let scan = ops
+            let mut scan = ops
                 .browser()?
                 .scan(max, if mode == "elements" { 0 } else { limit }, mode != "elements")?;
+            // The shell mounts its content frame from script, so the first read
+            // can land before the section exists. One short second look saves a
+            // caller from a false "the page is empty".
+            let empty_content = |s: &Value| {
+                let els = s.get("elements").and_then(Value::as_array).cloned().unwrap_or_default();
+                els.iter().all(|e| e.get("f").and_then(Value::as_u64) == Some(0))
+            };
+            let shell_page = scan
+                .get("url")
+                .and_then(Value::as_str)
+                .map(|u| u.contains("/manage") && !u.contains("/microapps/"))
+                .unwrap_or(false);
+            if shell_page && empty_content(&scan) {
+                crate::browser::sleep(900);
+                if let Ok(again) = ops
+                    .browser()?
+                    .scan(max, if mode == "elements" { 0 } else { limit }, mode != "elements")
+                {
+                    if !empty_content(&again) {
+                        scan = again;
+                    }
+                }
+            }
             let url = scan.get("url").and_then(Value::as_str).unwrap_or("").to_string();
             let (section, page) = parse_section(&url, &ops.cfg.store_url);
             ops.last = Last { url, section: section.clone(), page: page.clone() };
