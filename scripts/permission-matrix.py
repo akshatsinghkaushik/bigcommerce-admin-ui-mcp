@@ -187,17 +187,14 @@ def apply_permissions(session, perms):
     if clicked.startswith("ERR"):
         return f"edit: {clicked[:60]}"
     session.call("bc_wait", {"text": "Permissions", "timeoutMs": 15000})
-    # Set every permission explicitly. Select All buttons act on whichever
-    # groups are expanded, which is not the same thing as "everything".
-    missing = []
-    for perm in ALL_PERMISSIONS:
-        want = perm in perms
-        r = session.call("bc_check", {"text": perm, "checked": want})
-        if r.startswith("ERR") and want:
-            missing.append(perm)
+    # One pass for the whole set. A round trip per checkbox drifts: the list
+    # re-renders under the clicks and the wrong boxes end up toggled.
+    on = [p for p in ALL_PERMISSIONS if p in perms]
+    off = [p for p in ALL_PERMISSIONS if p not in perms]
+    applied = session.call("bc_check_many", {"on": on, "off": off})
     session.call("bc_scroll", {"direction": "bottom"})
     saved = session.call("bc_click", {"text": "Save"})
-    return saved[:80] if not saved.startswith("ERR") else f"save: {saved[:60]}", missing
+    return {"apply": applied[:200], "save": saved[:60]}
 
 
 def actions_of(page_text):

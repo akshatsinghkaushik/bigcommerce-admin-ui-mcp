@@ -483,6 +483,40 @@ const __bc = (() => {
     return { ok: true, checked: el.checked, name: nameOf(el) };
   }
 
+  // Set many labelled checkboxes in one pass. The permission grid is a hundred
+  // controls behind labels, and a round trip per control drifts as the list
+  // re-renders. The input is often hidden, so a click that does not take is
+  // retried on the label itself, and the state read back is the input's.
+  function setCheckedMany(q) {
+    const ds = docs();
+    const wantOn = (q.on || []).map((n) => coll(n).toLowerCase());
+    const wantOff = (q.off || []).map((n) => coll(n).toLowerCase());
+    const touched = {};
+    let changed = 0;
+    let missed = [];
+    for (const name of wantOn.concat(wantOff)) touched[name] = false;
+    for (const d of ds) {
+      let labels = [];
+      try { labels = Array.from(d.doc.querySelectorAll('label')); } catch (e) { continue; }
+      for (const label of labels) {
+        const text = coll(label.innerText).toLowerCase();
+        if (!(text in touched) || touched[text]) continue;
+        const ctl = label.control || null;
+        if (!ctl || (ctl.type !== 'checkbox' && ctl.type !== 'radio')) continue;
+        const want = q.on ? wantOn.includes(text) : !wantOff.includes(text);
+        if (ctl.checked !== want) {
+          ctl.click();
+          if (ctl.checked !== want) label.click();
+        }
+        touched[text] = true;
+        if (ctl.checked === want) changed += 1;
+        else missed.push(text);
+      }
+    }
+    const notFound = Object.keys(touched).filter((k) => !touched[k]);
+    return { changed, missed, notFound };
+  }
+
   function scroll(q) {
     const ds = docs();
     let d = q.f != null ? ds[Number(q.f)] : null;
@@ -529,5 +563,5 @@ const __bc = (() => {
     return null;
   }
 
-  return { docs, scan, sig, locate, seek, text, links, query, find, setValue, clearField, setChecked, scroll, node };
+  return { docs, scan, sig, locate, seek, text, links, query, find, setValue, clearField, setChecked, setCheckedMany, scroll, node };
 })();

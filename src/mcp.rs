@@ -112,6 +112,15 @@ fn call(ops: &mut AdminOps, name: &str, a: &Value) -> Result<String> {
             opt_str(a, "text"),
             a.get("checked").and_then(Value::as_bool),
         )?),
+        "bc_check_many" => {
+            let list = |k: &str| -> Vec<String> {
+                a.get(k)
+                    .and_then(Value::as_array)
+                    .map(|v| v.iter().filter_map(Value::as_str).map(str::to_string).collect())
+                    .unwrap_or_default()
+            };
+            text(ops.check_many(&list("on"), &list("off"))?)
+        }
         "bc_next_page" => text(ops.next_page(opt_str(a, "direction").unwrap_or("next"))?),
         "bc_upload" => text(ops.upload(
             a.get("ref"),
@@ -299,6 +308,16 @@ fn tools() -> Value {
                 "selector": { "type": "string" },
                 "text": { "type": "string", "description": "visible label" },
                 "checked": { "type": "boolean", "description": "desired state; omitted means toggle" }
+            } },
+            "annotations": { "openWorldHint": true }
+        },
+        {
+            "name": "bc_check_many",
+            "title": "Set many checkboxes",
+            "description": "Set a whole group of labelled checkboxes in one pass: the ones in on checked, the ones in off cleared. Built for permission grids, where a round trip per checkbox drifts as the list re-renders. Reports what changed, what refused, and any label it could not find.",
+            "inputSchema": { "type": "object", "properties": {
+                "on": { "type": "array", "items": { "type": "string" } },
+                "off": { "type": "array", "items": { "type": "string" } }
             } },
             "annotations": { "openWorldHint": true }
         },

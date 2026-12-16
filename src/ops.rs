@@ -675,6 +675,23 @@ impl AdminOps {
         })
     }
 
+    /// Set many labelled checkboxes in one pass, on and off together.
+    pub fn check_many(&mut self, on: &[String], off: &[String]) -> Result<Value> {
+        let args = json!({ "on": on, "off": off });
+        self.trace("check_many", args, format!("check {} on, {} off", on.len(), off.len()), |ops| {
+            let r = ops.browser()?.op("setCheckedMany", json!({ "on": on, "off": off }))?;
+            let changed = r.get("changed").and_then(Value::as_u64).unwrap_or(0);
+            let missed = r.get("missed").and_then(Value::as_array).cloned().unwrap_or_default();
+            let not_found = r.get("notFound").and_then(Value::as_array).cloned().unwrap_or_default();
+            Ok(json!({
+                "changed": changed,
+                "missed": missed,
+                "notFound": not_found,
+                "__summary": format!("set {changed} checkboxes"),
+            }))
+        })
+    }
+
     /// Turn the page of a list and report what the next page holds.
     pub fn next_page(&mut self, direction: &str) -> Result<Value> {
         let label = format!("page {direction}");
@@ -942,7 +959,8 @@ impl AdminOps {
 fn is_mutating(tool: &str) -> bool {
     matches!(
         tool,
-        "goto" | "click" | "type" | "select" | "key" | "scroll" | "upload" | "check" | "next_page"
+        "goto" | "click" | "type" | "select" | "key" | "scroll" | "upload" | "check" | "check_many"
+            | "next_page"
     )
 }
 
