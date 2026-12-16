@@ -215,19 +215,25 @@ impl AdminOps {
     }
 
     /// Is the persistent profile actually signed in to the store?
-    pub fn signed_in(&mut self, fresh_nav: bool) -> Result<bool> {
+    ///
+    /// A signed-out store answers the dashboard URL with a login page, so the
+    /// test is: the dashboard loaded, the shell mounted its content frame, and
+    /// that frame has text in it.
+    pub fn signed_in(&mut self, fresh_nav: bool) -> Result<(bool, Value)> {
         if fresh_nav {
             let url = format!("{}/manage/dashboard", self.cfg.store_url);
             self.browser()?.goto(&url)?;
         }
-        let scan = self.browser()?.scan(1, 300, false)?;
+        let scan = self.browser()?.scan(1, 600, true)?;
         let url = scan.get("url").and_then(Value::as_str).unwrap_or("").to_string();
-        if parse_section(&url, &self.cfg.store_url).0 != "dashboard" {
-            return Ok(false);
-        }
+        let section = parse_section(&url, &self.cfg.store_url).0;
         let frames = scan.get("frames").and_then(Value::as_array).cloned().unwrap_or_default();
         let text = scan.get("text").and_then(Value::as_str).unwrap_or("");
-        Ok(frames.len() > 1 && text.len() > 40)
+        let signed = section == "dashboard" && frames.len() > 1 && text.len() > 40;
+        Ok((
+            signed,
+            json!({ "url": url, "section": section, "frames": frames.len(), "textLength": text.len() }),
+        ))
     }
 
     pub fn login(&mut self, action: &str) -> Result<Value> {
@@ -248,7 +254,7 @@ impl AdminOps {
                 }))
             }
             "done" => {
-                let signed = self.signed_in(true)?;
+                let (signed, detail) = self.signed_in(true)?;
                 if signed && !self.cfg.headless {
                     if let Some(mut b) = self.browser.take() {
                         b.shutdown();
@@ -256,14 +262,15 @@ impl AdminOps {
                     self.cfg.headless = true;
                     self.browser()?;
                 }
-                Ok(json!({ "signedIn": signed, "headless": self.cfg.headless }))
+                Ok(json!({ "signedIn": signed, "headless": self.cfg.headless, "detail": detail }))
             }
             _ => {
-                let signed = self.signed_in(false).unwrap_or(false);
+                let (signed, detail) = self.signed_in(false).unwrap_or((false, Value::Null));
                 Ok(json!({
                     "signedIn": signed,
                     "headless": self.cfg.headless,
                     "profile": self.cfg.profile.to_string_lossy(),
+                    "detail": detail,
                 }))
             }
         }

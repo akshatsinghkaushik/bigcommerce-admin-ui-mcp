@@ -241,7 +241,25 @@ const __bc = (() => {
     });
     let ready = true;
     ds.forEach((d) => { try { if (d.doc.readyState !== 'complete') ready = false; } catch (e) {} });
-    return { n, len, ready, urls: urls.join('|') };
+    // The shell mounts its content frame empty and fills it a moment later, so
+    // a blank content frame means the page is not ready even though it is
+    // "complete".
+    let pending = false;
+    try {
+      const onShell = location.pathname.startsWith('/manage') && location.pathname.indexOf('/microapps/') === -1;
+      const frame = document.querySelector('#content-iframe');
+      if (onShell && !frame) {
+        // The shell mounts its content frame from script, so its absence on a
+        // control panel page means the page has not started yet.
+        pending = true;
+      } else if (frame) {
+        const inner = frame.contentDocument;
+        const url = inner && inner.location ? String(inner.location.href) : '';
+        const body = inner && inner.body ? coll(inner.body.innerText) : '';
+        pending = !inner || url === 'about:blank' || body.length < 60;
+      }
+    } catch (e) {}
+    return { n, len, ready, pending, urls: urls.join('|') };
   }
 
   function locate(ref) {

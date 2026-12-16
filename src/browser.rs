@@ -99,8 +99,15 @@ impl Browser {
             screencast: None,
         };
 
-        let target = browser.send("Target.createTarget", json!({ "url": "about:blank" }), None)?;
-        let target_id = target.get("targetId").and_then(Value::as_str).unwrap_or("").to_string();
+        // Drive the window the browser already has. Creating a target per call
+        // would leave a trail of tabs, one per CLI invocation.
+        let target_id = match first_page_target(&mut browser) {
+            Some(id) => id,
+            None => {
+                let created = browser.send("Target.createTarget", json!({ "url": "about:blank" }), None)?;
+                created.get("targetId").and_then(Value::as_str).unwrap_or("").to_string()
+            }
+        };
         let attached = browser.send(
             "Target.attachToTarget",
             json!({ "targetId": target_id, "flatten": true }),
@@ -292,6 +299,25 @@ impl Browser {
 
     pub fn goto(&mut self, url: &str) -> Result<()> {
         self.send("Page.navigate", json!({ "url": url }), None)?;
+        // settle() alone returns at once on the old page: about:blank is already
+        // "complete", so wait for the new document before judging it ready.
+        // Wait for the requested path, not just the host: every control panel
+        // URL shares one host, so a host check returns on the page we left.
+        let want = url.split(['?', '#']).next().unwrap_or(url).to_string();
+        let deadline = Instant::now() + Duration::from_secs(25);
+        while Instant::now() < deadline {
+            if let Ok(sig) = self.sig() {
+                let current = sig.get("urls").and_then(Value::as_str).unwrap_or("");
+                let top = current.split('|').next().unwrap_or("");
+                let here = top.split(['?', '#']).next().unwrap_or(top);
+                if here == want || here.starts_with(&want) || top.starts_with("https://login.") {
+                    break;
+                }
+            }
+            self.pump(100);
+            sleep(100);
+        }
+        sleep(120);
         self.settle(10_000);
         Ok(())
     }
@@ -367,13 +393,16 @@ impl Browser {
                 s.get("n").and_then(Value::as_u64).unwrap_or(0),
                 s.get("len").and_then(Value::as_u64).unwrap_or(0)
             );
-            let ready = s.get("ready").and_then(Value::as_bool).unwrap_or(false);
+            let ready = s.get("ready").and_then(Value::as_bool).unwrap_or(false)
+                && s.get("pending").and_then(Value::as_bool) != Some(true);
             if ready && key == last {
                 stable += 1;
             } else {
                 stable = 0;
             }
-            if stable >= 2 {
+            // Three quiet samples: Angular and React screens mount in bursts,
+            // and two samples let a half-rendered form look settled.
+            if stable >= 3 {
                 self.pump(60);
                 return true;
             }
@@ -441,6 +470,23 @@ fn chrome_executable() -> Result<PathBuf> {
         "chrome_missing",
         "no Chrome found. Install Google Chrome or set BC_CHROME to the executable.",
     ))
+}
+
+/// The first real page in the browser, if it has one.
+fn first_page_target(browser: &mut Browser) -> Option<String> {
+    let targets = browser.send("Target.getTargets", json!({}), None).ok()?;
+    let list = targets.get("targetInfos").and_then(Value::as_array)?;
+    let pages: Vec<&Value> = list
+        .iter()
+        .filter(|t| t.get("type").and_then(Value::as_str) == Some("page"))
+        .collect();
+    // Prefer a page already on the store, then anything that is not a blank tab.
+    let preferred = pages
+        .iter()
+        .find(|t| t.get("url").and_then(Value::as_str).unwrap_or("").contains("mybigcommerce.com"))
+        .or_else(|| pages.iter().find(|t| t.get("url").and_then(Value::as_str).unwrap_or("") != "about:blank"))
+        .or_else(|| pages.first())?;
+    preferred.get("targetId").and_then(Value::as_str).map(str::to_string)
 }
 
 /// A Chrome already listening on this profile, if there is one.
