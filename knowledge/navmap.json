@@ -1,0 +1,405 @@
+{
+  "generatedAt": "2026-12-16T04:09:46Z",
+  "sections": [
+    {
+      "name": "Orders",
+      "pages": [
+        {
+          "name": "All orders",
+          "path": "/manage/orders"
+        },
+        {
+          "name": "Add",
+          "path": "/manage/orders/add-order"
+        },
+        {
+          "name": "Search",
+          "path": "/manage/orders/search"
+        },
+        {
+          "name": "Export",
+          "path": "/manage/orders/export"
+        },
+        {
+          "name": "Draft orders",
+          "path": "/manage/orders/draft-orders"
+        },
+        {
+          "name": "Shipments",
+          "path": "/manage/orders/view-shipments"
+        },
+        {
+          "name": "Tracking numbers",
+          "path": "/manage/orders/tracking-numbers?step=1"
+        },
+        {
+          "name": "Gift certificates",
+          "path": "/manage/orders/gift-certificates"
+        },
+        {
+          "name": "B2B",
+          "path": "/manage/b2b"
+        },
+        {
+          "name": "Financing",
+          "path": "/manage/finance"
+        },
+        {
+          "name": "Settings",
+          "path": "/manage/settings-list"
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "pages": [
+        {
+          "name": "All products",
+          "path": "/manage/products"
+        },
+        {
+          "name": "Add",
+          "path": "/manage/products/add"
+        },
+        {
+          "name": "Search",
+          "path": "/manage/products/search"
+        },
+        {
+          "name": "Import",
+          "path": "/manage/products/import?step=1"
+        },
+        {
+          "name": "Export",
+          "path": "/manage/products/export"
+        },
+        {
+          "name": "Categories",
+          "path": "/manage/products/categories"
+        },
+        {
+          "name": "Options",
+          "path": "/manage/products/shared-product-options"
+        },
+        {
+          "name": "Filtering",
+          "path": "/manage/products/filters"
+        },
+        {
+          "name": "Reviews",
+          "path": "/manage/products/product-reviews"
+        },
+        {
+          "name": "Price lists",
+          "path": "/manage/products/pricelists"
+        },
+        {
+          "name": "Brands",
+          "path": "/manage/products/brands"
+        },
+        {
+          "name": "Import SKUs",
+          "path": "/manage/products/import-skus?step=1"
+        },
+        {
+          "name": "Export SKUs",
+          "path": "/manage/products/export-skus"
+        },
+        {
+          "name": "B2B",
+          "path": "/manage/b2b"
+        },
+        {
+          "name": "Financing",
+          "path": "/manage/finance"
+        },
+        {
+          "name": "Settings",
+          "path": "/manage/settings-list"
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "pages": [
+        {
+          "name": "All customers",
+          "path": "/manage/customers"
+        },
+        {
+          "name": "Add",
+          "path": "/manage/customers/add"
+        },
+        {
+          "name": "Import",
+          "path": "/manage/customers/import"
+        },
+        {
+          "name": "Export",
+          "path": "/manage/customers/export"
+        },
+        {
+          "name": "Customer groups",
+          "path": "/manage/customers/groups"
+        },
+        {
+          "name": "B2B",
+          "path": "/manage/b2b"
+        },
+        {
+          "name": "Financing",
+          "path": "/manage/finance"
+        },
+        {
+          "name": "Settings",
+          "path": "/manage/settings-list"
+        }
+      ]
+    },
+    {
+      "name": "Storefront",
+      "pages": [
+        {
+          "name": "Themes",
+          "path": "/manage/storefront-manager/my-themes"
+        },
+        {
+          "name": "Themes marketplace",
+          "path": "/manage/marketplace/themes"
+        },
+        {
+          "name": "Logo",
+          "path": "/manage/storefront-manager/logo"
+        },
+        {
+          "name": "Home page carousel",
+          "path": "/manage/storefront-manager/carousel"
+        },
+        {
+          "name": "Social media links",
+          "path": "/manage/storefront-manager/social"
+        },
+        {
+          "name": "Script manager",
+          "path": "/manage/script-manager"
+        },
+        {
+          "name": "Web pages",
+          "path": "/manage/content/pages"
+        },
+        {
+          "name": "Blog",
+          "path": "/manage/content/blog"
+        },
+        {
+          "name": "Image manager",
+          "path": "/manage/content/image-manager"
+        },
+        {
+          "name": "Gift certificate templates",
+          "path": "/manage/storefront-manager/gift-certificates"
+        },
+        {
+          "name": "B2B",
+          "path": "/manage/b2b"
+        },
+        {
+          "name": "Financing",
+          "path": "/manage/finance"
+        },
+        {
+          "name": "Settings",
+          "path": "/manage/settings-list"
+        }
+      ]
+    },
+    {
+      "name": "Marketing",
+      "pages": [
+        {
+          "name": "Promotions",
+          "path": "/manage/marketing/promotion-manager"
+        },
+        {
+          "name": "Banners",
+          "path": "/manage/marketing/banners"
+        },
+        {
+          "name": "Abandoned cart emails",
+          "path": "/manage/abandoned-cart-emails"
+        },
+        {
+          "name": "Transactional emails",
+          "path": "/manage/transactional-emails"
+        },
+        {
+          "name": "Google customer reviews",
+          "path": "/manage/marketing/google-customer-reviews"
+        },
+        {
+          "name": "Coupon codes",
+          "path": "/manage/marketing/coupons"
+        },
+        {
+          "name": "Email marketing",
+          "path": "/manage/settings/email-marketing"
+        },
+        {
+          "name": "Gift certificates",
+          "path": "/manage/settings/gift-certificates"
+        },
+        {
+          "name": "B2B",
+          "path": "/manage/b2b"
+        },
+        {
+          "name": "Financing",
+          "path": "/manage/finance"
+        },
+        {
+          "name": "Settings",
+          "path": "/manage/settings-list"
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "pages": [
+        {
+          "name": "Overview",
+          "path": "/manage/analytics/overview"
+        },
+        {
+          "name": "Insights",
+          "path": "/manage/analytics/insights"
+        },
+        {
+          "name": "Real time",
+          "path": "/manage/analytics/realtime"
+        },
+        {
+          "name": "Merchandising",
+          "path": "/manage/analytics/merchandising"
+        },
+        {
+          "name": "Traffic NEW",
+          "path": "/manage/analytics/traffic"
+        },
+        {
+          "name": "Purchase funnel",
+          "path": "/manage/analytics/purchase-funnel"
+        },
+        {
+          "name": "Carts",
+          "path": "/manage/analytics/carts"
+        },
+        {
+          "name": "In-Store search",
+          "path": "/manage/reports/in-store-search"
+        },
+        {
+          "name": "Sales tax report",
+          "path": "/manage/reports/sales-tax"
+        },
+        {
+          "name": "B2B",
+          "path": "/manage/b2b"
+        },
+        {
+          "name": "Financing",
+          "path": "/manage/finance"
+        },
+        {
+          "name": "Settings",
+          "path": "/manage/settings-list"
+        }
+      ]
+    },
+    {
+      "name": "Apps",
+      "pages": [
+        {
+          "name": "App marketplace",
+          "path": "/manage/marketplace/apps/homepage"
+        },
+        {
+          "name": "My apps",
+          "path": "/manage/marketplace/apps/my-apps"
+        },
+        {
+          "name": "Develop",
+          "path": "/manage/marketplace/apps/develop"
+        },
+        {
+          "name": "B2B Dev",
+          "path": "/manage/app/57695"
+        },
+        {
+          "name": "B2B",
+          "path": "/manage/b2b"
+        },
+        {
+          "name": "Financing",
+          "path": "/manage/finance"
+        },
+        {
+          "name": "Settings",
+          "path": "/manage/settings-list"
+        }
+      ]
+    },
+    {
+      "name": "B2B",
+      "pages": [
+        {
+          "name": "B2B",
+          "path": "/manage/b2b"
+        }
+      ]
+    },
+    {
+      "name": "Channels",
+      "pages": [
+        {
+          "name": "B2B",
+          "path": "/manage/b2b"
+        },
+        {
+          "name": "Channel Manager",
+          "path": "/manage/channel-manager"
+        },
+        {
+          "name": "Feedonomics Surface",
+          "path": "/manage/app/58914?expressInstallUrl=aHR0cHM6Ly9sb2dpbi5iaWdjb21tZXJjZS5jb20vb2F1dGgyL2F1dGhvcml6ZT9qd3RfdG9rZW49ZXlKMGVYQWlPaUpLVjFRaUxDSmhiR2NpT2lKSVV6STFOaUo5LmV5SmxlSEFpT2pFM09UY3pPVFV3TVRjc0ltNXZibU5sSWpvaVNVNUtjR2M0YVhwclMydFBibGhxVkdWQmNURjNVVWhFZDBGelVYVnFPVk5XY0dWWGRrWnplbmRwWXowaUxDSmpiR2xsYm5SZmFXUWlPaUp2YkhsbGMyNDVkbmMzY1RZd01HMXJOelYwTlRSNWVIUTNlbVF3Ym5SdElpd2ljMk52Y0dVaU9pSnpkRzl5WlY5amFHRnVibVZzWDJ4cGMzUnBibWR6SUhOMGIzSmxYMk5vWVc1dVpXeGZjMlYwZEdsdVozTWdjM1J2Y21WZmFXNTJaVzUwYjNKNVgzSmxZV1JmYjI1c2VTQnpkRzl5WlY5c2IyTmhkR2x2Ym5OZmNtVmhaRjl2Ym14NUlITjBiM0psWDNOcGRHVnpYM0psWVdSZmIyNXNlU0J6ZEc5eVpWOTJNbDlqZFhOMGIyMWxjbk5mY21WaFpGOXZibXg1SUhOMGIzSmxYM1l5WDJSbFptRjFiSFFnYzNSdmNtVmZkakpmYVc1bWIzSnRZWFJwYjI1ZmNtVmhaRjl2Ym14NUlITjBiM0psWDNZeVgyOXlaR1Z5Y3lCemRHOXlaVjkyTWw5d2NtOWtkV04wY3lCemRHOXlaVjkyTWw5MGNtRnVjMkZqZEdsdmJuTWlMQ0pqYjI1MFpYaDBJam9pYzNSdmNtVnpMMmN5YURWcE5YUnFlV2dpZlEuOXA3N19uaVNTd2pCRnVEc2xHUTBkVThjeVNiLUxsY0lxelgwZWZtbGYwbyZyZWRpcmVjdF91cmk9aHR0cHMlM0ElMkYlMkZmZHgtYmMuZ2FkZ2V0LmFwcCUyRmFwaSUyRmJpZ2NvbW1lcmNlJTJGaW5zdGFsbCZyZXNwb25zZV90eXBlPWNvZGU%3D"
+        },
+        {
+          "name": "Financing",
+          "path": "/manage/finance"
+        },
+        {
+          "name": "Settings",
+          "path": "/manage/settings-list"
+        }
+      ]
+    },
+    {
+      "name": "Financing",
+      "pages": [
+        {
+          "name": "Financing",
+          "path": "/manage/finance"
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "pages": [
+        {
+          "name": "Settings",
+          "path": "/manage/settings-list"
+        }
+      ]
+    }
+  ],
+  "store": "https://store-g2h5i5tjyh.mybigcommerce.com"
+}

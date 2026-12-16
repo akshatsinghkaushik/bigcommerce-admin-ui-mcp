@@ -1,0 +1,445 @@
+// The in-page half of the driver. This file is include_str!'d into the binary
+// and injected into the page through `chromectl eval`, so it must stay a plain
+// script: no modules, no imports, no persistent state.
+//
+// The control panel renders every section inside a same-origin iframe
+// (#content-iframe) and Tabwing's own snapshot only walks the top document, so
+// each call walks the frame tree, reads the DOM and returns plain JSON. Nothing
+// survives between calls: navigating inside the iframe, or a React re-render,
+// cannot leave us holding a stale element.
+const __bc = (() => {
+  const MAX_EL = 600;
+  const INTER = 'a[href],button,input,select,textarea,summary,[role="button"],[role="link"],[role="tab"],[role="checkbox"],[role="radio"],[role="switch"],[role="menuitem"],[role="option"],[role="combobox"],[contenteditable="true"]';
+  const coll = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+
+  // Every same-origin document reachable from the top window, with the offset
+  // its content starts at in top-level viewport pixels.
+  function docs() {
+    const out = [];
+    const seen = new Set();
+    const visit = (win, ox, oy, depth, label) => {
+      if (!win || depth > 5) return;
+      let doc = null;
+      try { doc = win.document; } catch (e) { return; }
+      if (!doc || seen.has(doc)) return;
+      seen.add(doc);
+      out.push({ doc, win, ox, oy, depth, label });
+      let frames = [];
+      try { frames = Array.from(doc.querySelectorAll('iframe,frame')); } catch (e) { return; }
+      for (const f of frames) {
+        let r = null, w = null;
+        try { r = f.getBoundingClientRect(); w = f.contentWindow; } catch (e) { continue; }
+        if (!r || r.width < 2 || r.height < 2) continue;
+        // Empty editor frames (TinyMCE and friends) only add noise.
+        let src = '';
+        try { src = String(f.src || ''); } catch (e) {}
+        if (src === 'about:blank' || src === '') continue;
+        visit(w, ox + r.left + (f.clientLeft || 0), oy + r.top + (f.clientTop || 0), depth + 1, f.id || f.name || 'iframe');
+      }
+    };
+    visit(window, 0, 0, 0, 'top');
+    return out;
+  }
+
+  function shown(el) {
+    if (!el.isConnected) return false;
+    let r;
+    try { r = el.getBoundingClientRect(); } catch (e) { return false; }
+    if (r.width < 3 || r.height < 3) return false;
+    const s = el.ownerDocument.defaultView.getComputedStyle(el);
+    if (s.visibility === 'hidden' || s.display === 'none') return false;
+    if (Number(s.opacity) < 0.05) return false;
+    return true;
+  }
+
+  function roleOf(el) {
+    const r = el.getAttribute('role');
+    if (r) return r;
+    const t = el.tagName.toLowerCase();
+    if (t === 'a') return 'link';
+    if (t === 'button' || t === 'summary') return 'button';
+    if (t === 'select') return 'combobox';
+    if (t === 'textarea') return 'textbox';
+    if (t === 'input') {
+      const ty = (el.type || 'text').toLowerCase();
+      if (ty === 'checkbox') return 'checkbox';
+      if (ty === 'radio') return 'radio';
+      if (/^(submit|button|reset|image)$/.test(ty)) return 'button';
+      return 'textbox';
+    }
+    return t;
+  }
+
+  function nameOf(el) {
+    const al = el.getAttribute('aria-label');
+    if (al) return coll(al);
+    const lb = el.labels && el.labels[0] ? coll(el.labels[0].innerText) : '';
+    if (lb) return lb;
+    if (el.tagName === 'SELECT') {
+      return coll(el.getAttribute('aria-label') || el.getAttribute('name') || '') || 'select';
+    }
+    const txt = coll(el.innerText);
+    if (txt) return txt.slice(0, 90);
+    return coll(el.getAttribute('placeholder') || el.getAttribute('title') || el.getAttribute('alt') || el.getAttribute('name') || el.value).slice(0, 90);
+  }
+
+  function stateOf(el) {
+    const st = [];
+    if (el.disabled) st.push('disabled');
+    if (el.readOnly) st.push('readonly');
+    if (el.required) st.push('required');
+    if (el.type === 'checkbox' || el.type === 'radio') st.push(el.checked ? 'checked' : 'unchecked');
+    if (el.getAttribute('aria-expanded') === 'true') st.push('expanded');
+    if (el.getAttribute('aria-selected') === 'true') st.push('selected');
+    if (el.tagName === 'SELECT') {
+      const o = el.options[el.selectedIndex];
+      if (o) st.push('value=' + coll(o.text).slice(0, 40));
+    } else if (el.value && /^(text|search|email|number|tel|url|password|date|datetime-local)$/i.test(el.type || '')) {
+      st.push('value=' + String(el.value).slice(0, 60));
+    }
+    return st;
+  }
+
+  // A child-index path from documentElement: stable across re-renders that do
+  // not change the shape of the tree, and cheap to resolve again next call.
+  function pathOf(el) {
+    const p = [];
+    let cur = el;
+    while (cur && cur.parentElement) {
+      p.unshift(Array.prototype.indexOf.call(cur.parentElement.children, cur));
+      cur = cur.parentElement;
+    }
+    return p;
+  }
+
+  function at(doc, path) {
+    let el = doc.documentElement;
+    for (const i of path || []) {
+      if (!el) return null;
+      el = el.children[i];
+    }
+    return el || null;
+  }
+
+  // Scroll the element into view, then every frame that holds it. Only then can
+  // a real mouse press at its centre land on it.
+  function reveal(d, el) {
+    try { el.scrollIntoView({ block: 'center', inline: 'center' }); } catch (e) {}
+    let w = d.doc.defaultView;
+    let guard = 0;
+    while (w && w !== window.top && guard++ < 6) {
+      let fe = null;
+      try { fe = w.frameElement; } catch (e) { break; }
+      if (!fe) break;
+      try { fe.scrollIntoView({ block: 'center' }); } catch (e) {}
+      w = fe.ownerDocument.defaultView;
+    }
+    return el.getBoundingClientRect();
+  }
+
+  function fieldValue(el) {
+    if (el.value === undefined || el.value === null) return null;
+    if (el.type === 'password') return null;
+    return String(el.value);
+  }
+
+  function pointOf(d, el, scroll) {
+    const r = scroll ? reveal(d, el) : el.getBoundingClientRect();
+    return {
+      x: Math.round(d.ox + r.left + Math.max(Math.min(r.width / 2, r.width - 2), 2)),
+      y: Math.round(d.oy + r.top + Math.max(Math.min(r.height / 2, r.height - 2), 2)),
+      w: Math.round(r.width),
+      h: Math.round(r.height),
+      box: [Math.round(d.ox + r.left), Math.round(d.oy + r.top), Math.round(r.width), Math.round(r.height)],
+    };
+  }
+
+  function scan(opts) {
+    opts = opts || {};
+    const max = Math.min(Number(opts.max) || 300, MAX_EL);
+    const ds = docs();
+    // Deepest frame first: the page body is what an agent reads, and the shell's
+    // side navigation would otherwise eat every ref before the content.
+    const groups = ds.map((d, fi) => ({ d, fi, els: [], heads: [] })).reverse();
+    for (const g of groups) {
+      let list = [];
+      try { list = Array.from(g.d.doc.querySelectorAll(INTER)); } catch (e) { continue; }
+      for (const el of list) {
+        if (!shown(el)) continue;
+        const pt = pointOf(g.d, el, false);
+        const item = {
+          ref: 0,
+          f: g.fi,
+          p: pathOf(el),
+          role: roleOf(el),
+          name: nameOf(el),
+          state: stateOf(el),
+          x: pt.x,
+          y: pt.y,
+          box: pt.box,
+        };
+        const href = el.getAttribute('href');
+        if (href && el.tagName === 'A') item.href = href;
+        g.els.push(item);
+      }
+      let hs = [];
+      try { hs = Array.from(g.d.doc.querySelectorAll('h1,h2,h3')); } catch (e) {}
+      for (const h of hs) {
+        if (!shown(h)) continue;
+        const t = coll(h.innerText);
+        if (t) g.heads.push({ f: g.fi, level: h.tagName.toLowerCase(), text: t.slice(0, 120) });
+      }
+    }
+    const elements = [];
+    const headings = [];
+    for (const g of groups) {
+      for (const el of g.els) {
+        if (elements.length >= max) break;
+        el.ref = elements.length;
+        elements.push(el);
+      }
+      for (const h of g.heads) headings.push(h);
+      if (elements.length >= max) break;
+    }
+    // The section body is the deepest document that carries real text; the top
+    // document is just the shell's side navigation.
+    let main = ds[ds.length - 1] || ds[0];
+    let best = -1;
+    ds.forEach((d) => {
+      let len = 0;
+      try { len = d.doc.body ? d.doc.body.innerText.length : 0; } catch (e) {}
+      if (d.depth > 0 && len > best) { best = len; main = d; }
+    });
+    let text = '';
+    try { text = coll(main.doc.body.innerText); } catch (e) {}
+    const frames = ds.map((d, i) => {
+      let url = '', title = '';
+      try { url = d.doc.location.href; } catch (e) {}
+      try { title = coll(d.doc.title); } catch (e) {}
+      return { i, depth: d.depth, label: d.label, url, title };
+    });
+    return {
+      url: location.href,
+      title: document.title || '',
+      frames,
+      mainFrame: ds.indexOf(main),
+      elements,
+      headings: headings.slice(0, 40),
+      text: String(opts.text) === '0' ? '' : text.slice(0, Number(opts.limit) || 6000),
+      counts: { elements: elements.length, docs: ds.length },
+    };
+  }
+
+  // Cheap fingerprint used to tell whether the page has stopped changing.
+  function sig() {
+    let n = 0, len = 0;
+    const urls = [];
+    const ds = docs();
+    ds.forEach((d) => {
+      try { n += d.doc.querySelectorAll(INTER).length; } catch (e) {}
+      try { len += d.doc.body ? d.doc.body.innerText.length : 0; } catch (e) {}
+      try { urls.push(d.doc.location.href); } catch (e) {}
+    });
+    let ready = true;
+    ds.forEach((d) => { try { if (d.doc.readyState !== 'complete') ready = false; } catch (e) {} });
+    return { n, len, ready, urls: urls.join('|') };
+  }
+
+  function locate(ref) {
+    const ds = docs();
+    const d = ds[Number(ref.f)];
+    if (!d) return { ok: false, reason: 'frame gone' };
+    const el = at(d.doc, ref.p);
+    if (!el) return { ok: false, reason: 'element gone' };
+    const pt = pointOf(d, el, true);
+    return { ok: true, name: nameOf(el), role: roleOf(el), value: fieldValue(el), ...pt };
+  }
+
+  function matches(el, need) {
+    return coll(nameOf(el)).toLowerCase() === need || coll(el.innerText).toLowerCase() === need;
+  }
+
+  function firstMatch(ds, need) {
+    for (const pass of [0, 1]) {
+      for (let fi = 0; fi < ds.length; fi++) {
+        let list = [];
+        try { list = Array.from(ds[fi].doc.querySelectorAll(INTER)); } catch (e) { continue; }
+        for (const el of list) {
+          if (!shown(el)) continue;
+          if (pass === 0 ? matches(el, need) : coll(nameOf(el) + ' ' + el.innerText).toLowerCase().indexOf(need) !== -1) {
+            return { f: fi, p: pathOf(el), el, d: ds[fi] };
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  // Resolve by CSS selector (across the frame tree) or by visible text.
+  function seek(q) {
+    const ds = docs();
+    if (q.selector) {
+      const fi = q.frame == null ? null : Number(q.frame);
+      const order = fi == null ? ds.map((d, i) => i) : [fi];
+      for (const i of order) {
+        const d = ds[i];
+        if (!d) continue;
+        let el = null;
+        try { el = d.doc.querySelector(q.selector); } catch (e) { throw new Error('bad selector: ' + q.selector); }
+        if (el && shown(el)) {
+          const pt = pointOf(d, el, true);
+          return { ok: true, f: i, p: pathOf(el), name: nameOf(el), role: roleOf(el), value: fieldValue(el), ...pt };
+        }
+      }
+      return { ok: false, reason: 'no visible element matches ' + q.selector };
+    }
+    if (q.text) {
+      const hit = firstMatch(ds, coll(q.text).toLowerCase());
+      if (!hit) return { ok: false, reason: 'no element with text ' + q.text };
+      const pt = pointOf(hit.d, hit.el, true);
+      return { ok: true, f: hit.f, p: pathOf(hit.el), name: nameOf(hit.el), role: roleOf(hit.el), value: fieldValue(hit.el), ...pt };
+    }
+    return { ok: false, reason: 'need ref, selector or text' };
+  }
+
+  function text(opts) {
+    opts = opts || {};
+    const ds = docs();
+    const d = opts.f != null ? ds[Number(opts.f)] : ds[ds.length - 1];
+    if (!d) return '';
+    try { return coll(d.doc.body.innerText).slice(0, Number(opts.limit) || 20000); } catch (e) { return ''; }
+  }
+
+  function links() {
+    const out = [];
+    const ds = docs();
+    ds.forEach((d, fi) => {
+      let list = [];
+      try { list = Array.from(d.doc.querySelectorAll('a[href]')); } catch (e) { return; }
+      for (const a of list) {
+        if (out.length > 500) return;
+        if (!shown(a)) continue;
+        out.push({ text: coll(a.innerText).slice(0, 90), href: a.href, f: fi });
+      }
+    });
+    return out;
+  }
+
+  function query(q) {
+    const ds = docs();
+    const fi = q.frame == null ? null : Number(q.frame);
+    const order = fi == null ? ds.map((d, i) => i) : [fi];
+    const limit = Math.min(Number(q.limit) || 50, 300);
+    const rows = [];
+    for (const i of order) {
+      const d = ds[i];
+      if (!d) continue;
+      let list = [];
+      try { list = Array.from(d.doc.querySelectorAll(q.selector)); } catch (e) { throw new Error('bad selector: ' + q.selector); }
+      for (const el of list) {
+        if (rows.length >= limit) break;
+        if (!shown(el)) continue;
+        rows.push({
+          tag: el.tagName.toLowerCase(),
+          text: coll(el.innerText).slice(0, 300),
+          href: el.getAttribute('href') || null,
+          value: el.value === undefined ? null : String(el.value),
+          type: el.type || null,
+          checked: el.type === 'checkbox' || el.type === 'radio' ? !!el.checked : null,
+          p: pathOf(el),
+          f: i,
+        });
+      }
+      if (rows.length >= limit) break;
+    }
+    return rows;
+  }
+
+  function find(q) {
+    const needle = coll(q.text).toLowerCase();
+    if (!needle) return [];
+    const ds = docs();
+    const out = [];
+    ds.forEach((d, fi) => {
+      let body = null;
+      try { body = d.doc.body; } catch (e) { return; }
+      if (!body) return;
+      const walker = d.doc.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode()) && out.length < 20) {
+        const raw = node.nodeValue || '';
+        if (raw.toLowerCase().indexOf(needle) === -1) continue;
+        const el = node.parentElement;
+        if (!el || !shown(el)) continue;
+        const host = el.closest(INTER) || el;
+        out.push({
+          context: coll(raw).slice(0, 160),
+          f: fi,
+          p: pathOf(host),
+          role: roleOf(host),
+          name: nameOf(host),
+        });
+      }
+    });
+    return out;
+  }
+
+  function setValue(ref) {
+    const ds = docs();
+    const d = ds[Number(ref.f)];
+    if (!d) return { ok: false, reason: 'frame gone' };
+    const el = at(d.doc, ref.p);
+    if (!el) return { ok: false, reason: 'element gone' };
+    const value = ref.value;
+    const proto = Object.getPrototypeOf(el);
+    const desc = Object.getOwnPropertyDescriptor(proto, 'value');
+    if (desc && desc.set) desc.set.call(el, String(value));
+    else el.value = String(value);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    el.dispatchEvent(new Event('blur', { bubbles: true }));
+    return { ok: true, value: el.value, tags: Array.from(el.selectedOptions || []).map((o) => o.text) };
+  }
+
+  // Empty a field through the native setter so a controlled input updates its
+  // state, then leave the caret there for real keystrokes to land on.
+  function clearField(ref) {
+    const ds = docs();
+    const d = ds[Number(ref.f)];
+    if (!d) return { ok: false, reason: 'frame gone' };
+    const el = at(d.doc, ref.p);
+    if (!el) return { ok: false, reason: 'element gone' };
+    try { el.focus(); } catch (e) {}
+    if (el.isContentEditable) el.textContent = '';
+    else {
+      const desc = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value');
+      if (desc && desc.set) desc.set.call(el, '');
+      else el.value = '';
+    }
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    const sel = el.setSelectionRange;
+    if (sel) { try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} }
+    return { ok: true, value: fieldValue(el) };
+  }
+
+  function scroll(q) {
+    const ds = docs();
+    let d = q.f != null ? ds[Number(q.f)] : null;
+    if (!d) {
+      d = ds.slice().reverse().find((x) => {
+        try { return x.doc.documentElement.scrollHeight > x.doc.defaultView.innerHeight + 20; } catch (e) { return false; }
+      }) || ds[ds.length - 1];
+    }
+    const win = d.doc.defaultView;
+    const amount = Number(q.amount) || Math.round(win.innerHeight * 0.8);
+    if (q.dir === 'top') win.scrollTo(0, 0);
+    else if (q.dir === 'bottom') win.scrollTo(0, d.doc.documentElement.scrollHeight);
+    else win.scrollBy(0, q.dir === 'up' ? -amount : amount);
+    const y = Math.round(win.scrollY);
+    const h = d.doc.documentElement.scrollHeight;
+    return { f: ds.indexOf(d), scrollY: y, scrollHeight: h, pct: h ? Math.round((y / h) * 100) : 0 };
+  }
+
+  return { docs, scan, sig, locate, seek, text, links, query, find, setValue, clearField, scroll };
+})();

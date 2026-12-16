@@ -1,0 +1,19 @@
+[package]
+name = "bigcommerce-admin-ui-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "MCP server that drives the BigCommerce control panel in your own Chrome through Tabwing, with step by step audit logging and video recording"
+license = "MIT"
+repository = "https://github.com/akshatsinghkaushik/bigcommerce-admin-ui-mcp"
+
+[[bin]]
+name = "bigcommerce-admin-ui-mcp"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+strip = true
+lto = true

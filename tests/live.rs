@@ -1,0 +1,62 @@
+//! Live end-to-end test: drives the real control panel through Tabwing.
+//!
+//! Needs a signed-in Chrome with the Tabwing extension, so it only runs when
+//! BC_E2E=1 is set and a store is configured. It reads and navigates; it never
+//! saves, publishes or deletes anything.
+
+use std::process::Command;
+
+fn op(args: &[&str]) -> (bool, String) {
+    let out = Command::new(env!("CARGO_BIN_EXE_bigcommerce-admin-ui-mcp"))
+        .args(args)
+        .output()
+        .expect("run the binary");
+    let stdout = String::from_utf8_lossy(&out.stdout).to_string();
+    let stderr = String::from_utf8_lossy(&out.stderr).to_string();
+    (out.status.success(), if stdout.trim().is_empty() { stderr } else { stdout })
+}
+
+fn enabled() -> bool {
+    std::env::var("BC_E2E").as_deref() == Ok("1")
+}
+
+#[test]
+fn drives_the_control_panel() {
+    if !enabled() {
+        eprintln!("skipped: set BC_E2E=1 with a signed-in store to run this");
+        return;
+    }
+
+    let (ok, status) = op(&["status"]);
+    assert!(ok, "status failed: {status}");
+    assert!(status.contains("\"section\""), "status has no section: {status}");
+
+    let (ok, _) = op(&["goto", "/manage/products"]);
+    assert!(ok, "goto products failed");
+
+    let (ok, page) = op(&["page", "--mode", "elements", "--max", "150"]);
+    assert!(ok, "page failed: {page}");
+    assert!(page.contains("All products"), "product page did not render: {page}");
+
+    // Read the list as rows: the legacy products grid is a table.
+    let (ok, rows) = op(&["query", "table tbody tr", "--limit", "5"]);
+    assert!(ok, "query failed: {rows}");
+    assert!(rows.contains("\"tag\": \"tr\""), "no table rows on the products page: {rows}");
+
+    // Click into Add without saving anything, and prove the click landed.
+    let (ok, clicked) = op(&["click", "--selector", "a[href*=\"ng-add-edit-products\"]"]);
+    assert!(ok, "click Add failed: {clicked}");
+    let (ok, page) = op(&["page", "--mode", "elements", "--max", "60"]);
+    assert!(ok, "page after click failed");
+    assert!(page.contains("Product Name"), "add product form did not open: {page}");
+}
+
+#[test]
+fn stale_refs_are_reported_not_guessed() {
+    if !enabled() {
+        return;
+    }
+    let (ok, out) = op(&["click", "--ref", "999"]);
+    assert!(!ok, "a ref outside the last scan must fail");
+    assert!(out.contains("stale_ref"), "expected stale_ref, got: {out}");
+}
