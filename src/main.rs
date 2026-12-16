@@ -68,6 +68,8 @@ fn usage() {
          click [ref] [--selector S] [--text T]\n  \
          type <value> [--ref N] [--selector S] [--text T] [--submit]\n  \
          upload <path> [--ref N] [--selector S] [--text T]   attach a file\n  \
+         check [--ref N|--selector S|--text T] [--checked true|false]\n  \
+         next [next|prev]          turn a paginated list\n  \
          select <value> [--ref N] [--selector S]\n  \
          key <combo>               Enter, Escape, Tab, Meta+a\n  \
          scroll [up|down|top|bottom] [--amount N]\n  \
@@ -78,7 +80,7 @@ fn usage() {
          nav [query]               control panel map\n  \
          access [role]             role access matrix\n  \
          crawl                     rebuild knowledge/navmap.json from the side navigation\n  \
-         inventory [--out docs] [--retry] [--only path-fragment]\n  \
+         inventory [--out docs] [--retry] [--only path-fragment] [--as role]\n  \
                                              --retry only revisits pages not yet supported\n  \
          changelog [--update]      what changed on docs.bigcommerce.com since last run\n",
         env!("CARGO_PKG_VERSION")
@@ -213,6 +215,13 @@ fn cli(cmd: &str, rest: &[String]) -> Result<i32> {
             flag("selector"),
             positional.first().map(String::as_str).unwrap_or(""),
         )?,
+        "check" => ops.check(
+            flag("ref").map(|r| json!(r.parse::<u64>().unwrap_or(0))).as_ref(),
+            flag("selector"),
+            flag("text"),
+            flags.get("checked").map(|v| v != "false" && v != "0"),
+        )?,
+        "next" => ops.next_page(positional.first().map(String::as_str).unwrap_or("next"))?,
         "upload" => ops.upload(
             flag("ref").map(|r| json!(r.parse::<u64>().unwrap_or(0))).as_ref(),
             flag("selector"),
@@ -240,7 +249,7 @@ fn cli(cmd: &str, rest: &[String]) -> Result<i32> {
         }
         "inventory" => {
             let out = flag("out").unwrap_or("docs");
-            inventory::build(&mut ops, std::path::Path::new(out), flags.contains_key("retry"), flag("only"))?
+            inventory::build(&mut ops, std::path::Path::new(out), flags.contains_key("retry"), flag("only"), flag("as"))?
         }
         other => {
             return Err(error::AppError::new("unknown_command", format!("unknown command {other}. Try --help.")))

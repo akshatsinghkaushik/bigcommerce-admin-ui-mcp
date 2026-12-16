@@ -12,6 +12,10 @@ Status legend is in [README.md](README.md).
 
 Actions: All Products, Featured, Free Shipping, Last Import, Out Of Stock, Not Visible, Visible, Custom Views, Add, Confirm, Clear filter, Filter, Advanced Search, View 20, small table, large table, grid, Product SKU, Stock Level, Product Name, Price, Not Featured, Options.
 
+Rows on screen: 13.
+
+Option space: about 8 field combinations (estimate).
+
 - field `select` (select-one, options: -- Choose an Action --, Bulk Edit, List These Products on eBay..., Export These Products...)
 - field `Filter by Keyword` (text)
 
@@ -23,7 +27,9 @@ Notes: 13 links inside table rows.
 
 ![Add product](images/products/products-add.jpg)
 
-Actions: toggle menu, More pricing, Add category, Formats, Font Family, Font Sizes, Bullet list, Numbered list, Increase indent, Decrease indent, Fullscreen, Undo, Redo, Bold, Italic, Underline, Cut, Copy, Paste, Clear formatting, Insert/edit link, Remove link, Insert/edit image, Insert/edit media, Table, Page break, Text color, Background color, Source code, Add from URL, Upload Images, Show Advanced Pricing, Edit inventory, Add Variant Option, Add Modifier Option, + Add Custom Fields, Reset, Cancel, Save, More Actions.
+Actions: toggle menu, More pricing, Formats, Font Family, Font Sizes, Bullet list, Numbered list, Increase indent, Decrease indent, Fullscreen, Undo, Redo, Bold, Italic, Underline, Cut, Copy, Paste, Clear formatting, Insert/edit link, Remove link, Insert/edit image, Insert/edit media, Table, Page break, Text color, Background color, Source code, Add from URL, Upload Images, Show Advanced Pricing, Edit inventory, Add Variant Option, Add Modifier Option, + Add Custom Fields, Reset, Cancel, Save, More Actions.
+
+Option space: about 1000000 field combinations (estimate).
 
 - field `Product Name *` (text, required)
 - field `SKU` (text)
@@ -38,7 +44,6 @@ Actions: toggle menu, More pricing, Add category, Formats, Font Family, Font Siz
 - field `Tax Class` (text)
 - field `Search Keywords` (text)
 - field `Sort Order` (text)
-- field `Template Layout File` (text)
 - field `Warranty Information` (textarea)
 - field `Availability Text` (text)
 - field `Condition` (text)
@@ -62,8 +67,12 @@ Actions: toggle menu, More pricing, Add category, Formats, Font Family, Font Siz
 
 Actions: Cancel, Search.
 
+Rows on screen: 24.
+
+Option space: about 1000000 field combinations (estimate).
+
 - field `searchQuery` (text)
-- field `letter` (select-one, options: -- Any Letter --, 0-9, A, B, C, D, E, F, G, H, I, J)
+- field `letter` (select-one, options: -- Any Letter --, 0-9, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z)
 - field `brand` (select-one, options: -- All Brand Names --, Common Good, OFS, Sagaform)
 - field `priceFrom` (text)
 - field `priceTo` (text)
@@ -88,6 +97,10 @@ Notes: 7 links inside table rows.
 
 Actions: View updates, Cancel, Next ».
 
+Rows on screen: 13.
+
+Option space: about 56 field combinations (estimate).
+
 - field `importfile` (file)
 - field `Checkbox Multi-choice (radio) Multi-choice (rectangle) Multi-choice (select) Product Pick List Product Pick List with images Swatch` (select-one, options: Checkbox, Multi-choice (radio), Multi-choice (rectangle), Multi-choice (select), Product Pick List, Product Pick List with images, Swatch)
 - field `FieldSeparator` (text)
@@ -103,6 +116,10 @@ Notes: 2 links inside table rows.
 
 Actions: create a new export template, Learn more, View updates, tutorial, Export options, Export preview, Cancel, Continue.
 
+Rows on screen: 5.
+
+Option space: about 2 field combinations (estimate).
+
 - field `template` (select-one, options: Bulk Edit, Default)
 
 ## Categories [Supported]
@@ -112,6 +129,10 @@ Actions: create a new export template, Learn more, View updates, tutorial, Expor
 ![Categories](images/products/products-categories.jpg)
 
 Actions: Learn more, Update now, Remind me later, Create a Category, Visible In Menu?, Options.
+
+Rows on screen: 6.
+
+Option space: about 2 field combinations (estimate).
 
 - field `bulk` (select-one, options: -- Choose an Action --, Bulk Update Google Product Categories)
 
@@ -125,6 +146,8 @@ Notes: 12 links inside table rows.
 
 Actions: Shared options, Shared modifiers, Learn more, Add shared option, Search, 0 of 0.
 
+Option space: about 2 field combinations (estimate).
+
 - field `Search` (search)
 
 ## Filtering products [Supported]
@@ -133,10 +156,11 @@ Actions: Shared options, Shared modifiers, Learn more, Add shared option, Search
 
 ![Filtering products](images/products/products-filters.jpg)
 
-Actions: Learn More, Enable Product Filters, Enable Later, toggle menu, Category, Brand, Color, Size, Price, Rating, Other, Save.
+Actions: Learn More, Enable Product Filters, Enable Later, toggle menu, Save.
+
+Option space: about 4 field combinations (estimate).
 
 - field `` (combobox)
-- field `Storefront (all categories)` (text)
 - field `Visible product filters` (text)
 
 ## Reviews [Supported]
@@ -146,6 +170,10 @@ Actions: Learn More, Enable Product Filters, Enable Later, toggle menu, Category
 ![Reviews](images/products/products-product-reviews.jpg)
 
 Actions: Delete Selected, Approve Selected, Disapprove Selected, Clear filter, Filter, Product, Rating, Posted By, Date, Status, Options.
+
+Rows on screen: 2.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Filter by Keyword` (text)
 
@@ -157,7 +185,7 @@ Notes: 7 links inside table rows.
 
 ![Price lists](images/products/products-pricelists.jpg)
 
-Actions: Create new, Support and resources, Share your feedback, Continue.
+Actions: Go to price lists table, Dismiss, Support and resources, Share your feedback, Continue.
 
 ## Brands [Supported]
 
@@ -166,6 +194,10 @@ Actions: Create new, Support and resources, Share your feedback, Continue.
 ![Brands](images/products/products-brands.jpg)
 
 Actions: Add a Brand…, Delete, Filter.
+
+Rows on screen: 3.
+
+Option space: about 4 field combinations (estimate).
 
 - field `Filter by Keyword` (text)
 - field `on` (checkbox)
@@ -180,6 +212,10 @@ Notes: 5 links inside table rows.
 
 Actions: View updates, Cancel, Next ».
 
+Rows on screen: 8.
+
+Option space: about 8 field combinations (estimate).
+
 - field `importfile` (file)
 - field `FieldSeparator` (text)
 - field `FieldEnclosure` (text)
@@ -193,6 +229,10 @@ Notes: 3 links inside table rows.
 ![Export SKUs](images/products/products-export-skus.jpg)
 
 Actions: create a new export template, Learn more, View updates, tutorial, Export options, Export preview, Cancel, Continue.
+
+Rows on screen: 5.
+
+Option space: about 2 field combinations (estimate).
 
 - field `template` (select-one, options: SKU Inventory Management)
 
@@ -219,5 +259,7 @@ Actions: Learn more.
 ![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Search` (text)

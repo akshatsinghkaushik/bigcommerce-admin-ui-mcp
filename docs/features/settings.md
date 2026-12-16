@@ -12,6 +12,8 @@ Status legend is in [README.md](README.md).
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
 
+Option space: about 2 field combinations (estimate).
+
 - field `Search` (text)
 
 ## Store profile [Supported]
@@ -21,6 +23,8 @@ Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up m
 ![Store profile](images/settings/microapps-store-profile-ui.jpg)
 
 Actions: Go to Localization settings, Settings, upload an image logo instead., toggle menu, Save.
+
+Option space: about 32 field combinations (estimate).
 
 - field `Store display name` (text, required)
 - field `Address *` (textarea, required)
@@ -36,6 +40,10 @@ Actions: Go to Localization settings, Settings, upload an image logo instead., t
 
 Actions: Settings, Country, Storefront Languages, Physical dimensions, Date and timezone, toggle menu, Show format settings, Set standard formats for Australia, Save, Cancel.
 
+Rows on screen: 1.
+
+Option space: about 2 field combinations (estimate).
+
 - field `Default country` (text, required)
 
 ## Currencies [Supported]
@@ -46,6 +54,8 @@ Actions: Settings, Country, Storefront Languages, Physical dimensions, Date and 
 
 Actions: Settings, Learn more about currencies, supported plans, more, Add new currency.
 
+Rows on screen: 1.
+
 Notes: 2 links inside table rows.
 
 ## Payment methods [Supported]
@@ -55,6 +65,8 @@ Notes: 2 links inside table rows.
 ![Payment methods](images/settings/microapps-payments-settings-ui.jpg)
 
 Actions: Settings, Learn more, toggle menu, Payment configuration, + 2 more, Learn More, Set up, Embedded and Open providers explained.
+
+Option space: about 8 field combinations (estimate).
 
 - field `Show payment methods for: *` (text, required)
 - field `Embedded` (submit)
@@ -67,6 +79,8 @@ Actions: Settings, Learn more, toggle menu, Payment configuration, + 2 more, Lea
 ![Locations](images/settings/microapps-inventory-locations-app.jpg)
 
 Actions: Settings, Add new, shipping methods, pickup methods, Learn more, Give feedback.
+
+Rows on screen: 1.
 
 Notes: 1 links inside table rows.
 
@@ -86,6 +100,8 @@ Actions: Settings, Manage locations, Add new, 0 of 0.
 
 Actions: Settings, Learn more, Video tutorial, Edit shipping origin address, Add shipping zone, Basic shipping rules, Advanced shipping rules, View the ShipperHQ privacy policy, Install ShipperHQ, Edit out of delivery zone message.
 
+Rows on screen: 2.
+
 Notes: 2 links inside table rows.
 
 ## Tax Add tax service [Supported]
@@ -104,6 +120,8 @@ Actions: Settings, Add tax service, Dismiss, Install, Edit Basic Tax, Edit tax s
 
 Actions: Settings, Learn more, Edit.
 
+Rows on screen: 15.
+
 ## Inventory [Supported]
 
 `/manage/microapps/inventory-settings-ui` - updated 2026-12-16
@@ -111,6 +129,10 @@ Actions: Settings, Learn more, Edit.
 ![Inventory](images/settings/microapps-inventory-settings-ui.jpg)
 
 Actions: Settings, toggle menu, Learn more, Add new message, Cancel, Save.
+
+Rows on screen: 1.
+
+Option space: about 2048 field combinations (estimate).
 
 - field `When a product can no longer be sold` (text, required)
 - field `When a product option can no longer be sold` (text, required)
@@ -132,6 +154,8 @@ Actions: Settings, toggle menu, Learn more, Add new message, Cancel, Save.
 
 Actions: promotion prioritization, toggle menu, Save.
 
+Option space: about 2 field combinations (estimate).
+
 - field `Number of coupons allowed at checkout on a single order` (text, required)
 
 ## Redirects [Supported]
@@ -141,6 +165,8 @@ Actions: promotion prioritization, toggle menu, Save.
 ![Redirects](images/settings/microapps-redirects-page-limit-sort-direction.jpg)
 
 Actions: Settings, Export All, Import, Create Redirect, Search.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Search redirects` (text)
 
@@ -159,6 +185,8 @@ Actions: Settings, Learn more, Connect, Show advanced settings.
 ![Store-level API accounts](images/settings/microapps-api-accounts-ui.jpg)
 
 Actions: Settings, Learn More, Export CSV, Create API account, Click here.
+
+Rows on screen: 2.
 
 Notes: 2 links inside table rows.
 

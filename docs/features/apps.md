@@ -20,6 +20,10 @@ Actions: BigCommerce AI for Ecommerce Operations by Noibu, TaxCloud, Mailchimp, 
 
 Actions: App Marketplace, Search, More actions, Using the App Marketplace, Help Center Community.
 
+Rows on screen: 1.
+
+Option space: about 2 field combinations (estimate).
+
 - field `Search` (search)
 
 ## Develop [Supported]
@@ -29,6 +33,8 @@ Actions: App Marketplace, Search, More actions, Using the App Marketplace, Help 
 ![Develop](images/apps/marketplace-apps-develop.jpg)
 
 Actions: Developer Portal, Search, Introduction to building apps, Guide: Getting started, Help Center Community.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Search` (search)
 
@@ -61,5 +67,7 @@ Actions: Learn more.
 ![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Search` (text)

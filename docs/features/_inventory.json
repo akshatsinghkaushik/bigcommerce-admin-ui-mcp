@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T08:03:07Z",
+  "generatedAt": "2026-12-16T08:26:47Z",
   "pages": 102,
   "sections": [
     {
@@ -12,21 +12,21 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "combobox"
             },
             {
               "name": "All channels",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -35,6 +35,7 @@
           "image": "images/analytics/analytics-overview.jpg",
           "name": "Overview",
           "notes": [],
+          "optionSpace": 8,
           "path": "/manage/analytics/overview",
           "status": "[Supported]",
           "tables": 0,
@@ -47,7 +48,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -56,6 +57,7 @@
           "image": "images/analytics/analytics-insights.jpg",
           "name": "Insights",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/analytics/insights",
           "status": "[Supported]",
           "tables": 0,
@@ -70,21 +72,21 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "combobox"
             },
             {
               "name": "All channels",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -93,6 +95,7 @@
           "image": "images/analytics/analytics-realtime.jpg",
           "name": "Real time",
           "notes": [],
+          "optionSpace": 8,
           "path": "/manage/analytics/realtime",
           "status": "[Supported]",
           "tables": 0,
@@ -109,21 +112,21 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "combobox"
             },
             {
               "name": "All channels",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -132,6 +135,7 @@
           "image": "images/analytics/analytics-merchandising.jpg",
           "name": "Merchandising",
           "notes": [],
+          "optionSpace": 8,
           "path": "/manage/analytics/merchandising",
           "status": "[Supported]",
           "tables": 0,
@@ -148,42 +152,42 @@
           "fields": [
             {
               "name": "All channels",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Dec 9, 2026 - Dec 15, 2026",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "UTM Source",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "UTM Medium",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "UTM Campaign",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Page type",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
@@ -192,6 +196,7 @@
           "image": "images/analytics/analytics-traffic.jpg",
           "name": "Traffic NEW",
           "notes": [],
+          "optionSpace": 64,
           "path": "/manage/analytics/traffic",
           "status": "[Supported]",
           "tables": 0,
@@ -206,21 +211,21 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "combobox"
             },
             {
               "name": "All channels",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -229,6 +234,7 @@
           "image": "images/analytics/analytics-purchase-funnel.jpg",
           "name": "Purchase funnel",
           "notes": [],
+          "optionSpace": 8,
           "path": "/manage/analytics/purchase-funnel",
           "status": "[Supported]",
           "tables": 0,
@@ -253,28 +259,28 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "All channels",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "December 16, 2026",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "All customers",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "combobox",
               "type": "text"
@@ -283,6 +289,7 @@
           "image": "images/analytics/analytics-carts.jpg",
           "name": "Carts",
           "notes": [],
+          "optionSpace": 16,
           "path": "/manage/analytics/carts",
           "status": "[Supported]",
           "tables": 0,
@@ -319,6 +326,7 @@
           "notes": [
             "6 links inside table rows"
           ],
+          "optionSpace": 9,
           "path": "/manage/reports/in-store-search",
           "rows": 7,
           "status": "[Supported]",
@@ -372,6 +380,7 @@
           "notes": [
             "10 links inside table rows"
           ],
+          "optionSpace": 27,
           "path": "/manage/reports/sales-tax",
           "rows": 23,
           "status": "[Supported]",
@@ -457,7 +466,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -466,6 +475,7 @@
           "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/settings-list",
           "status": "[Supported]",
           "tables": 0,
@@ -518,7 +528,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "search"
@@ -527,6 +537,7 @@
           "image": "images/apps/marketplace-apps-my-apps.jpg",
           "name": "My apps",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/marketplace/apps/my-apps",
           "rows": 1,
           "status": "[Supported]",
@@ -546,7 +557,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "search"
@@ -555,6 +566,7 @@
           "image": "images/apps/marketplace-apps-develop.jpg",
           "name": "Develop",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/marketplace/apps/develop",
           "status": "[Supported]",
           "tables": 0,
@@ -652,7 +664,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -661,6 +673,7 @@
           "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/settings-list",
           "status": "[Supported]",
           "tables": 0,
@@ -812,7 +825,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -821,6 +834,7 @@
           "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/settings-list",
           "status": "[Supported]",
           "tables": 0,
@@ -836,36 +850,18 @@
       "pages": [
         {
           "actions": [
-            "Add customer",
-            "Export",
             "Learn more",
             "Give feedback",
-            "Take me back",
-            "Search",
-            "Filters",
-            "1 - 2 of 2",
-            "Edit store credit for Akshat Kaushik, current amount: $0.00",
-            "Edit store credit for test test, current amount: $0.00"
+            "Take me back"
           ],
-          "fields": [
-            {
-              "name": "Search",
-              "options": null,
-              "required": false,
-              "role": "textbox",
-              "type": "search"
-            }
-          ],
+          "fields": [],
           "image": "images/customers/customers.jpg",
           "name": "All customers",
-          "notes": [
-            "4 links inside table rows"
-          ],
+          "notes": [],
           "path": "/manage/customers",
-          "rows": 2,
           "status": "[Supported]",
           "tables": 0,
-          "title": "Customers",
+          "title": "All customers",
           "updated": "2026-12-16",
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers"
         },
@@ -879,28 +875,28 @@
           "fields": [
             {
               "name": "First name",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Last name",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Company name (optional)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Email",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "email"
@@ -917,14 +913,14 @@
             },
             {
               "name": "Phone (optional)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "tel"
             },
             {
               "name": "Store credit (optional)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -951,21 +947,21 @@
             },
             {
               "name": "Tax exempt code (optional)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Password",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "password"
             },
             {
               "name": "Confirm password",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "password"
@@ -974,6 +970,7 @@
           "image": "images/customers/customers-add.jpg",
           "name": "Add",
           "notes": [],
+          "optionSpace": 4096,
           "path": "/manage/customers/add",
           "status": "[Supported]",
           "tables": 0,
@@ -989,21 +986,21 @@
           "fields": [
             {
               "name": "Please select a file to import",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "file"
             },
             {
               "name": "Field separator Required*",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Field Enclosure Required*",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
@@ -1012,6 +1009,7 @@
           "image": "images/customers/customers-import.jpg",
           "name": "Import",
           "notes": [],
+          "optionSpace": 8,
           "path": "/manage/customers/import",
           "status": "[Supported]",
           "tables": 0,
@@ -1042,6 +1040,7 @@
           "image": "images/customers/customers-export.jpg",
           "name": "Export",
           "notes": [],
+          "optionSpace": 3,
           "path": "/manage/customers/export",
           "status": "[Supported]",
           "tables": 0,
@@ -1051,23 +1050,14 @@
         },
         {
           "actions": [
-            "Create new",
-            "Manage default customer groups",
-            "Search",
-            "0 of 0"
+            "Try Again"
           ],
-          "fields": [
-            {
-              "name": "Search",
-              "options": null,
-              "required": false,
-              "role": "textbox",
-              "type": "search"
-            }
-          ],
+          "fields": [],
           "image": "images/customers/customers-groups.jpg",
           "name": "Customer groups",
-          "notes": [],
+          "notes": [
+            "controls appeared on a second read"
+          ],
           "path": "/manage/customers/groups",
           "status": "[Supported]",
           "tables": 0,
@@ -1152,7 +1142,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -1161,6 +1151,7 @@
           "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/settings-list",
           "status": "[Supported]",
           "tables": 0,
@@ -1199,46 +1190,16 @@
           "actions": [
             "Close",
             "Learn more",
-            "Automatic",
-            "Coupon",
-            "Manage priority",
-            "Create",
-            "All",
-            "Active",
-            "Inactive",
-            "Archived",
-            "toggle menu"
+            "Try Again"
           ],
-          "fields": [
-            {
-              "name": "Choose currency",
-              "options": null,
-              "required": true,
-              "role": "combobox",
-              "type": "text"
-            },
-            {
-              "name": "Choose type",
-              "options": null,
-              "required": true,
-              "role": "combobox",
-              "type": "text"
-            },
-            {
-              "name": "Search by promotion name",
-              "options": null,
-              "required": false,
-              "role": "textbox",
-              "type": "text"
-            }
-          ],
+          "fields": [],
           "image": "images/marketing/marketing-promotion-manager.jpg",
           "name": "Promotions",
           "notes": [],
           "path": "/manage/marketing/promotion-manager",
           "status": "[Supported]",
           "tables": 0,
-          "title": "Promotions",
+          "title": "An Error Occurred",
           "updated": "2026-12-16",
           "url": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/promotion-manager"
         },
@@ -1261,13 +1222,12 @@
         {
           "actions": [
             "Learn more",
-            "toggle menu",
-            "Add template"
+            "toggle menu"
           ],
           "fields": [
             {
               "name": "Global (storefront defaults)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
@@ -1275,11 +1235,9 @@
           ],
           "image": "images/marketing/abandoned-cart-emails.jpg",
           "name": "Abandoned cart emails",
-          "notes": [
-            "3 links inside table rows"
-          ],
+          "notes": [],
+          "optionSpace": 2,
           "path": "/manage/abandoned-cart-emails",
-          "rows": 3,
           "status": "[Supported]",
           "tables": 0,
           "title": "Abandoned cart saver emails",
@@ -1293,7 +1251,7 @@
           "fields": [
             {
               "name": "Global (storefront defaults)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
@@ -1302,6 +1260,7 @@
           "image": "images/marketing/transactional-emails.jpg",
           "name": "Transactional emails",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/transactional-emails",
           "rows": 14,
           "status": "[Supported]",
@@ -1388,6 +1347,7 @@
           "image": "images/marketing/settings-gift-certificates.jpg",
           "name": "Gift certificates",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/settings/gift-certificates",
           "rows": 5,
           "status": "[Supported]",
@@ -1473,7 +1433,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -1482,6 +1442,7 @@
           "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/settings-list",
           "status": "[Supported]",
           "tables": 0,
@@ -1528,7 +1489,17 @@
                 "Pending",
                 "Awaiting payment",
                 "Awaiting fulfillment",
-                "Awaiting shipment"
+                "Awaiting shipment",
+                "Awaiting pickup",
+                "Partially shipped",
+                "Completed",
+                "Shipped",
+                "Cancelled",
+                "Declined",
+                "Refunded",
+                "Disputed",
+                "Manual verification required",
+                "Partially refunded"
               ],
               "required": false,
               "role": "combobox",
@@ -1536,7 +1507,7 @@
             },
             {
               "name": "Filter by keyword",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -1545,6 +1516,7 @@
           "image": "images/orders/orders.jpg",
           "name": "All orders",
           "notes": [],
+          "optionSpace": 44,
           "path": "/manage/orders",
           "status": "[Supported]",
           "tables": 0,
@@ -1563,56 +1535,56 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "First Name (Required)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Last Name (Required)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Company Name (Optional)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Phone Number (Optional)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Address Line 1 (Required)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Address Line 2 (Optional)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Suburb/City (Required)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -1631,7 +1603,55 @@
                 "Anguilla",
                 "Antarctica",
                 "Antigua and Barbuda",
-                "Argentina"
+                "Argentina",
+                "Armenia",
+                "Aruba",
+                "Australia",
+                "Austria",
+                "Azerbaijan",
+                "Bahamas",
+                "Bahrain",
+                "Bangladesh",
+                "Barbados",
+                "Belarus",
+                "Belgium",
+                "Belize",
+                "Benin",
+                "Bermuda",
+                "Bhutan",
+                "Bolivia",
+                "Bonaire, Sint Eustatius and Saba",
+                "Bosnia and Herzegovina",
+                "Botswana",
+                "Bouvet Island",
+                "Brazil",
+                "British Indian Ocean Territory",
+                "Brunei Darussalam",
+                "Bulgaria",
+                "Burkina Faso",
+                "Burundi",
+                "Cambodia",
+                "Cameroon",
+                "Canada",
+                "Cape Verde",
+                "Cayman Islands",
+                "Central African Republic",
+                "Chad",
+                "Chile",
+                "China",
+                "Christmas Island",
+                "Cocos (Keeling) Islands",
+                "Colombia",
+                "Comoros",
+                "Congo",
+                "Congo, the Democratic Republic of the",
+                "Cook Islands",
+                "Costa Rica",
+                "Cote d'Ivoire",
+                "Croatia",
+                "Curaçao",
+                "Cyprus",
+                "Czechia"
               ],
               "required": false,
               "role": "combobox",
@@ -1639,14 +1659,14 @@
             },
             {
               "name": "State/Province (Required)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Zip/Postcode (Required)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -1655,6 +1675,7 @@
           "image": "images/orders/orders-add-order.jpg",
           "name": "Add",
           "notes": [],
+          "optionSpace": 61440,
           "path": "/manage/orders/add-order",
           "status": "[Supported]",
           "tables": 0,
@@ -1670,7 +1691,7 @@
           "fields": [
             {
               "name": "Search keywords",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -1689,7 +1710,10 @@
                 "Shipped",
                 "Cancelled",
                 "Declined",
-                "Refunded"
+                "Refunded",
+                "Disputed",
+                "Manual verification required",
+                "Partially refunded"
               ],
               "required": false,
               "role": "combobox",
@@ -1745,35 +1769,35 @@
             },
             {
               "name": "Coupon code",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "from",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "to",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "from $",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "to $",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -1823,6 +1847,7 @@
           "image": "images/orders/orders-search.jpg",
           "name": "Search",
           "notes": [],
+          "optionSpace": 1000000,
           "path": "/manage/orders/search",
           "status": "[Supported]",
           "tables": 0,
@@ -1873,7 +1898,7 @@
           "fields": [
             {
               "name": "Filter by keyword",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -1882,6 +1907,7 @@
           "image": "images/orders/orders-view-shipments.jpg",
           "name": "Shipments",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/orders/view-shipments",
           "status": "[Supported]",
           "tables": 0,
@@ -1908,7 +1934,10 @@
                 "Shipped",
                 "Cancelled",
                 "Declined",
-                "Refunded"
+                "Refunded",
+                "Disputed",
+                "Manual verification required",
+                "Partially refunded"
               ],
               "required": false,
               "role": "combobox",
@@ -1916,21 +1945,21 @@
             },
             {
               "name": "importfile",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "file"
             },
             {
               "name": "FieldSeparator",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "FieldEnclosure",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -1941,6 +1970,7 @@
           "notes": [
             "1 links inside table rows"
           ],
+          "optionSpace": 120,
           "path": "/manage/orders/tracking-numbers?step=1",
           "rows": 9,
           "status": "[Supported]",
@@ -1968,7 +1998,7 @@
           "fields": [
             {
               "name": "Filter by keyword",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -1977,6 +2007,7 @@
           "image": "images/orders/orders-gift-certificates.jpg",
           "name": "Gift certificates",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/orders/gift-certificates",
           "status": "[Supported]",
           "tables": 0,
@@ -2061,7 +2092,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -2070,6 +2101,7 @@
           "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/settings-list",
           "status": "[Supported]",
           "tables": 0,
@@ -2124,7 +2156,7 @@
             },
             {
               "name": "Filter by Keyword",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -2135,6 +2167,7 @@
           "notes": [
             "13 links inside table rows"
           ],
+          "optionSpace": 8,
           "path": "/manage/products",
           "rows": 13,
           "status": "[Supported]",
@@ -2147,7 +2180,6 @@
           "actions": [
             "toggle menu",
             "More pricing",
-            "Add category",
             "Formats",
             "Font Family",
             "Font Sizes",
@@ -2189,196 +2221,189 @@
           "fields": [
             {
               "name": "Product Name *",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "SKU",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Product Type",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Default Price * (including tax)",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Brand",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Weight *",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Manufacturer Part Number (MPN)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Product UPC/EAN",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Global Trade Item Number (GTIN)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Bin Picking Number (BPN)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Tax Class",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Search Keywords",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Sort Order",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
-              "name": "Template Layout File",
-              "options": null,
-              "required": false,
-              "role": "combobox",
-              "type": "text"
-            },
-            {
               "name": "Warranty Information",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "textarea"
             },
             {
               "name": "Availability Text",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Condition",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Weight (KGS) *",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Width (Centimeters)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Height (Centimeters)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Depth (Centimeters)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Fixed Shipping Price",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Minimum Purchase Quantity",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Maximum Purchase Quantity",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Page Title",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Product URL *",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Meta Description",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Object Type",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
@@ -2387,6 +2412,7 @@
           "image": "images/products/products-add.jpg",
           "name": "Add",
           "notes": [],
+          "optionSpace": 1000000,
           "path": "/manage/products/add",
           "status": "[Supported]",
           "tables": 0,
@@ -2402,7 +2428,7 @@
           "fields": [
             {
               "name": "searchQuery",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -2421,7 +2447,23 @@
                 "G",
                 "H",
                 "I",
-                "J"
+                "J",
+                "K",
+                "L",
+                "M",
+                "N",
+                "O",
+                "P",
+                "Q",
+                "R",
+                "S",
+                "T",
+                "U",
+                "V",
+                "W",
+                "X",
+                "Y",
+                "Z"
               ],
               "required": false,
               "role": "combobox",
@@ -2441,42 +2483,42 @@
             },
             {
               "name": "priceFrom",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "priceTo",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "soldFrom",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "soldTo",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "inventoryFrom",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "inventoryTo",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -2556,6 +2598,7 @@
           "notes": [
             "7 links inside table rows"
           ],
+          "optionSpace": 1000000,
           "path": "/manage/products/search",
           "rows": 24,
           "status": "[Supported]",
@@ -2573,7 +2616,7 @@
           "fields": [
             {
               "name": "importfile",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "file"
@@ -2595,14 +2638,14 @@
             },
             {
               "name": "FieldSeparator",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "FieldEnclosure",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -2613,6 +2656,7 @@
           "notes": [
             "2 links inside table rows"
           ],
+          "optionSpace": 56,
           "path": "/manage/products/import?step=1",
           "rows": 13,
           "status": "[Supported]",
@@ -2647,6 +2691,7 @@
           "image": "images/products/products-export.jpg",
           "name": "Export",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/products/export",
           "rows": 5,
           "status": "[Supported]",
@@ -2681,6 +2726,7 @@
           "notes": [
             "12 links inside table rows"
           ],
+          "optionSpace": 2,
           "path": "/manage/products/categories",
           "rows": 6,
           "status": "[Supported]",
@@ -2701,7 +2747,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "search"
@@ -2710,6 +2756,7 @@
           "image": "images/products/products-shared-product-options.jpg",
           "name": "Options",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/products/shared-product-options",
           "status": "[Supported]",
           "tables": 0,
@@ -2723,33 +2770,19 @@
             "Enable Product Filters",
             "Enable Later",
             "toggle menu",
-            "Category",
-            "Brand",
-            "Color",
-            "Size",
-            "Price",
-            "Rating",
-            "Other",
             "Save"
           ],
           "fields": [
             {
               "name": "",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "combobox"
             },
             {
-              "name": "Storefront (all categories)",
-              "options": null,
-              "required": false,
-              "role": "textbox",
-              "type": "text"
-            },
-            {
               "name": "Visible product filters",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -2758,8 +2791,8 @@
           "image": "images/products/products-filters.jpg",
           "name": "Filtering",
           "notes": [],
+          "optionSpace": 4,
           "path": "/manage/products/filters",
-          "rows": 7,
           "status": "[Supported]",
           "tables": 0,
           "title": "Filtering products",
@@ -2783,7 +2816,7 @@
           "fields": [
             {
               "name": "Filter by Keyword",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -2794,6 +2827,7 @@
           "notes": [
             "7 links inside table rows"
           ],
+          "optionSpace": 2,
           "path": "/manage/products/product-reviews",
           "rows": 2,
           "status": "[Supported]",
@@ -2804,7 +2838,8 @@
         },
         {
           "actions": [
-            "Create new",
+            "Go to price lists table",
+            "Dismiss",
             "Support and resources",
             "Share your feedback",
             "Continue"
@@ -2829,14 +2864,14 @@
           "fields": [
             {
               "name": "Filter by Keyword",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "on",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "checkbox",
               "type": "checkbox"
@@ -2847,6 +2882,7 @@
           "notes": [
             "5 links inside table rows"
           ],
+          "optionSpace": 4,
           "path": "/manage/products/brands",
           "rows": 3,
           "status": "[Supported]",
@@ -2864,21 +2900,21 @@
           "fields": [
             {
               "name": "importfile",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "file"
             },
             {
               "name": "FieldSeparator",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "FieldEnclosure",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -2889,6 +2925,7 @@
           "notes": [
             "3 links inside table rows"
           ],
+          "optionSpace": 8,
           "path": "/manage/products/import-skus?step=1",
           "rows": 8,
           "status": "[Supported]",
@@ -2922,6 +2959,7 @@
           "image": "images/products/products-export-skus.jpg",
           "name": "Export SKUs",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/products/export-skus",
           "rows": 5,
           "status": "[Supported]",
@@ -3007,7 +3045,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -3016,6 +3054,7 @@
           "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/settings-list",
           "status": "[Supported]",
           "tables": 0,
@@ -3073,7 +3112,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -3082,6 +3121,7 @@
           "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/settings-list",
           "status": "[Supported]",
           "tables": 0,
@@ -3100,35 +3140,35 @@
           "fields": [
             {
               "name": "Store display name",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Address *",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "textarea"
             },
             {
               "name": "Address type *",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Email *",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Phone",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -3137,6 +3177,7 @@
           "image": "images/settings/microapps-store-profile-ui.jpg",
           "name": "Store profile Basic information about your business",
           "notes": [],
+          "optionSpace": 32,
           "path": "/manage/microapps/store-profile-ui",
           "status": "[Supported]",
           "tables": 0,
@@ -3161,7 +3202,7 @@
           "fields": [
             {
               "name": "Default country",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "combobox",
               "type": "text"
@@ -3170,6 +3211,7 @@
           "image": "images/settings/microapps-localization-settings-ui.jpg",
           "name": "Localization Languages and regional settings for your storef",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/microapps/localization-settings-ui",
           "rows": 1,
           "status": "[Supported]",
@@ -3216,21 +3258,21 @@
           "fields": [
             {
               "name": "Show payment methods for: *",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Embedded",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "switch",
               "type": "submit"
             },
             {
               "name": "Open",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "switch",
               "type": "submit"
@@ -3239,6 +3281,7 @@
           "image": "images/settings/microapps-payments-settings-ui.jpg",
           "name": "Payments Payment methods for the currencies you support in y",
           "notes": [],
+          "optionSpace": 8,
           "path": "/manage/microapps/payments-settings-ui",
           "status": "[Supported]",
           "tables": 0,
@@ -3370,77 +3413,77 @@
           "fields": [
             {
               "name": "When a product can no longer be sold",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "When a product option can no longer be sold",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Update stock levels",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Stock level display",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "combobox",
               "type": "text"
             },
             {
               "name": "Out of stock message",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Blank message",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "textarea"
             },
             {
               "name": "",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "textarea"
             },
             {
               "name": "Backorder availability prompt input",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Shipping expectation message input",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Low stock level reached",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Out of stock reached",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -3449,6 +3492,7 @@
           "image": "images/settings/microapps-inventory-settings-ui.jpg",
           "name": "Inventory What shoppers will see when a product is out of st",
           "notes": [],
+          "optionSpace": 2048,
           "path": "/manage/microapps/inventory-settings-ui",
           "rows": 1,
           "status": "[Supported]",
@@ -3467,7 +3511,7 @@
           "fields": [
             {
               "name": "Number of coupons allowed at checkout on a single order",
-              "options": null,
+              "options": [],
               "required": true,
               "role": "combobox",
               "type": "text"
@@ -3476,6 +3520,7 @@
           "image": "images/settings/microapps-promotions-settings-ui.jpg",
           "name": "Promotions and coupons Promotion calculation rules and coupo",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/microapps/promotions-settings-ui",
           "status": "[Supported]",
           "tables": 0,
@@ -3495,7 +3540,7 @@
           "fields": [
             {
               "name": "Search redirects",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -3504,6 +3549,7 @@
           "image": "images/settings/microapps-redirects-page-limit-sort-direction.jpg",
           "name": "301 Redirects 301 redirect tells search engines that a page",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/microapps/redirects?page&limit&sort&direction",
           "status": "[Supported]",
           "tables": 0,
@@ -3624,14 +3670,14 @@
           "fields": [
             {
               "name": "Search your themes",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "search"
             },
             {
               "name": "Sort themes",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
@@ -3640,6 +3686,7 @@
           "image": "images/storefront/storefront-manager-my-themes.jpg",
           "name": "Themes",
           "notes": [],
+          "optionSpace": 4,
           "path": "/manage/storefront-manager/my-themes",
           "status": "[Supported]",
           "tables": 0,
@@ -3711,7 +3758,7 @@
           "fields": [
             {
               "name": "Sort",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "combobox",
               "type": "text"
@@ -3720,6 +3767,7 @@
           "image": "images/storefront/marketplace-themes.jpg",
           "name": "Themes marketplace",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/marketplace/themes",
           "status": "[Supported]",
           "tables": 0,
@@ -3749,7 +3797,26 @@
                 "30",
                 "32",
                 "34",
-                "36"
+                "36",
+                "38",
+                "40",
+                "42",
+                "44",
+                "46",
+                "48",
+                "50",
+                "52",
+                "54",
+                "56",
+                "58",
+                "60",
+                "62",
+                "64",
+                "66",
+                "68",
+                "70",
+                "72",
+                "74"
               ],
               "required": false,
               "role": "combobox",
@@ -3757,14 +3824,14 @@
             },
             {
               "name": "Font Color",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Akshat's Store",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "textarea"
@@ -3773,6 +3840,7 @@
           "image": "images/storefront/storefront-manager-logo.jpg",
           "name": "Logo",
           "notes": [],
+          "optionSpace": 124,
           "path": "/manage/storefront-manager/logo",
           "status": "[Supported]",
           "tables": 0,
@@ -3792,35 +3860,35 @@
           "fields": [
             {
               "name": "Heading",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Text",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Button Text",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Link",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
             },
             {
               "name": "Swap Every (required)",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -3829,6 +3897,7 @@
           "image": "images/storefront/storefront-manager-carousel.jpg",
           "name": "Home page carousel",
           "notes": [],
+          "optionSpace": 32,
           "path": "/manage/storefront-manager/carousel",
           "rows": 2,
           "status": "[Supported]",
@@ -3847,7 +3916,7 @@
           "fields": [
             {
               "name": "Paste link...",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -3856,6 +3925,7 @@
           "image": "images/storefront/storefront-manager-social.jpg",
           "name": "Social media links",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/storefront-manager/social",
           "rows": 2,
           "status": "[Supported]",
@@ -4033,7 +4103,7 @@
           "fields": [
             {
               "name": "Search",
-              "options": null,
+              "options": [],
               "required": false,
               "role": "textbox",
               "type": "text"
@@ -4042,6 +4112,7 @@
           "image": "images/analytics/settings-list.jpg",
           "name": "Settings",
           "notes": [],
+          "optionSpace": 2,
           "path": "/manage/settings-list",
           "status": "[Supported]",
           "tables": 0,

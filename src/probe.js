@@ -180,7 +180,7 @@ const __bc = (() => {
           state: stateOf(el),
           inputType: el.type || undefined,
           inTable: el.closest('table') ? true : undefined,
-          options: el.tagName === 'SELECT' ? Array.from(el.options).slice(0, 12).map((o) => coll(o.text).slice(0, 40)) : undefined,
+          options: el.tagName === 'SELECT' ? Array.from(el.options).slice(0, 60).map((o) => ({ text: coll(o.text).slice(0, 60), value: String(o.value).slice(0, 60), selected: o.selected })) : undefined,
           x: pt.x,
           y: pt.y,
           box: pt.box,
@@ -448,6 +448,19 @@ const __bc = (() => {
     return { ok: true, value: fieldValue(el) };
   }
 
+  // Check or uncheck through the element's own click, which every framework
+  // listens to, then report what actually happened.
+  function setChecked(ref) {
+    const ds = docs();
+    const d = ds[Number(ref.f)];
+    if (!d) return { ok: false, reason: 'frame gone' };
+    const el = at(d.doc, ref.p);
+    if (!el) return { ok: false, reason: 'element gone' };
+    const want = ref.checked === undefined ? !el.checked : !!ref.checked;
+    if (el.checked !== want) el.click();
+    return { ok: true, checked: el.checked, name: nameOf(el) };
+  }
+
   function scroll(q) {
     const ds = docs();
     let d = q.f != null ? ds[Number(q.f)] : null;
@@ -489,5 +502,5 @@ const __bc = (() => {
     return null;
   }
 
-  return { docs, scan, sig, locate, seek, text, links, query, find, setValue, clearField, scroll, node };
+  return { docs, scan, sig, locate, seek, text, links, query, find, setValue, clearField, setChecked, scroll, node };
 })();

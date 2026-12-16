@@ -36,15 +36,27 @@ impl Status {
     }
 }
 
-pub fn build(ops: &mut AdminOps, out_dir: &Path, retry: bool, only: Option<&str>) -> Result<Value> {
+pub fn build(
+    ops: &mut AdminOps,
+    out_dir: &Path,
+    retry: bool,
+    only: Option<&str>,
+    as_role: Option<&str>,
+) -> Result<Value> {
     let map: Value = serde_json::from_str(&std::fs::read_to_string("knowledge/navmap.json").unwrap_or_default())
         .or_else(|_| serde_json::from_str(include_str!("../knowledge/navmap.json")))
         .unwrap_or_else(|_| json!({ "sections": [] }));
-    std::fs::create_dir_all(out_dir.join("features"))?;
+    // A role gets its own tree: the same routes at another permission level are
+    // a different answer, and diffing two of them is the point.
+    let features_dir = match as_role {
+        Some(role) => out_dir.join("features").join("roles").join(slug(role)),
+        None => out_dir.join("features"),
+    };
+    std::fs::create_dir_all(&features_dir)?;
     // A retry keeps everything that already works and only revisits the rest,
     // so iterating on the last few pages costs minutes instead of a full sweep.
     let previous: Option<Value> = if retry {
-        std::fs::read_to_string(out_dir.join("features").join("_inventory.json"))
+        std::fs::read_to_string(features_dir.join("_inventory.json"))
             .ok()
             .and_then(|raw| serde_json::from_str(&raw).ok())
     } else {
@@ -87,7 +99,7 @@ pub fn build(ops: &mut AdminOps, out_dir: &Path, retry: bool, only: Option<&str>
             pages_total += 1;
             eprint!("{pages_total:>3} {path} ... ");
             let (status, mut entry) = inspect(ops, &label, &path, landing.as_deref());
-            let image = capture(ops, out_dir, &name, &path, &status);
+            let image = capture(ops, &features_dir, &name, &path, &status);
             if let Some(obj) = entry.as_object_mut() {
                 obj.insert("image".into(), json!(image));
                 obj.insert("updated".into(), json!(updated));
@@ -113,14 +125,14 @@ pub fn build(ops: &mut AdminOps, out_dir: &Path, retry: bool, only: Option<&str>
     let mut record = Vec::new();
     for (key, (name, pages)) in &sections_out {
         let md = render_section(name, pages, &updated);
-        let file = out_dir.join("features").join(format!("{}.md", slug(key)));
+        let file = features_dir.join(format!("{}.md", slug(key)));
         std::fs::write(&file, md)?;
         record.push(json!({ "section": name, "file": file.to_string_lossy(), "pages": pages }));
     }
-    let index = render_index(&sections_out, pages_total, supported);
-    std::fs::write(out_dir.join("features").join("README.md"), index)?;
+    let index = render_index(&sections_out, pages_total, supported, as_role);
+    std::fs::write(features_dir.join("README.md"), index)?;
     std::fs::write(
-        out_dir.join("features").join("_inventory.json"),
+        features_dir.join("_inventory.json"),
         serde_json::to_string_pretty(&json!({
             "generatedAt": session::iso_now(),
             "pages": pages_total,
@@ -273,7 +285,16 @@ fn describe(ops: &mut AdminOps, label: &str, path: &str) -> (Status, Value) {
                 }
             }
             "textbox" | "checkbox" | "radio" | "combobox" | "switch" => {
-                let options = e.get("options").cloned().unwrap_or(Value::Null);
+                let options: Vec<String> = e
+                    .get("options")
+                    .and_then(Value::as_array)
+                    .map(|a| {
+                        a.iter()
+                            .filter_map(|o| o.get("text").and_then(Value::as_str))
+                            .map(str::to_string)
+                            .collect()
+                    })
+                    .unwrap_or_default();
                 fields.push(json!({
                     "role": role,
                     "name": name,
@@ -360,8 +381,22 @@ fn describe(ops: &mut AdminOps, label: &str, path: &str) -> (Status, Value) {
         notes.push(format!("{table_links} links inside table rows"));
     }
     let actions_sorted = dedupe(actions);
+    let fields_deduped = dedupe_values(fields);
+    // An estimate of the input space: the product of the choices each field
+    // offers. It is a size, not a checklist, and the docs say so.
+    let space: u64 = fields_deduped
+        .iter()
+        .map(|f| {
+            let opts = f.get("options").and_then(Value::as_array).map(|a| a.len()).unwrap_or(0);
+            if opts > 1 { opts as u64 } else { 2 }
+        })
+        .product::<u64>()
+        .min(1_000_000);
+    if !fields_deduped.is_empty() {
+        entry["optionSpace"] = json!(space);
+    }
     entry["actions"] = json!(actions_sorted);
-    entry["fields"] = json!(dedupe_values(fields));
+    entry["fields"] = json!(fields_deduped);
     entry["notes"] = json!(notes);
 
     // A third-party app install page is not a control panel feature we drive.
@@ -403,6 +438,24 @@ fn capture(ops: &mut AdminOps, out_dir: &Path, section: &str, path: &str, status
     ))
 }
 
+/// Action labels from a scan, for the pagination check.
+fn actions_snapshot_actions(page: &Value) -> Vec<String> {
+    page.get("elements")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|e| e.get("f").and_then(Value::as_u64) != Some(0))
+        .filter(|e| {
+            matches!(
+                e.get("role").and_then(Value::as_str),
+                Some("button") | Some("link")
+            )
+        })
+        .filter_map(|e| e.get("name").and_then(Value::as_str).map(|n| n.trim().to_string()))
+        .collect()
+}
+
 /// The previous run's entry for one route, if it had one.
 fn find_page(previous: &Value, path: &str) -> Option<Value> {
     previous
@@ -439,6 +492,23 @@ fn render_section(name: &str, pages: &[Value], updated: &str) -> String {
                 let list: Vec<&str> = actions.iter().filter_map(Value::as_str).collect();
                 out.push_str(&format!("\nActions: {}.\n", list.join(", ")));
             }
+        if let Some(columns) = p.get("columns").and_then(Value::as_array) {
+            let list: Vec<&str> = columns.iter().filter_map(Value::as_str).collect();
+            if !list.is_empty() {
+                out.push_str(&format!("\nColumns: {}.\n", list.join(", ")));
+            }
+        }
+        if let Some(rows) = p.get("rows").and_then(Value::as_u64) {
+            out.push_str(&format!("\nRows on screen: {rows}.\n"));
+        }
+        if let Some(pager) = p.get("pagination").and_then(Value::as_array) {
+            let list: Vec<&str> = pager.iter().filter_map(Value::as_str).collect();
+            out.push_str(&format!("\nPages: paged ({}).\n", list.join(", ")));
+        }
+        if let Some(space) = p.get("optionSpace").and_then(Value::as_u64)
+            && space > 1 {
+                out.push_str(&format!("\nOption space: about {space} field combinations (estimate).\n"));
+            }
         if let Some(fields) = p.get("fields").and_then(Value::as_array) {
             for f in fields {
                 let name = f.get("name").and_then(Value::as_str).unwrap_or("");
@@ -471,8 +541,20 @@ fn render_section(name: &str, pages: &[Value], updated: &str) -> String {
     out
 }
 
-fn render_index(sections: &BTreeMap<String, (String, Vec<Value>)>, pages: usize, supported: usize) -> String {
-    let mut out = String::from(
+fn render_index(
+    sections: &BTreeMap<String, (String, Vec<Value>)>,
+    pages: usize,
+    supported: usize,
+    as_role: Option<&str>,
+) -> String {
+    let heading = match as_role {
+        Some(role) => format!(
+            "# Control panel features as {role}\n\nThe same inventory, taken while signed in as {role}. A page that is absent here and present in the administrator inventory is a permission, not a missing feature.\n\n"
+        ),
+        None => String::new(),
+    };
+    let mut out = heading;
+    out.push_str(
         "# Control panel features\n\nEvery page in the control panel map, what it offers, and whether the MCP driver can act on it.\n\n## Status\n\n| Tag | Meaning |\n| --- | --- |\n| `[Supported]` | The page loads and its controls resolve, so the driver can operate it today, file uploads included. |\n| `[WIP]` | Reachable, but a cross-origin frame or another hard block stops a full task. |\n| `[Todo]` | Not driveable: a third-party app page installed by its vendor, or a page with nothing to resolve. |\n\nA tag describes the driver, not the platform: `[Supported]` means an agent can see and press the controls, including file inputs and embedded app pages reached through their section. It does not mean every workflow on the page has a documented recipe yet; [../operations/](../operations/README.md) is where those live.\n\n",
     );
     out.push_str(&format!("{} pages, {} `[Supported]`.\n\n## Sections\n", pages, supported));

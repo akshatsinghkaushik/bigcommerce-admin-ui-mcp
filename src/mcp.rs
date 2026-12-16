@@ -106,6 +106,13 @@ fn call(ops: &mut AdminOps, name: &str, a: &Value) -> Result<String> {
             a.get("submit").and_then(Value::as_bool).unwrap_or(false),
         )?),
         "bc_select" => text(ops.select(a.get("ref"), opt_str(a, "selector"), need_str(a, "value")?)?),
+        "bc_check" => text(ops.check(
+            a.get("ref"),
+            opt_str(a, "selector"),
+            opt_str(a, "text"),
+            a.get("checked").and_then(Value::as_bool),
+        )?),
+        "bc_next_page" => text(ops.next_page(opt_str(a, "direction").unwrap_or("next"))?),
         "bc_upload" => text(ops.upload(
             a.get("ref"),
             opt_str(a, "selector"),
@@ -281,6 +288,27 @@ fn tools() -> Value {
                 "path": { "type": "string", "description": "absolute path to the file" }
             }, "required": ["path"] },
             "annotations": { "openWorldHint": true, "destructiveHint": true }
+        },
+        {
+            "name": "bc_check",
+            "title": "Check a box",
+            "description": "Check or uncheck a checkbox or radio by ref, selector or visible label, through the element's own click so the page reacts, and report the state it ended in.",
+            "inputSchema": { "type": "object", "properties": {
+                "ref": { "type": "integer", "minimum": 0 },
+                "selector": { "type": "string" },
+                "text": { "type": "string", "description": "visible label" },
+                "checked": { "type": "boolean", "description": "desired state; omitted means toggle" }
+            } },
+            "annotations": { "openWorldHint": true }
+        },
+        {
+            "name": "bc_next_page",
+            "title": "Turn the page",
+            "description": "Click the next or previous control of a paginated list and report the row count before and after. The way to cover a list deeper than one screen.",
+            "inputSchema": { "type": "object", "properties": {
+                "direction": { "type": "string", "enum": ["next", "prev"] }
+            } },
+            "annotations": { "openWorldHint": true }
         },
         {
             "name": "bc_key",

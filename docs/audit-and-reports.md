@@ -107,6 +107,12 @@ each one for the time until the next. A quiet run therefore produces a short
 video; a busy one produces a real recording. If ffmpeg is missing the run still
 finishes and only the video is skipped, with the command to install it.
 
+## A sample to look at
+
+[docs/media/sample-run/](media/sample-run/report.html) holds a real four step run:
+the HTML report, the markdown report, the video and the raw audit lines. It is
+the fastest way to see the shape of the output before you produce one.
+
 ## Reading a run later
 
 ```bash

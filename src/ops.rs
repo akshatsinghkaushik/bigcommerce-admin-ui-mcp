@@ -608,6 +608,78 @@ impl AdminOps {
         })
     }
 
+    /// Check or uncheck a checkbox or radio, by ref or visible label.
+    pub fn check(&mut self, ref_: Option<&Value>, selector: Option<&str>, text: Option<&str>, state: Option<bool>) -> Result<Value> {
+        let args = json!({ "ref": ref_, "selector": selector, "text": text, "state": state });
+        let label = format!("check {} {:?}", text.or(selector).unwrap_or("ref"), state);
+        self.trace("check", args, label, |ops| {
+            let target = match ref_ {
+                Some(r) => ops.resolve_ref(r)?,
+                None => json!({ "selector": selector, "text": text }),
+            };
+            let hit = {
+                let browser = ops.browser()?;
+                if target.get("p").is_some() {
+                    browser.op("locate", target.clone())?
+                } else {
+                    browser.op("seek", target.clone())?
+                }
+            };
+            if hit.get("ok").and_then(Value::as_bool) != Some(true) {
+                return Err(AppError::new(
+                    "not_found",
+                    hit.get("reason").and_then(Value::as_str).unwrap_or("no checkbox matched").to_string(),
+                ));
+            }
+            // locate answers with coordinates, seek with a frame and path: the
+            // node to toggle is whichever of the two actually carries them.
+            let node = if target.get("p").is_some() { target } else { hit };
+            let result = ops.browser()?.op(
+                "setChecked",
+                json!({ "f": node.get("f"), "p": node.get("p"), "checked": state }),
+            )?;
+            let name = result.get("name").and_then(Value::as_str).unwrap_or("").to_string();
+            let checked = result.get("checked").and_then(Value::as_bool).unwrap_or(false);
+            Ok(json!({
+                "field": name,
+                "checked": checked,
+                "__summary": format!("{} \"{name}\"", if checked { "checked" } else { "unchecked" }),
+            }))
+        })
+    }
+
+    /// Turn the page of a list and report what the next page holds.
+    pub fn next_page(&mut self, direction: &str) -> Result<Value> {
+        let label = format!("page {direction}");
+        self.trace("next_page", json!({ "direction": direction }), label, |ops| {
+            let before = ops.browser_rows().unwrap_or(0);
+            let names: &[&str] = if direction == "prev" { &["Previous", "Prev", "«"] } else { &["Next", "Next page", "»"] };
+            let mut clicked = None;
+            for name in names {
+                if let Ok(hit) = ops.browser()?.op("seek", json!({ "text": name }))
+                    && hit.get("ok").and_then(Value::as_bool) == Some(true) {
+                        let x = hit.get("x").and_then(Value::as_i64).unwrap_or(-1);
+                        let y = hit.get("y").and_then(Value::as_i64).unwrap_or(-1);
+                        ops.browser()?.click_point(x, y)?;
+                        ops.browser()?.settle(8000);
+                        clicked = Some(name.to_string());
+                        break;
+                    }
+            }
+            let Some(control) = clicked else {
+                return Ok(json!({ "turned": false, "reason": format!("no {direction} control on this page"), "__summary": "no pager" }));
+            };
+            let after = ops.browser_rows().unwrap_or(0);
+            Ok(json!({
+                "turned": true,
+                "control": control,
+                "rowsBefore": before,
+                "rowsAfter": after,
+                "__summary": format!("turned the page with {control}: {before} to {after} rows"),
+            }))
+        })
+    }
+
     pub fn key(&mut self, combo: &str) -> Result<Value> {
         self.trace("key", json!({ "combo": combo }), format!("press {combo}"), |ops| {
             ops.browser()?.key(combo)?;
@@ -797,6 +869,21 @@ impl AdminOps {
         }
     }
 
+    /// Text of every element matching a selector, for column headers and the like.
+    pub fn browser_texts(&mut self, selector: &str, limit: u32) -> Result<Vec<String>> {
+        let rows = self.browser()?.op("query", json!({ "selector": selector, "limit": limit }))?;
+        Ok(rows
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .filter_map(|r| r.get("text").and_then(Value::as_str))
+                    .map(|t| t.trim().to_string())
+                    .filter(|t| !t.is_empty())
+                    .collect()
+            })
+            .unwrap_or_default())
+    }
+
     /// How many rows the largest table on the page holds right now.
     pub fn browser_rows(&mut self) -> Result<usize> {
         let rows = self.browser()?.op("query", json!({ "selector": "table tbody tr", "limit": 300 }))?;
@@ -826,7 +913,10 @@ impl AdminOps {
 }
 
 fn is_mutating(tool: &str) -> bool {
-    matches!(tool, "goto" | "click" | "type" | "select" | "key" | "scroll" | "upload")
+    matches!(
+        tool,
+        "goto" | "click" | "type" | "select" | "key" | "scroll" | "upload" | "check" | "next_page"
+    )
 }
 
 fn now_ms() -> u64 {

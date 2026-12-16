@@ -4,17 +4,13 @@
 
 Status legend is in [README.md](README.md).
 
-## Promotions [Supported]
+## An Error Occurred [Supported]
 
 `/manage/marketing/promotion-manager` - updated 2026-12-16
 
-![Promotions](images/marketing/marketing-promotion-manager.jpg)
+![An Error Occurred](images/marketing/marketing-promotion-manager.jpg)
 
-Actions: Close, Learn more, Automatic, Coupon, Manage priority, Create, All, Active, Inactive, Archived, toggle menu.
-
-- field `Choose currency` (text, required)
-- field `Choose type` (text, required)
-- field `Search by promotion name` (text)
+Actions: Close, Learn more, Try Again.
 
 ## Banners [Supported]
 
@@ -30,11 +26,11 @@ Actions: Learn more, Create a banner.
 
 ![Abandoned cart saver emails](images/marketing/abandoned-cart-emails.jpg)
 
-Actions: Learn more, toggle menu, Add template.
+Actions: Learn more, toggle menu.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Global (storefront defaults)` (text)
-
-Notes: 3 links inside table rows.
 
 ## Transactional emails [Supported]
 
@@ -43,6 +39,10 @@ Notes: 3 links inside table rows.
 ![Transactional emails](images/marketing/transactional-emails.jpg)
 
 Actions: toggle menu.
+
+Rows on screen: 14.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Global (storefront defaults)` (text)
 
@@ -70,6 +70,8 @@ Actions: standard promotions editor, Create a coupon code, Coupon name, Coupon c
 
 Actions: [Learn more], General settings, Subscribers, Cancel, Save.
 
+Rows on screen: 2.
+
 Notes: 1 links inside table rows.
 
 ## Gift certificates [Supported]
@@ -79,6 +81,10 @@ Notes: 1 links inside table rows.
 ![Gift certificates](images/marketing/settings-gift-certificates.jpg)
 
 Actions: Cancel, Save.
+
+Rows on screen: 5.
+
+Option space: about 2 field combinations (estimate).
 
 - field `currencyCode` (select-one, options: Australian Dollars - AUD)
 
@@ -105,5 +111,7 @@ Actions: Learn more.
 ![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Search` (text)

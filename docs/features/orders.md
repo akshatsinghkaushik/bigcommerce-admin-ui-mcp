@@ -12,7 +12,9 @@ Status legend is in [README.md](README.md).
 
 Actions: All orders, Awaiting payment, Awaiting fulfillment, Awaiting shipment, High risk, Pre-orders, On Backorder, More, Custom views, Add, Export all, Confirm, Clear filter, Filter, Advanced search.
 
-- field `Order action` (select-one, options: Choose an action, Print invoices for selected, Print packing slips for selected, Resend invoices for selected, Capture funds for selected, Export selected, Archive selected, , Pending, Awaiting payment, Awaiting fulfillment, Awaiting shipment)
+Option space: about 44 field combinations (estimate).
+
+- field `Order action` (select-one, options: Choose an action, Print invoices for selected, Print packing slips for selected, Resend invoices for selected, Capture funds for selected, Export selected, Archive selected, , Pending, Awaiting payment, Awaiting fulfillment, Awaiting shipment, Awaiting pickup, Partially shipped, Completed, Shipped, Cancelled, Declined, Refunded, Disputed, Manual verification required, Partially refunded)
 - field `Filter by keyword` (text)
 
 ## Add an order [Supported]
@@ -23,6 +25,8 @@ Actions: All orders, Awaiting payment, Awaiting fulfillment, Awaiting shipment, 
 
 Actions: Learn more, Take me there, Cancel, Back, Next.
 
+Option space: about 61440 field combinations (estimate).
+
 - field `Search` (text)
 - field `First Name (Required)` (text)
 - field `Last Name (Required)` (text)
@@ -31,7 +35,7 @@ Actions: Learn more, Take me there, Cancel, Back, Next.
 - field `Address Line 1 (Required)` (text)
 - field `Address Line 2 (Optional)` (text)
 - field `Suburb/City (Required)` (text)
-- field `Country (Required)` (select-one, options: Choose a Country, Afghanistan, Åland Islands, Albania, Algeria, American Samoa, Andorra, Angola, Anguilla, Antarctica, Antigua and Barbuda, Argentina)
+- field `Country (Required)` (select-one, options: Choose a Country, Afghanistan, Åland Islands, Albania, Algeria, American Samoa, Andorra, Angola, Anguilla, Antarctica, Antigua and Barbuda, Argentina, Armenia, Aruba, Australia, Austria, Azerbaijan, Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belgium, Belize, Benin, Bermuda, Bhutan, Bolivia, Bonaire, Sint Eustatius and Saba, Bosnia and Herzegovina, Botswana, Bouvet Island, Brazil, British Indian Ocean Territory, Brunei Darussalam, Bulgaria, Burkina Faso, Burundi, Cambodia, Cameroon, Canada, Cape Verde, Cayman Islands, Central African Republic, Chad, Chile, China, Christmas Island, Cocos (Keeling) Islands, Colombia, Comoros, Congo, Congo, the Democratic Republic of the, Cook Islands, Costa Rica, Cote d'Ivoire, Croatia, Curaçao, Cyprus, Czechia)
 - field `State/Province (Required)` (text)
 - field `Zip/Postcode (Required)` (text)
 
@@ -43,8 +47,10 @@ Actions: Learn more, Take me there, Cancel, Back, Next.
 
 Actions: Cancel, Search.
 
+Option space: about 1000000 field combinations (estimate).
+
 - field `Search keywords` (text)
-- field `Order status` (select-one, options: -- Choose an order status --, Pending, Awaiting payment, Awaiting fulfillment, Awaiting shipment, Awaiting pickup, Partially shipped, Completed, Shipped, Cancelled, Declined, Refunded)
+- field `Order status` (select-one, options: -- Choose an order status --, Pending, Awaiting payment, Awaiting fulfillment, Awaiting shipment, Awaiting pickup, Partially shipped, Completed, Shipped, Cancelled, Declined, Refunded, Disputed, Manual verification required, Partially refunded)
 - field `Payment method` (select-one, options: -- Choose a payment method --, Test Payment Gateway)
 - field `Shipping provider` (select-one, options: -- Choose a shipping provider --, Australia Post, FedEx, UPS®, Zoom2U, ShipperHQ, Ship by Order Total, Ship by Weight, Flat Rate Per Order, Flat Rate Per Item, Pick Up in Store)
 - field `Shipping method` (select-one, options: -- Choose a shipping method --)
@@ -82,6 +88,8 @@ Actions: Add new.
 
 Actions: All shipments, Custom views, SaveContinueButton1, Export all, Clear filter, Filter, Search.
 
+Option space: about 2 field combinations (estimate).
+
 - field `Filter by keyword` (text)
 
 ## Tracking numbers [Supported]
@@ -92,7 +100,11 @@ Actions: All shipments, Custom views, SaveContinueButton1, Export all, Clear fil
 
 Actions: Next ».
 
-- field `updateOrderStatus` (select-one, options: -- Do not update --, Pending, Awaiting payment, Awaiting fulfillment, Awaiting shipment, Awaiting pickup, Partially shipped, Completed, Shipped, Cancelled, Declined, Refunded)
+Rows on screen: 9.
+
+Option space: about 120 field combinations (estimate).
+
+- field `updateOrderStatus` (select-one, options: -- Do not update --, Pending, Awaiting payment, Awaiting fulfillment, Awaiting shipment, Awaiting pickup, Partially shipped, Completed, Shipped, Cancelled, Declined, Refunded, Disputed, Manual verification required, Partially refunded)
 - field `importfile` (file)
 - field `FieldSeparator` (text)
 - field `FieldEnclosure` (text)
@@ -106,6 +118,8 @@ Notes: 1 links inside table rows.
 ![Gift certificates](images/orders/orders-gift-certificates.jpg)
 
 Actions: customize your gift certificate email, All gift certificates, Custom views, Clear filter, Filter, Advanced search, Code, Customer name, Amount, Balance, Date purchased, Status, Action.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Filter by keyword` (text)
 
@@ -132,5 +146,7 @@ Actions: Learn more.
 ![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Search` (text)

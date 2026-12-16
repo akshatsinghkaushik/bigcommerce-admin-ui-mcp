@@ -12,6 +12,8 @@ Status legend is in [README.md](README.md).
 
 Actions: toggle menu.
 
+Option space: about 8 field combinations (estimate).
+
 - field `Search` (text)
 - field `` (combobox)
 - field `All channels` (text)
@@ -22,6 +24,8 @@ Actions: toggle menu.
 
 ![Insights reports](images/analytics/analytics-insights.jpg)
 
+Option space: about 2 field combinations (estimate).
+
 - field `Search` (text)
 
 ## Real time [Supported]
@@ -31,6 +35,8 @@ Actions: toggle menu.
 ![Real time](images/analytics/analytics-realtime.jpg)
 
 Actions: toggle menu.
+
+Option space: about 8 field combinations (estimate).
 
 - field `Search` (text)
 - field `` (combobox)
@@ -44,6 +50,8 @@ Actions: toggle menu.
 
 Actions: toggle menu, Products, Product option SKUs.
 
+Option space: about 8 field combinations (estimate).
+
 - field `Search` (text)
 - field `` (combobox)
 - field `All channels` (text)
@@ -55,6 +63,8 @@ Actions: toggle menu, Products, Product option SKUs.
 ![Traffic Analytics](images/analytics/analytics-traffic.jpg)
 
 Actions: New, toggle menu, Clear filters.
+
+Option space: about 64 field combinations (estimate).
 
 - field `All channels` (text)
 - field `Dec 9, 2026 - Dec 15, 2026` (text)
@@ -71,6 +81,8 @@ Actions: New, toggle menu, Clear filters.
 
 Actions: toggle menu.
 
+Option space: about 8 field combinations (estimate).
+
 - field `Search` (text)
 - field `` (combobox)
 - field `All channels` (text)
@@ -82,6 +94,8 @@ Actions: toggle menu.
 ![Carts](images/analytics/analytics-carts.jpg)
 
 Actions: Customer, toggle menu, Unlock Insights report, Maybe later, Export, Abandoned carts, Carts converted on initial visit, Recovered carts, Live carts, All carts, 0 of 0.
+
+Option space: about 16 field combinations (estimate).
 
 - field `Search` (text)
 - field `All channels` (text)
@@ -96,6 +110,10 @@ Actions: Customer, toggle menu, Unlock Insights report, Maybe later, Export, Aba
 
 Actions: Delete Statistics, Go.
 
+Rows on screen: 7.
+
+Option space: about 9 field combinations (estimate).
+
 - field `Calendar[DateType]` (select-one, options: Today, Yesterday, Last 24 Hours, Last 7 Days, Last 30 Days, This Month, Last Month, All Time, Custom)
 
 Notes: 6 links inside table rows.
@@ -107,6 +125,10 @@ Notes: 6 links inside table rows.
 ![Sales tax report](images/analytics/reports-sales-tax.jpg)
 
 Actions: Go, View 20, Period, Tax Type, Rate, Number of Orders, Tax Amount.
+
+Rows on screen: 23.
+
+Option space: about 27 field combinations (estimate).
 
 - field `Calendar[DateType]` (select-one, options: Today, Yesterday, Last 24 Hours, Last 7 Days, Last 30 days, This Month, Last Month, All Time, Custom)
 - field `TaxListBy` (select-one, options: Day, Month, Year)
@@ -136,5 +158,7 @@ Actions: Learn more.
 ![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Search` (text)

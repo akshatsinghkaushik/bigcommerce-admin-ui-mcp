@@ -4,17 +4,13 @@
 
 Status legend is in [README.md](README.md).
 
-## Customers [Supported]
+## All customers [Supported]
 
 `/manage/customers` - updated 2026-12-16
 
-![Customers](images/customers/customers.jpg)
+![All customers](images/customers/customers.jpg)
 
-Actions: Add customer, Export, Learn more, Give feedback, Take me back, Search, Filters, 1 - 2 of 2, Edit store credit for Akshat Kaushik, current amount: $0.00, Edit store credit for test test, current amount: $0.00.
-
-- field `Search` (search)
-
-Notes: 4 links inside table rows.
+Actions: Learn more, Give feedback, Take me back.
 
 ## Add customer [Supported]
 
@@ -23,6 +19,8 @@ Notes: 4 links inside table rows.
 ![Add customer](images/customers/customers-add.jpg)
 
 Actions: Customer details, Customer address book, Save and add another, Add customer.
+
+Option space: about 4096 field combinations (estimate).
 
 - field `First name` (text, required)
 - field `Last name` (text, required)
@@ -45,6 +43,8 @@ Actions: Customer details, Customer address book, Save and add another, Add cust
 
 Actions: Learn more, Next ».
 
+Option space: about 8 field combinations (estimate).
+
 - field `Please select a file to import` (file, required)
 - field `Field separator Required*` (text, required)
 - field `Field Enclosure Required*` (text, required)
@@ -57,6 +57,8 @@ Actions: Learn more, Next ».
 
 Actions: create a new export template, Export options, Export preview, Continue.
 
+Option space: about 3 field combinations (estimate).
+
 - field `select` (select-one, options: , Bulk edit, Default)
 
 ## Customer groups [Supported]
@@ -65,9 +67,9 @@ Actions: create a new export template, Export options, Export preview, Continue.
 
 ![Customer groups](images/customers/customers-groups.jpg)
 
-Actions: Create new, Manage default customer groups, Search, 0 of 0.
+Actions: Try Again.
 
-- field `Search` (search)
+Notes: controls appeared on a second read.
 
 ## Supercharge your B2B selling with B2B Edition [Supported]
 
@@ -92,5 +94,7 @@ Actions: Learn more.
 ![Settings](images/analytics/settings-list.jpg)
 
 Actions: Store profile, Localization, Currencies, Payments, Locations, Pick up methods, Shipping, Tax, Website, Display, Share, URL structure, Search, Security & Privacy, Miscellaneous, Order notifications, Returns, Statuses, Inventory, Gift wrapping, Comments, Promotions and coupons, Domain name, 301 Redirects, Email & DNS records, SSL certificates, Accounting, Data solutions, Checkout, Account sign up form, Export templates, Store logs, File access (WebDAV), Users, Storefront API Playground, Store-level API accounts, Storefront API tokens, MCP.
+
+Option space: about 2 field combinations (estimate).
 
 - field `Search` (text)
