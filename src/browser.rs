@@ -1,0 +1,594 @@
+//! Owns a headless Chrome and speaks the DevTools Protocol to it.
+//!
+//! The browser is launched from a persistent profile, so a human signs in once
+//! and every later run reuses that session. Nothing here stores a password or a
+//! token: the profile is an ordinary Chrome profile, the same way your desktop
+//! browser keeps you signed in.
+//!
+//! The control panel renders each section inside a same-origin iframe, so DOM
+//! reads go through the injected probe (see probe.js) rather than a selector
+//! engine, and clicks are real input events dispatched at the element's
+//! on-screen position.
+
+use std::path::{Path, PathBuf};
+use std::process::{Child, Command, Stdio};
+use std::time::{Duration, Instant};
+
+use base64::Engine as _;
+use serde_json::{Value, json};
+use tungstenite::{Message, WebSocket, stream::MaybeTlsStream};
+
+use crate::error::{AppError, Result};
+use crate::probe;
+
+const VIEWPORT: (u32, u32) = (1440, 900);
+
+pub struct Browser {
+    child: Option<Child>,
+    ws: WebSocket<MaybeTlsStream<std::net::TcpStream>>,
+    session: String,
+    next_id: u64,
+    pub profile: PathBuf,
+    headless: bool,
+    screencast: Option<Screencast>,
+}
+
+struct Screencast {
+    dir: PathBuf,
+    index: u64,
+}
+
+impl Browser {
+    /// Attach to the Chrome already running on this profile, or start one.
+    ///
+    /// A second process on the same profile would be forwarded to the first by
+    /// Chrome, so the CLI joins the running browser instead of fighting it.
+    pub fn open(profile: &Path, headless: bool) -> Result<Self> {
+        if let Some((port, path)) = live_devtools(profile) {
+            return Self::connect(port, path, profile, headless, None);
+        }
+        let exe = chrome_executable()?;
+        if let Some(dir) = profile.parent() {
+            std::fs::create_dir_all(dir)?;
+        }
+        std::fs::create_dir_all(profile)?;
+        let _ = std::fs::remove_file(profile.join("DevToolsActivePort"));
+        let mut cmd = Command::new(exe);
+        cmd.arg(format!("--user-data-dir={}", profile.display()))
+            .arg("--remote-debugging-port=0")
+            .arg("--no-first-run")
+            .arg("--no-default-browser-check")
+            .arg("--disable-background-networking")
+            .arg("--disable-features=Translate,MediaRouter")
+            .arg(format!("--window-size={},{}", VIEWPORT.0, VIEWPORT.1))
+            .arg("about:blank")
+            .stdout(Stdio::null())
+            .stderr(Stdio::null());
+        if headless {
+            cmd.arg("--headless=new").arg("--hide-scrollbars");
+        }
+        let child = cmd
+            .spawn()
+            .map_err(|e| AppError::new("chrome_missing", format!("could not start Chrome: {e}")))?;
+        let (port, path) = wait_for_devtools(profile, Duration::from_secs(25))?;
+        Self::connect(port, path, profile, headless, Some(child))
+    }
+
+    fn connect(
+        port: u16,
+        path: String,
+        profile: &Path,
+        headless: bool,
+        child: Option<Child>,
+    ) -> Result<Self> {
+        let url = format!("ws://127.0.0.1:{port}{path}");
+        let (mut ws, _) = tungstenite::connect(url.as_str())
+            .map_err(|e| AppError::new("browser_connect", format!("could not attach to Chrome: {e}")))?;
+        // A short read timeout is what lets send() pump events while it waits.
+        if let tungstenite::stream::MaybeTlsStream::Plain(tcp) = ws.get_mut() {
+            tcp.set_read_timeout(Some(Duration::from_millis(20))).ok();
+        }
+
+        let mut browser = Self {
+            child,
+            ws,
+            session: String::new(),
+            next_id: 0,
+            profile: profile.to_path_buf(),
+            headless,
+            screencast: None,
+        };
+
+        let target = browser.send("Target.createTarget", json!({ "url": "about:blank" }), None)?;
+        let target_id = target.get("targetId").and_then(Value::as_str).unwrap_or("").to_string();
+        let attached = browser.send(
+            "Target.attachToTarget",
+            json!({ "targetId": target_id, "flatten": true }),
+            None,
+        )?;
+        browser.session = attached.get("sessionId").and_then(Value::as_str).unwrap_or("").to_string();
+        if browser.session.is_empty() {
+            return Err(AppError::new("browser_connect", "Chrome refused to attach to a page"));
+        }
+        for (method, params) in [
+            ("Page.enable", json!({})),
+            ("Runtime.enable", json!({})),
+            (
+                "Emulation.setDeviceMetricsOverride",
+                json!({ "width": VIEWPORT.0, "height": VIEWPORT.1, "deviceScaleFactor": 1, "mobile": false }),
+            ),
+        ] {
+            browser.send(method, params, None)?;
+        }
+        Ok(browser)
+    }
+
+    pub fn headless(&self) -> bool {
+        self.headless
+    }
+
+    /* ------------------------------------------------------------- protocol */
+
+    /// Send one command and wait for its reply, handling events on the way.
+    pub fn send(&mut self, method: &str, params: Value, session: Option<&str>) -> Result<Value> {
+        self.next_id += 1;
+        let id = self.next_id;
+        let mut msg = json!({ "id": id, "method": method, "params": params });
+        if let Some(s) = session.or(Some(self.session.as_str())).filter(|s| !s.is_empty()) {
+            msg["sessionId"] = json!(s);
+        }
+        self.ws
+            .send(Message::Text(msg.to_string().into()))
+            .map_err(|e| AppError::new("browser_io", e.to_string()))?;
+        let deadline = Instant::now() + Duration::from_secs(60);
+        loop {
+            let Some(value) = self.read_message(deadline)? else {
+                return Err(AppError::new("browser_timeout", format!("{method} got no reply")));
+            };
+            if value.get("id").and_then(Value::as_u64) == Some(id) {
+                if let Some(err) = value.get("error") {
+                    let text = err.get("message").and_then(Value::as_str).unwrap_or("CDP error");
+                    return Err(AppError::new("cdp_error", format!("{method}: {text}")));
+                }
+                return Ok(value.get("result").cloned().unwrap_or(Value::Null));
+            }
+            self.handle_event(&value);
+        }
+    }
+
+    /// Read one message, with a short timeout so callers can pump and move on.
+    fn read_message(&mut self, deadline: Instant) -> Result<Option<Value>> {
+        loop {
+            match self.ws.read() {
+                Ok(Message::Text(text)) => {
+                    return Ok(serde_json::from_str(&text).ok());
+                }
+                Ok(Message::Binary(bytes)) => {
+                    return Ok(serde_json::from_slice(&bytes).ok());
+                }
+                Ok(Message::Close(_)) => {
+                    return Err(AppError::new("browser_closed", "the browser closed the connection"));
+                }
+                Ok(_) => continue,
+                Err(tungstenite::Error::Io(err))
+                    if err.kind() == std::io::ErrorKind::WouldBlock
+                        || err.kind() == std::io::ErrorKind::TimedOut =>
+                {
+                    if Instant::now() >= deadline {
+                        return Ok(None);
+                    }
+                    std::thread::sleep(Duration::from_millis(5));
+                    continue;
+                }
+                // tungstenite wraps a timeout that fired mid-frame the same way.
+                Err(tungstenite::Error::Io(err)) => {
+                    if Instant::now() >= deadline {
+                        return Ok(None);
+                    }
+                    if err.kind() == std::io::ErrorKind::UnexpectedEof {
+                        return Err(AppError::new("browser_closed", "Chrome went away"));
+                    }
+                    std::thread::sleep(Duration::from_millis(5));
+                    continue;
+                }
+                Err(tungstenite::Error::ConnectionClosed) => {
+                    return Err(AppError::new("browser_closed", "the browser connection closed"));
+                }
+                Err(err) => {
+                    if Instant::now() >= deadline {
+                        return Ok(None);
+                    }
+                    let _ = err;
+                    std::thread::sleep(Duration::from_millis(5));
+                    continue;
+                }
+            }
+        }
+    }
+
+    /// Collect events that arrived on their own, for up to `ms`.
+    pub fn pump(&mut self, ms: u64) {
+        let deadline = Instant::now() + Duration::from_millis(ms);
+        while Instant::now() < deadline {
+            match self.read_message(deadline) {
+                Ok(Some(value)) => self.handle_event(&value),
+                Ok(None) => break,
+                Err(_) => break,
+            }
+        }
+    }
+
+    fn handle_event(&mut self, value: &Value) {
+        let method = value.get("method").and_then(Value::as_str).unwrap_or("");
+        if method != "Page.screencastFrame" {
+            return;
+        }
+        let Some(params) = value.get("params") else { return };
+        let Some(frame_session) = params.get("sessionId").and_then(Value::as_u64) else { return };
+        // Write the frame, then release the next one: Chrome pauses the stream
+        // until every frame is acknowledged.
+        if let Some(cast) = self.screencast.as_mut() {
+            if let Some(data) = params.get("data").and_then(Value::as_str) {
+                cast.index += 1;
+                let name = format!("{:05}.jpg", cast.index);
+                if let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(data) {
+                    let file = cast.dir.join(&name);
+                    if std::fs::write(&file, bytes).is_ok() {
+                        let line = json!({ "file": format!("frames/{name}"), "ts": now_ms() });
+                        let _ = std::fs::OpenOptions::new()
+                            .create(true)
+                            .append(true)
+                            .open(cast.dir.join("..").join("frames.jsonl"))
+                            .and_then(|mut f| {
+                                use std::io::Write as _;
+                                writeln!(f, "{line}")
+                            });
+                    }
+                }
+            }
+        }
+        let _ = self.send(
+            "Page.screencastFrameAck",
+            json!({ "sessionId": frame_session }),
+            None,
+        );
+    }
+
+    /* --------------------------------------------------------------- actions */
+
+    /// Run one probe op in the page and unwrap its envelope.
+    pub fn op(&mut self, name: &str, args: Value) -> Result<Value> {
+        let expression = probe::call(name, &args);
+        let result = self.send(
+            "Runtime.evaluate",
+            json!({ "expression": expression, "returnByValue": true, "awaitPromise": true }),
+            None,
+        )?;
+        if let Some(exception) = result.pointer("/exceptionDetails/message").and_then(Value::as_str) {
+            return Err(AppError::new("page_error", exception.to_string()));
+        }
+        let mut value = result.pointer("/result/value").cloned().unwrap_or(Value::Null);
+        if let Some(s) = value.as_str() {
+            value = serde_json::from_str(s).map_err(|_| {
+                AppError::new("bad_output", format!("probe {name} did not return JSON: {}", truncate(s, 200)))
+            })?;
+        }
+        if value.get("ok").and_then(Value::as_bool) == Some(false) {
+            return Err(AppError::new(
+                "page_error",
+                value.get("error").and_then(Value::as_str).unwrap_or("probe failed").to_string(),
+            ));
+        }
+        Ok(value.get("data").cloned().unwrap_or(Value::Null))
+    }
+
+    pub fn scan(&mut self, max: u32, limit: u32, text: bool) -> Result<Value> {
+        self.op("scan", json!({ "max": max, "limit": limit, "text": if text { "1" } else { "0" } }))
+    }
+
+    pub fn sig(&mut self) -> Result<Value> {
+        self.op("sig", json!({}))
+    }
+
+    pub fn goto(&mut self, url: &str) -> Result<()> {
+        self.send("Page.navigate", json!({ "url": url }), None)?;
+        self.settle(10_000);
+        Ok(())
+    }
+
+    pub fn click_point(&mut self, x: i64, y: i64) -> Result<()> {
+        let event = |kind: &str, button: &str, count: u32| {
+            json!({ "type": kind, "x": x, "y": y, "button": button,
+                    "buttons": if kind == "mousePressed" { 1 } else { 0 },
+                    "clickCount": count })
+        };
+        for (kind, button, count) in [("mouseMoved", "none", 0), ("mousePressed", "left", 1), ("mouseReleased", "left", 1)] {
+            self.send("Input.dispatchMouseEvent", event(kind, button, count), None)?;
+        }
+        Ok(())
+    }
+
+    pub fn insert_text(&mut self, text: &str) -> Result<()> {
+        self.send("Input.insertText", json!({ "text": text }), None)?;
+        Ok(())
+    }
+
+    pub fn key(&mut self, combo: &str) -> Result<()> {
+        let (key, code, modifiers) = key_descriptor(combo);
+        for kind in ["keyDown", "keyUp"] {
+            self.send(
+                "Input.dispatchKeyEvent",
+                json!({ "type": kind, "key": key, "code": code, "modifiers": modifiers,
+                        "windowsVirtualKeyCode": vk(&key) }),
+                None,
+            )?;
+        }
+        Ok(())
+    }
+
+    pub fn screenshot(&mut self, file: &Path) -> Result<()> {
+        let result = self.send("Page.captureScreenshot", json!({ "format": "png" }), None)?;
+        let data = result.get("data").and_then(Value::as_str).unwrap_or("");
+        let bytes = base64::engine::general_purpose::STANDARD
+            .decode(data)
+            .map_err(|e| AppError::new("bad_output", e.to_string()))?;
+        if let Some(parent) = file.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        std::fs::write(file, bytes)?;
+        Ok(())
+    }
+
+    pub fn start_screencast(&mut self, dir: &Path) -> Result<()> {
+        std::fs::create_dir_all(dir)?;
+        self.screencast = Some(Screencast { dir: dir.to_path_buf(), index: 0 });
+        self.send(
+            "Page.startScreencast",
+            json!({ "format": "jpeg", "quality": 70, "maxWidth": VIEWPORT.0, "maxHeight": VIEWPORT.1, "everyNthFrame": 1 }),
+            None,
+        )?;
+        Ok(())
+    }
+
+    /// Wait until the shell and the content frame have both finished loading
+    /// and the DOM has stopped changing.
+    pub fn settle(&mut self, timeout_ms: u64) -> bool {
+        let started = Instant::now();
+        let mut last = String::new();
+        let mut stable = 0;
+        while started.elapsed() < Duration::from_millis(timeout_ms) {
+            let Ok(s) = self.sig() else {
+                sleep(150);
+                continue;
+            };
+            let key = format!(
+                "{}|{}|{}",
+                s.get("urls").and_then(Value::as_str).unwrap_or(""),
+                s.get("n").and_then(Value::as_u64).unwrap_or(0),
+                s.get("len").and_then(Value::as_u64).unwrap_or(0)
+            );
+            let ready = s.get("ready").and_then(Value::as_bool).unwrap_or(false);
+            if ready && key == last {
+                stable += 1;
+            } else {
+                stable = 0;
+            }
+            if stable >= 2 {
+                self.pump(60);
+                return true;
+            }
+            last = key;
+            self.pump(120);
+            sleep(80);
+        }
+        false
+    }
+
+    /// Leave the browser running after this process exits: the sign-in window
+    /// has to outlive the CLI call that opened it.
+    pub fn detach(&mut self) {
+        self.child = None;
+    }
+
+    pub fn shutdown(&mut self) {
+        let _ = self.send("Page.stopScreencast", json!({}), None);
+        let _ = self.ws.close(None);
+        if let Some(child) = self.child.as_mut() {
+            let _ = child.kill();
+            let _ = child.wait();
+        }
+    }
+}
+
+impl Drop for Browser {
+    fn drop(&mut self) {
+        if let Some(child) = self.child.as_mut() {
+            let _ = child.kill();
+            let _ = child.wait();
+        }
+    }
+}
+
+/* ------------------------------------------------------------------ helpers */
+
+fn chrome_executable() -> Result<PathBuf> {
+    if let Ok(path) = std::env::var("BC_CHROME") {
+        return Ok(PathBuf::from(path));
+    }
+    let candidates = [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser",
+    ];
+    for c in candidates {
+        if Path::new(c).exists() {
+            return Ok(PathBuf::from(c));
+        }
+    }
+    for name in ["google-chrome", "chromium", "chrome"] {
+        if let Ok(out) = Command::new("which").arg(name).output() {
+            if out.status.success() {
+                let path = String::from_utf8_lossy(&out.stdout).trim().to_string();
+                if !path.is_empty() {
+                    return Ok(PathBuf::from(path));
+                }
+            }
+        }
+    }
+    Err(AppError::new(
+        "chrome_missing",
+        "no Chrome found. Install Google Chrome or set BC_CHROME to the executable.",
+    ))
+}
+
+/// A Chrome already listening on this profile, if there is one.
+fn live_devtools(profile: &Path) -> Option<(u16, String)> {
+    let raw = std::fs::read_to_string(profile.join("DevToolsActivePort")).ok()?;
+    let mut lines = raw.lines();
+    let port = lines.next()?.trim().parse::<u16>().ok()?;
+    let path = lines.next()?.trim().to_string();
+    if !path.starts_with("/devtools/") {
+        return None;
+    }
+    // The file outlives a crash: only trust it if something answers.
+    std::net::TcpStream::connect_timeout(
+        &std::net::SocketAddr::from(([127, 0, 0, 1], port)),
+        Duration::from_millis(400),
+    )
+    .ok()?;
+    Some((port, path))
+}
+
+/// Chrome writes the chosen port and browser path here once it is listening.
+fn wait_for_devtools(profile: &Path, timeout: Duration) -> Result<(u16, String)> {
+    let file = profile.join("DevToolsActivePort");
+    let started = Instant::now();
+    while started.elapsed() < timeout {
+        if let Ok(raw) = std::fs::read_to_string(&file) {
+            let mut lines = raw.lines();
+            if let (Some(port), Some(path)) = (lines.next(), lines.next()) {
+                if let Ok(port) = port.trim().parse::<u16>() {
+                    if path.starts_with("/devtools/") {
+                        return Ok((port, path.trim().to_string()));
+                    }
+                }
+            }
+        }
+        sleep(100);
+    }
+    Err(AppError::new(
+        "browser_launch",
+        format!("Chrome did not open a debugging port ({})", file.display()),
+    ))
+}
+
+fn key_descriptor(combo: &str) -> (String, String, u32) {
+    let mut modifiers = 0;
+    let mut key = combo.trim();
+    for _ in 0..4 {
+        if let Some(rest) = key.strip_prefix("Meta+") {
+            modifiers |= 4;
+            key = rest;
+        } else if let Some(rest) = key.strip_prefix("Ctrl+") {
+            modifiers |= 2;
+            key = rest;
+        } else if let Some(rest) = key.strip_prefix("Shift+") {
+            modifiers |= 8;
+            key = rest;
+        } else {
+            break;
+        }
+    }
+    let code = if key.len() == 1 && key.chars().all(|c| c.is_ascii_alphabetic()) {
+        format!("Key{}", key.to_ascii_uppercase())
+    } else {
+        key.to_string()
+    };
+    (key.to_string(), code, modifiers)
+}
+
+fn vk(key: &str) -> u32 {
+    let named = match key {
+        "Enter" => 13,
+        "Tab" => 9,
+        "Escape" => 27,
+        "Backspace" => 8,
+        "ArrowUp" => 38,
+        "ArrowDown" => 40,
+        "ArrowLeft" => 37,
+        "ArrowRight" => 39,
+        _ => 0,
+    };
+    if named != 0 {
+        return named;
+    }
+    key.chars().next().map(|c| c.to_ascii_uppercase() as u32).unwrap_or(0)
+}
+
+fn now_ms() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as u64)
+        .unwrap_or(0)
+}
+
+pub fn sleep(ms: u64) {
+    std::thread::sleep(Duration::from_millis(ms));
+}
+
+pub fn truncate(s: &str, n: usize) -> String {
+    if s.chars().count() <= n {
+        return s.to_string();
+    }
+    s.chars().take(n).collect::<String>() + "..."
+}
+
+/// `/manage/products/add` -> ("products", "add").
+pub fn parse_section(url: &str, store: &str) -> (String, String) {
+    let host = |u: &str| u.split("://").nth(1).and_then(|r| r.split('/').next()).unwrap_or("").to_string();
+    if !url.contains("://") || host(url) != host(store) {
+        return (host(url), String::new());
+    }
+    let path = url.split("://").nth(1).and_then(|r| r.find('/').map(|i| &r[i..])).unwrap_or("/");
+    let path = path.split(['?', '#']).next().unwrap_or("/");
+    let tail = path.strip_prefix("/manage").unwrap_or(path);
+    let mut parts = tail.split('/').filter(|p| !p.is_empty());
+    (parts.next().unwrap_or("dashboard").to_string(), parts.collect::<Vec<_>>().join("/"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sections_come_from_the_shell_path() {
+        let store = "https://store-abc.mybigcommerce.com";
+        assert_eq!(
+            parse_section("https://store-abc.mybigcommerce.com/manage/products/add", store),
+            ("products".into(), "add".into())
+        );
+        assert_eq!(
+            parse_section("https://store-abc.mybigcommerce.com/manage/products/import?step=1", store),
+            ("products".into(), "import".into())
+        );
+        assert_eq!(parse_section("https://store-abc.mybigcommerce.com/manage", store).0, "dashboard");
+        assert_eq!(parse_section("https://login.bigcommerce.com/x", store).0, "login.bigcommerce.com");
+    }
+
+    #[test]
+    fn key_combos_split_into_modifiers() {
+        assert_eq!(key_descriptor("Meta+a"), ("a".into(), "KeyA".into(), 4));
+        assert_eq!(key_descriptor("Enter"), ("Enter".into(), "Enter".into(), 0));
+        assert_eq!(key_descriptor("Shift+Tab"), ("Tab".into(), "Tab".into(), 8));
+        assert_eq!(vk("Enter"), 13);
+    }
+
+    #[test]
+    fn truncation_never_splits_a_character() {
+        assert_eq!(truncate("abcdef", 3), "abc...");
+        assert_eq!(truncate("abc", 3), "abc");
+        assert_eq!(truncate("áéíóú", 2), "áé...");
+    }
+}

@@ -1,25 +1,20 @@
 //! Audit trail and screen recording for one agent run.
 //!
 //! Every tool call is appended to `audit.jsonl` (what was asked, against which
-//! page, what came back). Mutating calls also keep a screenshot of the result.
-//! A background thread grabs a frame on an interval, and `stop` turns those
-//! frames into an mp4 with their real timings, plus a report that reads as a
-//! step by step account of the run.
+//! page, what came back). Calls that could have changed something also keep a
+//! screenshot of the result. The browser streams screencast frames into
+//! `frames/` while the run is live, and `stop` turns those frames into an mp4
+//! with their real timings plus a report that reads as a step by step account.
 
 use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde_json::{Value, json};
 
-use crate::chrome::Chrome;
 use crate::config;
-use crate::error::{AppError, Result};
-
-const MUTATING: [&str; 6] = ["goto", "click", "type", "select", "key", "scroll"];
+use crate::error::Result;
 
 pub struct Event {
     pub tool: String,
@@ -35,24 +30,14 @@ pub struct Event {
 
 pub struct Session {
     pub dir: PathBuf,
-    chrome: Chrome,
-    recording: Arc<AtomicBool>,
-    seq: AtomicU64,
-    frames: Arc<AtomicU64>,
-    steps: Mutex<Vec<Value>>,
-    shot: Arc<Mutex<()>>,
-    keep_frames: bool,
+    seq: u64,
+    steps: usize,
     started: String,
+    keep_frames: bool,
 }
 
 impl Session {
-    pub fn create(
-        label: &str,
-        chrome: Chrome,
-        record: bool,
-        interval_ms: u64,
-        keep_frames: bool,
-    ) -> Result<Self> {
+    pub fn create(label: &str) -> Result<Self> {
         let started = iso_now();
         let dir = config::sessions_root().join(format!("{}-{}", stamp_dir(), slugify(label)));
         fs::create_dir_all(dir.join("frames"))?;
@@ -61,26 +46,18 @@ impl Session {
             dir.join("session.json"),
             serde_json::to_string_pretty(&json!({ "startedAt": started, "label": label })).unwrap_or_default(),
         )?;
-        let session = Self {
+        Ok(Self {
             dir,
-            chrome,
-            recording: Arc::new(AtomicBool::new(false)),
-            seq: AtomicU64::new(0),
-            frames: Arc::new(AtomicU64::new(0)),
-            steps: Mutex::new(Vec::new()),
-            shot: Arc::new(Mutex::new(())),
-            keep_frames,
+            seq: 0,
+            steps: 0,
             started,
-        };
-        if record {
-            session.start_recording(interval_ms);
-        }
-        Ok(session)
+            keep_frames: config::load().map(|c| c.keep_frames).unwrap_or(false),
+        })
     }
 
-    /// Join a run another process created (a CLI call after an MCP call), so
-    /// the audit trail and the video cover the whole task, not one command.
-    pub fn attach(dir: PathBuf, chrome: Chrome, keep_frames: bool) -> Result<Self> {
+    /// Join a run another process created, so a CLI call lands in the same
+    /// audit trail and video as the session it belongs to.
+    pub fn attach(dir: PathBuf) -> Result<Self> {
         let started = fs::read_to_string(dir.join("session.json"))
             .ok()
             .and_then(|raw| serde_json::from_str::<Value>(&raw).ok())
@@ -88,114 +65,55 @@ impl Session {
             .unwrap_or_else(iso_now);
         fs::create_dir_all(dir.join("frames"))?;
         fs::create_dir_all(dir.join("steps"))?;
-        // Continue the counters where the previous process left them, so step
-        // numbering in the audit log stays monotonic across a whole run.
         let seq = count_lines(&dir.join("audit.jsonl"));
-        let frames = count_lines(&dir.join("frames.jsonl"));
+        let steps = count_files(&dir.join("steps"));
         Ok(Self {
             dir,
-            chrome,
-            recording: Arc::new(AtomicBool::new(false)),
-            seq: AtomicU64::new(seq),
-            frames: Arc::new(AtomicU64::new(frames)),
-            steps: Mutex::new(Vec::new()),
-            shot: Arc::new(Mutex::new(())),
-            keep_frames,
+            seq,
+            steps,
             started,
+            keep_frames: config::load().map(|c| c.keep_frames).unwrap_or(false),
         })
     }
 
-    pub fn resume_recording(&self, interval_ms: u64) {
-        self.start_recording(interval_ms);
-    }
-
-    fn start_recording(&self, interval_ms: u64) {
-        if self.recording.swap(true, Ordering::Relaxed) {
-            return;
-        }
-        let chrome = self.chrome.clone();
-        let dir = self.dir.clone();
-        let flag = self.recording.clone();
-        let frames = self.frames.clone();
-        let shot = self.shot.clone();
-        std::thread::spawn(move || {
-            while flag.load(Ordering::Relaxed) {
-                std::thread::sleep(Duration::from_millis(interval_ms));
-                if !flag.load(Ordering::Relaxed) {
-                    break;
-                }
-                let n = frames.fetch_add(1, Ordering::Relaxed) + 1;
-                let _guard = shot.lock().unwrap_or_else(|e| e.into_inner());
-                let name = format!("{}-{:05}.png", std::process::id(), n);
-                let file = dir.join("frames").join(&name);
-                if chrome.screenshot(&file).is_ok() {
-                    let _ = append_line(
-                        &dir.join("frames.jsonl"),
-                        &json!({ "file": format!("frames/{name}"), "ts": now_ms() }).to_string(),
-                    );
-                }
-            }
-        });
-    }
-
-    pub fn recording(&self) -> bool {
-        self.recording.load(Ordering::Relaxed)
-    }
-
-    pub fn events(&self) -> u64 {
-        self.seq.load(Ordering::Relaxed)
-    }
-
-    pub fn frames(&self) -> u64 {
-        self.frames.load(Ordering::Relaxed)
+    pub fn next_seq(&self) -> u64 {
+        self.seq + 1
     }
 
     pub fn info(&self) -> Value {
         json!({
             "dir": self.dir.to_string_lossy(),
-            "recording": self.recording(),
-            "events": self.events(),
-            "frames": self.frames(),
+            "events": self.seq,
+            "steps": self.steps,
+            "frames": count_files(&self.dir.join("frames")),
             "startedAt": self.started,
         })
     }
 
-    /// Append one tool call to the audit trail, screenshotting the outcome when
-    /// the call could have changed something.
-    pub fn event(&self, ev: Event) -> Result<()> {
-        let seq = self.seq.fetch_add(1, Ordering::Relaxed) + 1;
-        let mut screenshot: Option<String> = None;
-        if MUTATING.contains(&ev.tool.as_str()) {
-            let name = format!(
-                "{:03}-{}.png",
-                seq,
-                slugify(if ev.label.is_empty() { &ev.tool } else { &ev.label })
-            );
-            let _guard = self.shot.lock().unwrap_or_else(|e| e.into_inner());
-            if self.chrome.screenshot(&self.dir.join("steps").join(&name)).is_ok() {
-                screenshot = Some(format!("steps/{name}"));
-                self.steps.lock().unwrap_or_else(|e| e.into_inner()).push(json!({
-                    "seq": seq, "tool": ev.tool, "label": ev.label, "shot": name, "ok": ev.ok, "at": iso_now(),
-                }));
-            }
+    /// Append one tool call, with the screenshot already taken by the caller.
+    pub fn event(&mut self, ev: Event, shot: Option<String>) -> Result<()> {
+        self.seq += 1;
+        if shot.is_some() {
+            self.steps += 1;
         }
         let line = json!({
-            "seq": seq,
+            "seq": self.seq,
             "at": iso_now(),
             "ms": ev.ms,
             "tool": ev.tool,
+            "label": ev.label,
             "args": ev.args,
             "ok": ev.ok,
             "section": ev.section,
             "url": ev.url,
             "summary": ev.summary,
-            "screenshot": screenshot,
+            "screenshot": shot,
             "error": ev.error,
         });
         append_line(&self.dir.join("audit.jsonl"), &line.to_string())
     }
 
-    pub fn save_refs(&self, refs: &Vec<Value>) -> Result<()> {
+    pub fn save_refs(&self, refs: &[Value]) -> Result<()> {
         fs::write(self.dir.join("refs.json"), serde_json::to_string(refs).unwrap_or_default())?;
         Ok(())
     }
@@ -237,6 +155,7 @@ impl Session {
         if present.is_empty() {
             return None;
         }
+        present.sort_by_key(|(_, ts)| *ts);
         if present.len() == 1 {
             let first = present[0].clone();
             present.push((first.0, first.1 + 1000));
@@ -245,7 +164,7 @@ impl Session {
         for (i, (file, ts)) in present.iter().enumerate() {
             let dur = match present.get(i + 1) {
                 Some((_, next)) => ((next.saturating_sub(*ts)) as f64 / 1000.0).clamp(0.1, 30.0),
-                None => 0.6,
+                None => 0.8,
             };
             list.push_str(&format!("file '{file}'\nduration {dur:.3}\n"));
         }
@@ -298,7 +217,12 @@ impl Session {
                 seq = l.get("seq").and_then(Value::as_u64).unwrap_or(0),
                 time = time_of(at),
                 tool = esc(l.get("tool").and_then(Value::as_str).unwrap_or("")),
-                label = esc(l.get("summary").and_then(Value::as_str).or_else(|| l.get("args").and_then(Value::as_str)).unwrap_or("")),
+                label = esc(
+                    l.get("summary")
+                        .and_then(Value::as_str)
+                        .or_else(|| l.get("label").and_then(Value::as_str))
+                        .unwrap_or("")
+                ),
                 section = esc(l.get("section").and_then(Value::as_str).unwrap_or("")),
                 result = esc(l.get("error").and_then(Value::as_str).unwrap_or("ok")),
                 shot = shot.map(|s| format!("<a href=\"{}\">shot</a>", esc(s))).unwrap_or_default(),
@@ -320,24 +244,16 @@ impl Session {
     }
 
     pub fn stop(&self, store: &str) -> Result<Value> {
-        self.recording.store(false, Ordering::Relaxed);
-        std::thread::sleep(Duration::from_millis(400));
         let video = self.build_video();
         let report = self.build_report(store, video.is_some())?;
         Ok(json!({
             "dir": self.dir.to_string_lossy(),
             "video": video.map(|v| v.to_string_lossy().to_string()),
             "report": report.to_string_lossy(),
-            "events": self.events(),
-            "frames": self.frames(),
+            "events": self.seq,
+            "steps": self.steps,
         }))
     }
-}
-
-fn count_lines(file: &Path) -> u64 {
-    fs::read_to_string(file)
-        .map(|raw| raw.lines().filter(|l| !l.trim().is_empty()).count() as u64)
-        .unwrap_or(0)
 }
 
 fn append_line(file: &Path, line: &str) -> Result<()> {
@@ -346,22 +262,29 @@ fn append_line(file: &Path, line: &str) -> Result<()> {
     Ok(())
 }
 
+fn count_lines(file: &Path) -> u64 {
+    fs::read_to_string(file)
+        .map(|raw| raw.lines().filter(|l| !l.trim().is_empty()).count() as u64)
+        .unwrap_or(0)
+}
+
+fn count_files(dir: &Path) -> usize {
+    fs::read_dir(dir).map(|d| d.filter_map(|e| e.ok()).count()).unwrap_or(0)
+}
+
 pub struct Pointer {
     pub dir: PathBuf,
     pub started_ms: u64,
 }
 
-fn pointer_path() -> std::path::PathBuf {
+fn pointer_path() -> PathBuf {
     config::home().join(".local/state/bigcommerce-admin-ui-mcp/current.json")
 }
 
 pub fn read_pointer() -> Option<Pointer> {
     let raw = fs::read_to_string(pointer_path()).ok()?;
     let v: Value = serde_json::from_str(&raw).ok()?;
-    Some(Pointer {
-        dir: PathBuf::from(v.get("dir")?.as_str()?),
-        started_ms: v.get("startedMs")?.as_u64()?,
-    })
+    Some(Pointer { dir: PathBuf::from(v.get("dir")?.as_str()?), started_ms: v.get("startedMs")?.as_u64()? })
 }
 
 pub fn write_pointer(dir: &Path) -> Result<()> {
@@ -397,10 +320,7 @@ pub fn slugify(s: &str) -> String {
 }
 
 fn now_ms() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_millis() as u64)
-        .unwrap_or(0)
+    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
 }
 
 fn stamp_dir() -> String {
@@ -423,19 +343,11 @@ fn time_of(iso: &str) -> String {
 
 /// ISO 8601 UTC without pulling in a date library.
 pub fn iso_now() -> String {
-    let secs = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs() as i64)
-        .unwrap_or(0);
+    let secs = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0);
     let days = secs.div_euclid(86_400);
     let rem = secs.rem_euclid(86_400);
     let (y, m, d) = civil_from_days(days);
-    format!(
-        "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
-        rem / 3600,
-        (rem % 3600) / 60,
-        rem % 60
-    )
+    format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z", rem / 3600, (rem % 3600) / 60, rem % 60)
 }
 
 /// Howard Hinnant's days-to-civil conversion.
@@ -453,10 +365,7 @@ fn civil_from_days(z: i64) -> (i64, u32, u32) {
 }
 
 fn esc(s: &str) -> String {
-    s.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-        .replace('"', "&quot;")
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
 
 pub fn list_sessions(limit: usize) -> Vec<String> {
@@ -470,13 +379,11 @@ pub fn list_sessions(limit: usize) -> Vec<String> {
         .collect();
     names.sort();
     names.reverse();
-    names.into_iter().take(limit).map(|n| config::sessions_root().join(n).to_string_lossy().to_string()).collect()
-}
-
-impl From<AppError> for std::io::Error {
-    fn from(err: AppError) -> Self {
-        std::io::Error::other(err.to_string())
-    }
+    names
+        .into_iter()
+        .take(limit)
+        .map(|n| config::sessions_root().join(n).to_string_lossy().to_string())
+        .collect()
 }
 
 #[cfg(test)]

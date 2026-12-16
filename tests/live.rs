@@ -1,8 +1,7 @@
-//! Live end-to-end test: drives the real control panel through Tabwing.
+//! Live end-to-end test: drives the real control panel in headless Chrome.
 //!
-//! Needs a signed-in Chrome with the Tabwing extension, so it only runs when
-//! BC_E2E=1 is set and a store is configured. It reads and navigates; it never
-//! saves, publishes or deletes anything.
+//! Needs a profile that is already signed in, so it only runs when BC_E2E=1 is
+//! set. It reads and navigates; it never saves, publishes or deletes anything.
 
 use std::process::Command;
 

@@ -1,12 +1,11 @@
 // The in-page half of the driver. This file is include_str!'d into the binary
-// and injected into the page through `chromectl eval`, so it must stay a plain
+// and injected into the page with Runtime.evaluate, so it must stay a plain
 // script: no modules, no imports, no persistent state.
 //
 // The control panel renders every section inside a same-origin iframe
-// (#content-iframe) and Tabwing's own snapshot only walks the top document, so
-// each call walks the frame tree, reads the DOM and returns plain JSON. Nothing
-// survives between calls: navigating inside the iframe, or a React re-render,
-// cannot leave us holding a stale element.
+// (#content-iframe), so each call walks the frame tree, reads the DOM and
+// returns plain JSON. Nothing survives between calls: navigating inside the
+// iframe, or a React re-render, cannot leave us holding a stale element.
 const __bc = (() => {
   const MAX_EL = 600;
   const INTER = 'a[href],button,input,select,textarea,summary,[role="button"],[role="link"],[role="tab"],[role="checkbox"],[role="radio"],[role="switch"],[role="menuitem"],[role="option"],[role="combobox"],[contenteditable="true"]';

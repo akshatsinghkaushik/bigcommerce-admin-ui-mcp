@@ -1,12 +1,12 @@
 # bigcommerce-admin-ui-mcp
 
-An MCP server that drives the BigCommerce control panel inside your own Chrome,
-through [Tabwing](https://github.com/ghostyshell/tabwing), with a step by step
-audit log and a screen recording of every run.
+An MCP server that drives the BigCommerce control panel in a headless Chrome it
+owns, with a step by step audit log and a screen recording of every run.
 
-Every action is a real click, a real keystroke and a real page load in a browser
-you are already signed in to. Nothing is scraped through an API, no token is
-stored, and no password is ever typed by the tool.
+Every action is a real click, a real keystroke and a real page load, in a
+browser signed in to your store. The tool never holds a password, a token or an
+API key: it drives the admin UI the way a staff member does, so it can only do
+what that account is allowed to do.
 
 ## Why it exists
 
@@ -17,14 +17,15 @@ allowed to do the other half.
 
 This server gives an agent the same surface a human has: read the screen, act on
 it, and leave evidence. It works the same way for a store owner, an
-administrator, a custom role with two permissions, or a vendor account, because
-it drives what that account can actually see.
+administrator or a custom role with two permissions, because it drives what that
+account can actually see.
 
 ## Requirements
 
-- Chrome, signed in to the store you want to drive.
-- Tabwing installed and connected (`chromectl status` says `extension: connected`).
+- Google Chrome (or Chromium) installed. macOS and Linux are both handled;
+  `BC_CHROME` overrides the executable path.
 - A BigCommerce store on `*.mybigcommerce.com`.
+- ffmpeg, for the run video.
 
 No BigCommerce API token, no `.env`, no OAuth app.
 
@@ -39,7 +40,7 @@ cargo build --release
 The binary is `target/release/bigcommerce-admin-ui-mcp`. It speaks MCP on stdio,
 so every harness wires it the same way.
 
-**Claude Code** (`~/.claude.json` or project `.mcp.json`):
+**Claude Code** (`~/.claude.json` or a project `.mcp.json`):
 
 ```json
 {
@@ -52,33 +53,49 @@ so every harness wires it the same way.
 ```
 
 **Cursor** (`~/.cursor/mcp.json`) and **OpenCode** (`opencode.json`) take the same
-`command` shape:
+command shape:
 
 ```json
 { "mcp": { "bigcommerce-admin": { "type": "local", "command": ["/path/to/bigcommerce-admin-ui-mcp"] } } }
 ```
 
-Then tell it which store to drive. Either on first use:
+## Set it up once
 
-```
-bc_config { "store": "https://store-abc.mybigcommerce.com" }
-```
-
-or up front:
+Point it at the store:
 
 ```bash
 bigcommerce-admin-ui-mcp config --store https://store-abc.mybigcommerce.com
-# or: export BC_STORE_URL=https://store-abc.mybigcommerce.com
 ```
 
-The server opens one Agent tab on the store, in the orange Tabwing group, and
-keeps using it.
+Then sign in. The server uses a persistent Chrome profile at
+`~/.local/share/bigcommerce-admin-ui-mcp/profile`, which has no session the
+first time. Ask the agent to run `bc_login` with `action: "open"`, or:
+
+```bash
+bigcommerce-admin-ui-mcp login open
+```
+
+A visible Chrome window opens at the store. Sign in by hand. Then:
+
+```bash
+bigcommerce-admin-ui-mcp login done    # or bc_login { "action": "done" }
+```
+
+It confirms the session and returns to headless. Every later run reuses the
+profile, so this happens once. `login status` reports whether the profile is
+signed in, and a store that signs itself out shows the login page instead of the
+control panel.
+
+Configuration lives in `~/.config/bigcommerce-admin-ui-mcp/config.json`:
+`storeUrl`, `profile`, `headless`, `keepFrames`. `BC_STORE_URL`, `BC_PROFILE`,
+`BC_HEADLESS=0`, `BC_CHROME` and `BC_RECORD=0` override it.
 
 ## What it can do
 
 | Tool | Use |
 | --- | --- |
-| `bc_status` | where am I, is the bridge up, is a run recording |
+| `bc_status` | where am I, browser, run |
+| `bc_login` | sign the profile in once, or check it |
 | `bc_open` / `bc_goto` | get to a control panel path |
 | `bc_page` | read the screen as numbered elements plus text |
 | `bc_click` | click by ref, CSS selector or visible label |
@@ -95,25 +112,25 @@ keeps using it.
 | `bc_access` | what a role can reach and change, and how it is enforced |
 | `bc_config` | set the store |
 
-The control panel renders every section inside a same-origin iframe, which
-Tabwing's own snapshot does not walk. This server resolves elements across the
-whole frame tree, then presses them at their on-screen position through the
-debugger, so the click is real input and the Tabwing overlay shows the cursor
-and the frame glow while it happens.
+The control panel renders every section inside a same-origin iframe, which no
+selector engine reaches from the top document. This server walks the whole frame
+tree, resolves a target by its child-index path, then dispatches real input at
+the element's on-screen position through the DevTools protocol. That is the same
+protocol Playwright uses underneath, without the extra runtime.
 
 ## Audit log and video
 
 A run starts on the first tool call. Each call appends a line to `audit.jsonl`
 (what was asked, against which section and URL, what came back, how long it
 took), and every call that could have changed something also stores a
-screenshot. A background recorder grabs a frame about once a second.
+screenshot. Chrome streams screencast frames while the run is live.
 
 ```
 ~/.local/share/bigcommerce-admin-ui-mcp/sessions/2026-12-16-101500-run/
   audit.jsonl        one line per tool call
   steps/             screenshot of each action that changed the page
-  frames/            recorder frames (deleted after the video is built)
-  video.mp4          the run, with each frame held for its real duration
+  frames/            screencast frames (deleted after the video is built)
+  video.mp4          the run, each frame held for its real duration
   report.html        the timeline, readable without the video
   refs.json          the last page scan, so a restarted agent keeps its refs
 ```
@@ -122,13 +139,12 @@ screenshot. A background recorder grabs a frame about once a second.
 Runs last up to six hours of idle time; a second process joins the current run
 instead of starting a new one, so a CLI call and an MCP session share one trail.
 
-Recording is on by default. `BC_RECORD=0` turns it off, `BC_RECORD_INTERVAL_MS`
-changes the frame interval, `BC_KEEP_FRAMES=1` keeps the frames.
+`BC_RECORD=0` turns recording off, `BC_KEEP_FRAMES=1` keeps the frames.
 
 ## Knowledge
 
-- `knowledge/navmap.json` is the control panel map `bc_nav` serves. It is
-  generated from the real side navigation:
+- `knowledge/navmap.json` is the control panel map `bc_nav` serves, generated
+  from the real side navigation:
 
   ```bash
   bigcommerce-admin-ui-mcp crawl   # signed in; expands each menu, writes the map
@@ -137,16 +153,17 @@ changes the frame interval, `BC_KEEP_FRAMES=1` keeps the frames.
 
 - `knowledge/access-control.md` is the role and permission reference `bc_access`
   serves. It is written from public documentation and from what the UI shows for
-  a given account, not from internal source.
+  a given account.
 
 ## Safety
 
-- The tool cannot sign in, and never reads or types credentials.
+- The tool cannot sign in. The human signs in once, in a window it opens.
 - Reads and navigations are free. Anything that publishes, deletes, charges or
   emails is the caller's decision; the server's instructions tell the agent to
   confirm with the human first.
 - Every call is audited, including the ones that failed.
-- It drives one tab it opened itself, inside the Agent group, and closes nothing.
+- The browser runs on its own profile with its own window, and closes when the
+  server exits.
 
 ## Limits
 
@@ -154,21 +171,20 @@ changes the frame interval, `BC_KEEP_FRAMES=1` keeps the frames.
   surfaces are out of scope for now.
 - Cross-origin iframes are not reached. Storefront preview and embedded app
   frames live on other origins.
-- The map covers the side navigation. Pages reachable only from inside another
-  page are not in it.
-- Screenshots and frames come from the tab, so a tab that is closed mid run ends
-  the recording.
+- The map covers the side navigation, plus one level down for sections that hide
+  their pages behind a single landing page.
+- A run video is the tab's screencast, so a run with no page activity has a
+  near empty video.
 
 ## Development
 
 ```bash
-cargo test                                  # unit tests
-BC_E2E=1 cargo test --test live             # drives the real store, read-only
+cargo test                       # unit tests
+BC_E2E=1 cargo test --test live  # drives the real store through the CLI, read-only
 cargo clippy --all-targets
 ```
 
-The live test needs the same signed-in Chrome the server uses. It navigates and
-reads; it never saves.
+The live test needs a signed-in profile. It navigates and reads; it never saves.
 
 ## Disclaimer
 
@@ -192,4 +208,4 @@ every change an agent makes can be reviewed afterwards.
 
 ## License
 
-MIT.
+GNU General Public License v3.0 or later. See `LICENSE`.

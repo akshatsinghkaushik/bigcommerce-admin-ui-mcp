@@ -1,4 +1,4 @@
-//! Composes the expression `chromectl eval` runs: inject the in-page library,
+//! Composes the expression evaluated in the page: inject the in-page library,
 //! which is include_str!'d from probe.js, then call one op on it.
 
 use serde_json::Value;
@@ -26,7 +26,7 @@ mod tests {
     fn call_wraps_the_op_and_survives_a_throw() {
         let expr = call("scan", &json!({ "max": 5 }));
         assert!(expr.contains("__bc.scan({\"max\":5})"), "{expr}");
-        assert!(expr.contains("catch (e)"), "a throw must come back as JSON, not as a chromectl failure");
+        assert!(expr.contains("catch (e)"), "a throw must come back as JSON, not as a transport failure");
         assert!(expr.contains("ok: false"));
     }
 

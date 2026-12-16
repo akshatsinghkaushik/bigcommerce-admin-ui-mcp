@@ -18,10 +18,6 @@ impl AppError {
             message: message.into(),
         }
     }
-
-    pub fn other(message: impl Into<String>) -> Self {
-        Self::new("error", message)
-    }
 }
 
 impl fmt::Display for AppError {

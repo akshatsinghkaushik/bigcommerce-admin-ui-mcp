@@ -3,12 +3,11 @@
 //! readable afterwards ("it opened Products, clicked Add, filled four fields,
 //! saved").
 
-use std::cell::RefCell;
 use std::time::Instant;
 
 use serde_json::{Value, json};
 
-use crate::chrome::{Chrome, parse_section};
+use crate::browser::{Browser, parse_section};
 use crate::config::{self, Config};
 use crate::error::{AppError, Result};
 use crate::session::{self, Event, Session, list_sessions};
@@ -30,10 +29,10 @@ struct Last {
 
 pub struct AdminOps {
     cfg: Config,
-    chrome: Chrome,
-    session: RefCell<Option<Session>>,
-    refs: RefCell<Vec<RefItem>>,
-    last: RefCell<Last>,
+    browser: Option<Browser>,
+    session: Option<Session>,
+    refs: Vec<RefItem>,
+    last: Last,
 }
 
 impl AdminOps {
@@ -42,16 +41,12 @@ impl AdminOps {
             return Err(config::no_store_error());
         }
         Ok(Self {
-            chrome: Chrome::new(&cfg.store_url)?,
             cfg,
-            session: RefCell::new(None),
-            refs: RefCell::new(Vec::new()),
-            last: RefCell::new(Last::default()),
+            browser: None,
+            session: None,
+            refs: Vec::new(),
+            last: Last::default(),
         })
-    }
-
-    pub fn chrome_ref(&self) -> &Chrome {
-        &self.chrome
     }
 
     pub fn store(&self) -> &str {
@@ -64,69 +59,63 @@ impl AdminOps {
 
     /* ------------------------------------------------------------- plumbing */
 
-    fn ready(&self) -> Result<()> {
-        self.chrome.ensure_tab()?;
-        if self.session.borrow().is_none() {
-            // Join the run this task already has, if it is recent. A CLI call
-            // after an MCP call then lands in the same audit trail and video.
-            let age_limit_ms = self.cfg.session_max_age_ms;
-            let joined = session::read_pointer()
-                .filter(|p| p.dir.exists() && now_ms().saturating_sub(p.started_ms) < age_limit_ms)
-                .map(|p| {
-                    let s = Session::attach(p.dir, self.chrome.clone(), self.cfg.keep_frames)?;
-                    if self.cfg.record {
-                        s.resume_recording(self.cfg.interval_ms);
-                    }
-                    let refs = s.load_refs();
-                    Ok::<_, AppError>((s, refs))
-                })
-                .transpose()?;
-            let session = match joined {
-                Some((s, refs)) => {
-                    *self.refs.borrow_mut() = refs
-                        .into_iter()
-                        .filter_map(|r| {
-                            Some(RefItem {
-                                f: r.get("f")?.as_u64()?,
-                                p: r.get("p")?.clone(),
-                            })
-                        })
-                        .collect();
-                    s
-                }
-                None => {
-                    let label = std::env::var("BC_SESSION_LABEL").unwrap_or_else(|_| "run".to_string());
-                    let s = Session::create(
-                        &label,
-                        self.chrome.clone(),
-                        self.cfg.record,
-                        self.cfg.interval_ms,
-                        self.cfg.keep_frames,
-                    )?;
-                    session::write_pointer(&s.dir)?;
-                    s
-                }
-            };
-            *self.session.borrow_mut() = Some(session);
+    fn browser(&mut self) -> Result<&mut Browser> {
+        if self.browser.is_none() {
+            if self.cfg.store_url.is_empty() {
+                return Err(config::no_store_error());
+            }
+            let browser = Browser::open(&self.cfg.profile, self.cfg.headless)?;
+            self.browser = Some(browser);
         }
-        if self.last.borrow().url.is_empty() {
-            self.touch();
+        Ok(self.browser.as_mut().expect("browser just set"))
+    }
+
+    fn ready(&mut self) -> Result<()> {
+        if self.session.is_some() {
+            self.browser()?;
+            return Ok(());
         }
+        let mut browser = Browser::open(&self.cfg.profile, self.cfg.headless)?;
+        let session = match session::read_pointer().filter(|p| {
+            p.dir.exists() && now_ms().saturating_sub(p.started_ms) < self.cfg.session_max_age_ms
+        }) {
+            Some(pointer) => {
+                let s = Session::attach(pointer.dir)?;
+                self.refs = s
+                    .load_refs()
+                    .into_iter()
+                    .filter_map(|r| Some(RefItem { f: r.get("f")?.as_u64()?, p: r.get("p")?.clone() }))
+                    .collect();
+                s
+            }
+            None => {
+                let label = std::env::var("BC_SESSION_LABEL").unwrap_or_else(|_| "run".to_string());
+                let s = Session::create(&label)?;
+                session::write_pointer(&s.dir)?;
+                s
+            }
+        };
+        if !self.cfg.no_record {
+            browser.start_screencast(&session.dir.join("frames"))?;
+        }
+        self.browser = Some(browser);
+        self.session = Some(session);
+        self.touch();
         Ok(())
     }
 
     /// Refresh where we are, cheaply: one page eval, no element walk.
-    fn touch(&self) {
-        let Ok(sig) = self.chrome.sig() else { return };
+    fn touch(&mut self) {
+        let store = self.cfg.store_url.clone();
+        let Ok(sig) = self.browser().and_then(|b| b.sig()) else { return };
         let urls = sig.get("urls").and_then(Value::as_str).unwrap_or("");
         let url = urls.split('|').next().unwrap_or("").to_string();
-        let (section, page) = parse_section(&url, &self.cfg.store_url);
-        *self.last.borrow_mut() = Last { url, section, page };
+        let (section, page) = parse_section(&url, &store);
+        self.last = Last { url, section, page };
     }
 
     fn where_am_i(&self) -> String {
-        let last = self.last.borrow();
-        [last.section.as_str(), last.page.as_str()]
+        [self.last.section.as_str(), self.last.page.as_str()]
             .iter()
             .filter(|s| !s.is_empty())
             .cloned()
@@ -134,115 +123,172 @@ impl AdminOps {
             .join(" / ")
     }
 
-    fn record(&self, ev: Event) {
-        if let Some(session) = self.session.borrow().as_ref() {
-            let _ = session.event(ev);
-        }
+    fn shot(&mut self, label: &str) -> Option<String> {
+        let session = self.session.as_ref()?;
+        let name = format!("{:03}-{}.png", session.next_seq(), session::slugify(label));
+        let file = session.dir.join("steps").join(&name);
+        self.browser().ok()?.screenshot(&file).ok()?;
+        Some(format!("steps/{name}"))
     }
 
-    fn trace(&self, tool: &str, args: Value, label: String, f: impl FnOnce(&Self) -> Result<Value>) -> Result<Value> {
+    fn trace(
+        &mut self,
+        tool: &str,
+        args: Value,
+        label: String,
+        f: impl FnOnce(&mut Self) -> Result<Value>,
+    ) -> Result<Value> {
         self.ready()?;
         let started = Instant::now();
-        match f(self) {
-            Ok(mut out) => {
-                self.touch();
-                let summary = out
-                    .get("__summary")
-                    .and_then(Value::as_str)
-                    .map(str::to_string);
-                if let Some(obj) = out.as_object_mut() {
-                    obj.remove("__summary");
-                }
-                self.record(Event {
-                    tool: tool.to_string(),
-                    args,
-                    ok: true,
-                    ms: started.elapsed().as_millis() as u64,
-                    label,
-                    section: self.where_am_i(),
-                    url: self.last.borrow().url.clone(),
-                    summary,
-                    error: None,
-                });
-                Ok(out)
-            }
+        let outcome = f(self);
+        self.touch();
+        let mut out = match outcome {
+            Ok(v) => v,
             Err(err) => {
-                self.record(Event {
-                    tool: tool.to_string(),
-                    args,
-                    ok: false,
-                    ms: started.elapsed().as_millis() as u64,
-                    label,
-                    section: self.where_am_i(),
-                    url: self.last.borrow().url.clone(),
-                    summary: None,
-                    error: Some(err.to_string()),
-                });
-                Err(err)
+                let shot = if is_mutating(tool) { self.shot(&label) } else { None };
+                self.record(tool, args, label, started, false, None, Some(err.to_string()), shot);
+                return Err(err);
             }
-        }
+        };
+        let summary = out
+            .as_object_mut()
+            .and_then(|obj| obj.remove("__summary"))
+            .and_then(|v| v.as_str().map(str::to_string));
+        let shot = if is_mutating(tool) { self.shot(&label) } else { None };
+        self.record(tool, args, label, started, true, summary, None, shot);
+        Ok(out)
     }
 
-    /* ----------------------------------------------------------------- read */
+    #[allow(clippy::too_many_arguments)]
+    fn record(
+        &mut self,
+        tool: &str,
+        args: Value,
+        label: String,
+        started: Instant,
+        ok: bool,
+        summary: Option<String>,
+        error: Option<String>,
+        shot: Option<String>,
+    ) {
+        let section = self.where_am_i();
+        let url = self.last.url.clone();
+        let Some(session) = self.session.as_mut() else { return };
+        let _ = session.event(
+            Event {
+                tool: tool.to_string(),
+                args,
+                ok,
+                ms: started.elapsed().as_millis() as u64,
+                label,
+                section,
+                url,
+                summary,
+                error,
+            },
+            shot,
+        );
+    }
 
-    pub fn status(&self) -> Result<Value> {
+    /* ---------------------------------------------------------------- read */
+
+    pub fn status(&mut self) -> Result<Value> {
         self.trace("status", json!({}), "status".into(), |ops| {
-            let st = ops.chrome.status()?;
-            let scan = ops.chrome.scan(1, 0, false)?;
+            let scan = ops.browser()?.scan(1, 0, false)?;
             let url = scan.get("url").and_then(Value::as_str).unwrap_or("").to_string();
             let (section, page) = parse_section(&url, &ops.cfg.store_url);
-            *ops.last.borrow_mut() = Last {
-                url: url.clone(),
-                section: section.clone(),
-                page: page.clone(),
-            };
+            ops.last = Last { url: url.clone(), section: section.clone(), page: page.clone() };
+            let store = ops.cfg.store_url.clone();
+            let browser = ops.browser()?;
             Ok(json!({
-                "store": ops.store(),
-                "tabId": ops.chrome.tab(),
+                "store": store,
+                "profile": browser.profile.to_string_lossy(),
+                "headless": browser.headless(),
                 "url": url,
                 "section": section,
                 "page": page,
                 "title": scan.get("title").cloned().unwrap_or(Value::Null),
                 "frames": scan.get("frames").cloned().unwrap_or(Value::Null),
-                "bridge": {
-                    "connected": st.get("connected").cloned().unwrap_or(Value::Bool(false)),
-                    "autoAllow": st.get("autoAllow").cloned().unwrap_or(Value::Bool(false)),
-                    "pending": st.get("pendingOrigin").cloned().unwrap_or(Value::Null),
-                },
-                "session": ops.session.borrow().as_ref().map(Session::info),
+                "session": ops.session.as_ref().map(Session::info),
             }))
         })
     }
 
-    pub fn page(&self, mode: &str, max: u32, limit: u32) -> Result<Value> {
+    /// Is the persistent profile actually signed in to the store?
+    pub fn signed_in(&mut self, fresh_nav: bool) -> Result<bool> {
+        if fresh_nav {
+            let url = format!("{}/manage/dashboard", self.cfg.store_url);
+            self.browser()?.goto(&url)?;
+        }
+        let scan = self.browser()?.scan(1, 300, false)?;
+        let url = scan.get("url").and_then(Value::as_str).unwrap_or("").to_string();
+        if parse_section(&url, &self.cfg.store_url).0 != "dashboard" {
+            return Ok(false);
+        }
+        let frames = scan.get("frames").and_then(Value::as_array).cloned().unwrap_or_default();
+        let text = scan.get("text").and_then(Value::as_str).unwrap_or("");
+        Ok(frames.len() > 1 && text.len() > 40)
+    }
+
+    pub fn login(&mut self, action: &str) -> Result<Value> {
+        match action {
+            "open" => {
+                if let Some(mut b) = self.browser.take() {
+                    b.shutdown();
+                }
+                self.cfg.headless = false;
+                let url = format!("{}/manage/dashboard", self.cfg.store_url);
+                let browser = self.browser()?;
+                browser.goto(&url)?;
+                browser.detach();
+                Ok(json!({
+                    "window": "open",
+                    "profile": browser.profile.to_string_lossy(),
+                    "message": "Sign in to the store in the Chrome window that opened, then call bc_login with action \"done\".",
+                }))
+            }
+            "done" => {
+                let signed = self.signed_in(true)?;
+                if signed && !self.cfg.headless {
+                    if let Some(mut b) = self.browser.take() {
+                        b.shutdown();
+                    }
+                    self.cfg.headless = true;
+                    self.browser()?;
+                }
+                Ok(json!({ "signedIn": signed, "headless": self.cfg.headless }))
+            }
+            _ => {
+                let signed = self.signed_in(false).unwrap_or(false);
+                Ok(json!({
+                    "signedIn": signed,
+                    "headless": self.cfg.headless,
+                    "profile": self.cfg.profile.to_string_lossy(),
+                }))
+            }
+        }
+    }
+
+    pub fn page(&mut self, mode: &str, max: u32, limit: u32) -> Result<Value> {
         self.trace("page", json!({ "mode": mode }), "page".into(), |ops| {
-            let scan = ops.chrome.scan(max, if mode == "elements" { 0 } else { limit }, mode != "elements")?;
+            let scan = ops
+                .browser()?
+                .scan(max, if mode == "elements" { 0 } else { limit }, mode != "elements")?;
             let url = scan.get("url").and_then(Value::as_str).unwrap_or("").to_string();
             let (section, page) = parse_section(&url, &ops.cfg.store_url);
-            *ops.last.borrow_mut() = Last { url: url.clone(), section: section.clone(), page: page.clone() };
+            ops.last = Last { url, section: section.clone(), page: page.clone() };
             let elements = scan.get("elements").and_then(Value::as_array).cloned().unwrap_or_default();
-            {
-                let mut refs = ops.refs.borrow_mut();
-                refs.clear();
-                for e in &elements {
-                    refs.push(RefItem {
-                        f: e.get("f").and_then(Value::as_u64).unwrap_or(0),
-                        p: e.get("p").cloned().unwrap_or(Value::Null),
-                    });
-                }
-            }
-            if let Some(session) = ops.session.borrow().as_ref() {
-                let persisted: Vec<Value> = ops
-                    .refs
-                    .borrow()
-                    .iter()
-                    .map(|r| json!({ "f": r.f, "p": r.p }))
-                    .collect();
+            ops.refs = elements
+                .iter()
+                .filter_map(|e| Some(RefItem { f: e.get("f")?.as_u64()?, p: e.get("p")?.clone() }))
+                .collect();
+            if let Some(session) = ops.session.as_ref() {
+                let persisted: Vec<Value> = ops.refs.iter().map(|r| json!({ "f": r.f, "p": r.p })).collect();
                 let _ = session.save_refs(&persisted);
             }
             let count = elements.len();
             Ok(json!({
-                "url": url,
+                "url": scan.get("url").cloned().unwrap_or(Value::Null),
                 "title": scan.get("title").cloned().unwrap_or(Value::Null),
                 "section": section,
                 "page": page,
@@ -256,32 +302,32 @@ impl AdminOps {
         })
     }
 
-    pub fn read(&self, limit: u32) -> Result<Value> {
+    pub fn read(&mut self, limit: u32) -> Result<Value> {
         self.trace("read", json!({ "limit": limit }), "read".into(), |ops| {
-            let text = ops.chrome.op("text", json!({ "limit": limit }))?;
+            let text = ops.browser()?.op("text", json!({ "limit": limit }))?;
             let len = text.as_str().map(str::len).unwrap_or(0);
             Ok(json!({ "text": text, "__summary": format!("{len} chars of page text") }))
         })
     }
 
-    pub fn query(&self, selector: &str, limit: u32) -> Result<Value> {
+    pub fn query(&mut self, selector: &str, limit: u32) -> Result<Value> {
         self.trace("query", json!({ "selector": selector, "limit": limit }), format!("query {selector}"), |ops| {
-            let rows = ops.chrome.op("query", json!({ "selector": selector, "limit": limit }))?;
+            let rows = ops.browser()?.op("query", json!({ "selector": selector, "limit": limit }))?;
             let n = rows.as_array().map(|a| a.len()).unwrap_or(0);
             Ok(json!({ "rows": rows, "__summary": format!("{n} rows for {selector}") }))
         })
     }
 
-    pub fn find(&self, text: &str) -> Result<Value> {
+    pub fn find(&mut self, text: &str) -> Result<Value> {
         self.trace("find", json!({ "text": text }), format!("find {text}"), |ops| {
-            let hits = ops.chrome.op("find", json!({ "text": text }))?;
+            let hits = ops.browser()?.op("find", json!({ "text": text }))?;
             let n = hits.as_array().map(|a| a.len()).unwrap_or(0);
             Ok(json!({ "hits": hits, "__summary": format!("{n} matches for \"{text}\"") }))
         })
     }
 
     pub fn wait(
-        &self,
+        &mut self,
         selector: Option<&str>,
         text: Option<&str>,
         url: Option<&str>,
@@ -292,18 +338,19 @@ impl AdminOps {
         self.trace("wait", args, "wait".into(), |ops| {
             let started = Instant::now();
             while started.elapsed().as_millis() < timeout_ms as u128 {
+                let browser = ops.browser()?;
                 let hit = if let Some(sel) = selector {
-                    ops.chrome
+                    browser
                         .op("query", json!({ "selector": sel, "limit": 1 }))
                         .map(|r| r.as_array().map(|a| !a.is_empty()).unwrap_or(false))
                         .unwrap_or(false)
                 } else if let Some(t) = text {
-                    ops.chrome
+                    browser
                         .op("find", json!({ "text": t }))
                         .map(|r| r.as_array().map(|a| !a.is_empty()).unwrap_or(false))
                         .unwrap_or(false)
                 } else if let Some(u) = url {
-                    ops.chrome
+                    browser
                         .sig()
                         .map(|s| s.get("urls").and_then(Value::as_str).unwrap_or("").contains(u))
                         .unwrap_or(false)
@@ -311,71 +358,64 @@ impl AdminOps {
                     return Err(AppError::new("bad_request", "pass selector, text or url"));
                 };
                 if hit != gone {
-                    return Ok(json!({ "found": hit, "ms": started.elapsed().as_millis(), "__summary": if hit { "appeared" } else { "disappeared" } }));
+                    let summary = if hit { "appeared" } else { "disappeared" };
+                    return Ok(json!({ "found": hit, "ms": started.elapsed().as_millis(), "__summary": summary }));
                 }
-                crate::chrome::sleep(200);
+                crate::browser::sleep(200);
             }
             Ok(json!({ "found": false, "timedOut": true, "ms": started.elapsed().as_millis(), "__summary": "timed out" }))
         })
     }
 
-    /* ---------------------------------------------------------------- write */
+    /* --------------------------------------------------------------- write */
 
-    pub fn open(&self, path: Option<&str>) -> Result<Value> {
+    pub fn open(&mut self, path: Option<&str>) -> Result<Value> {
         self.trace("goto", json!({ "path": path }), "open control panel".into(), |ops| {
-            let (tab, opened) = ops.chrome.ensure_tab()?;
-            if let Some(p) = path {
-                ops.chrome.goto(&absolute_url(ops.store(), p))?;
-            }
+            let store = ops.cfg.store_url.clone();
+            let url = path.map(|p| absolute_url(&store, p)).unwrap_or_else(|| format!("{store}/manage/dashboard"));
+            ops.browser()?.goto(&url)?;
             ops.touch();
-            let last = ops.last.borrow();
             Ok(json!({
-                "tabId": tab,
-                "opened": opened,
-                "url": last.url,
-                "section": last.section,
-                "__summary": format!("tab {tab} at {}", last.section),
+                "url": ops.last.url,
+                "section": ops.last.section,
+                "__summary": format!("opened {}", ops.last.section),
             }))
         })
     }
 
-    pub fn goto(&self, path: &str) -> Result<Value> {
+    pub fn goto(&mut self, path: &str) -> Result<Value> {
         self.trace("goto", json!({ "path": path }), format!("go to {path}"), |ops| {
-            ops.chrome.goto(&absolute_url(ops.store(), path))?;
+            let target = absolute_url(&ops.cfg.store_url, path);
+            ops.browser()?.goto(&target)?;
             ops.touch();
-            let last = ops.last.borrow();
             Ok(json!({
-                "url": last.url,
-                "section": last.section,
-                "page": last.page,
-                "__summary": format!("went to {}{}", last.section, if last.page.is_empty() { String::new() } else { format!(" / {}", last.page) }),
+                "url": ops.last.url,
+                "section": ops.last.section,
+                "page": ops.last.page,
+                "__summary": format!("went to {}{}", ops.last.section, if ops.last.page.is_empty() { String::new() } else { format!(" / {}", ops.last.page) }),
             }))
         })
     }
 
     fn resolve_ref(&self, r: &Value) -> Result<Value> {
-        let idx = r.as_u64().ok_or_else(|| AppError::new("bad_request", "ref must be a number from a bc_page scan"))? as usize;
-        {
-            let refs = self.refs.borrow();
-            if let Some(hit) = refs.get(idx) {
-                return Ok(json!({ "f": hit.f, "p": hit.p }));
-            }
+        let idx = r
+            .as_u64()
+            .ok_or_else(|| AppError::new("bad_request", "ref must be a number from a bc_page scan"))? as usize;
+        if let Some(hit) = self.refs.get(idx) {
+            return Ok(json!({ "f": hit.f, "p": hit.p }));
         }
-        if let Some(session) = self.session.borrow().as_ref()
-            && let Some(hit) = session.load_refs().get(idx) {
-                return Ok(json!({ "f": hit.get("f"), "p": hit.get("p") }));
-            }
+        if let Some(hit) = self.session.as_ref().and_then(|s| s.load_refs().get(idx).cloned()) {
+            return Ok(json!({ "f": hit.get("f"), "p": hit.get("p") }));
+        }
         Err(AppError::new(
             "stale_ref",
-            format!(
-                "ref {idx} is not in the last page scan. Call bc_page again; refs expire when the page changes."
-            ),
+            format!("ref {idx} is not in the last page scan. Call bc_page again; refs expire when the page changes."),
         ))
     }
 
-    pub fn click(&self, ref_: Option<&Value>, selector: Option<&str>, text: Option<&str>) -> Result<Value> {
+    pub fn click(&mut self, ref_: Option<&Value>, selector: Option<&str>, text: Option<&str>) -> Result<Value> {
         let label = match (ref_, selector, text) {
-            (Some(r), _, _) => format!("click ref {}", r),
+            (Some(r), _, _) => format!("click ref {r}"),
             (_, Some(s), _) => format!("click {s}"),
             (_, _, Some(t)) => format!("click \"{t}\""),
             _ => "click".to_string(),
@@ -386,10 +426,13 @@ impl AdminOps {
                 Some(r) => ops.resolve_ref(r)?,
                 None => json!({ "selector": selector, "text": text }),
             };
-            let hit = if target.get("p").is_some() {
-                ops.chrome.op("locate", target)?
-            } else {
-                ops.chrome.op("seek", target)?
+            let hit = {
+                let browser = ops.browser()?;
+                if target.get("p").is_some() {
+                    browser.op("locate", target)?
+                } else {
+                    browser.op("seek", target)?
+                }
             };
             if hit.get("ok").and_then(Value::as_bool) != Some(true) {
                 return Err(AppError::new(
@@ -399,8 +442,9 @@ impl AdminOps {
             }
             let x = hit.get("x").and_then(Value::as_i64).unwrap_or(-1);
             let y = hit.get("y").and_then(Value::as_i64).unwrap_or(-1);
-            ops.chrome.click_point(x, y, bounds_of(&hit))?;
-            ops.chrome.settle(8000);
+            let browser = ops.browser()?;
+            browser.click_point(x, y)?;
+            browser.settle(8000);
             let name = hit.get("name").and_then(Value::as_str).unwrap_or("");
             let role = hit.get("role").and_then(Value::as_str).unwrap_or("element");
             Ok(json!({ "clicked": name, "role": role, "x": x, "y": y, "__summary": format!("clicked {role} \"{name}\"") }))
@@ -408,7 +452,7 @@ impl AdminOps {
     }
 
     pub fn type_into(
-        &self,
+        &mut self,
         ref_: Option<&Value>,
         selector: Option<&str>,
         text: Option<&str>,
@@ -427,7 +471,14 @@ impl AdminOps {
                 Some(r) => ops.resolve_ref(r)?,
                 None => json!({ "selector": selector, "text": text }),
             };
-            let mut hit = ops.chrome.op("seek", target.clone())?;
+            let hit = {
+                let browser = ops.browser()?;
+                if target.get("p").is_some() {
+                    browser.op("locate", target.clone())?
+                } else {
+                    browser.op("seek", target.clone())?
+                }
+            };
             if hit.get("ok").and_then(Value::as_bool) != Some(true) {
                 return Err(AppError::new(
                     "not_found",
@@ -436,28 +487,33 @@ impl AdminOps {
             }
             let x = hit.get("x").and_then(Value::as_i64).unwrap_or(-1);
             let y = hit.get("y").and_then(Value::as_i64).unwrap_or(-1);
-            ops.chrome.click_point(x, y, bounds_of(&hit))?;
-            // Replace, do not append: Meta+a does not reach a background tab,
-            // so empty the field through its native setter instead.
-            let _ = ops.chrome.op(
-                "clearField",
-                json!({ "f": hit.get("f"), "p": hit.get("p") }),
-            );
-            ops.chrome.insert_text(value)?;
-            if submit {
-                ops.chrome.key("Enter")?;
-            }
-            ops.chrome.settle(8000);
             let name = hit.get("name").and_then(Value::as_str).unwrap_or("").to_string();
+            {
+                let browser = ops.browser()?;
+                browser.click_point(x, y)?;
+                // Replace, do not append: empty the field through its native
+                // setter first, which a controlled input picks up.
+                let _ = browser.op("clearField", json!({ "f": hit.get("f"), "p": hit.get("p") }));
+                browser.insert_text(value)?;
+                if submit {
+                    browser.key("Enter")?;
+                }
+                browser.settle(8000);
+            }
             // Read the field back: a controlled input that ignored the
             // keystrokes must look different from one that took them.
-            let after = if target.get("p").is_some() {
-                ops.chrome.op("locate", target).unwrap_or(Value::Null)
-            } else {
-                ops.chrome.op("seek", target).unwrap_or(Value::Null)
+            let after = {
+                let browser = ops.browser()?;
+                if target.get("p").is_some() {
+                    browser.op("locate", target)
+                } else {
+                    browser.op("seek", target)
+                }
             };
-            hit = after;
-            let got = hit.get("value").and_then(Value::as_str).unwrap_or("").to_string();
+            let got = after
+                .ok()
+                .and_then(|v| v.get("value").and_then(Value::as_str).map(str::to_string))
+                .unwrap_or_default();
             Ok(json!({
                 "field": name,
                 "typed": value,
@@ -468,101 +524,91 @@ impl AdminOps {
         })
     }
 
-    pub fn select(&self, ref_: Option<&Value>, selector: Option<&str>, value: &str) -> Result<Value> {
-        let label = format!("select {value} in {}", ref_.map(|r| format!("ref {r}")).or_else(|| selector.map(str::to_string)).unwrap_or_else(|| "field".into()));
+    pub fn select(&mut self, ref_: Option<&Value>, selector: Option<&str>, value: &str) -> Result<Value> {
+        let label = format!(
+            "select {value} in {}",
+            ref_.map(|r| format!("ref {r}")).or_else(|| selector.map(str::to_string)).unwrap_or_else(|| "field".into())
+        );
         let args = json!({ "ref": ref_, "selector": selector, "value": value });
         self.trace("select", args, label, |ops| {
             let target = match ref_ {
                 Some(r) => ops.resolve_ref(r)?,
-                None => ops.chrome.op("seek", json!({ "selector": selector }))?,
+                None => ops.browser()?.op("seek", json!({ "selector": selector }))?,
             };
-            let set = ops.chrome.op(
+            let result = ops.browser()?.op(
                 "setValue",
                 json!({ "f": target.get("f"), "p": target.get("p"), "value": value }),
             )?;
-            ops.chrome.settle(8000);
-            Ok(json!({ "selected": value, "result": set, "__summary": format!("selected \"{value}\"") }))
+            ops.browser()?.settle(8000);
+            Ok(json!({ "selected": value, "result": result, "__summary": format!("selected \"{value}\"") }))
         })
     }
 
-    pub fn key(&self, combo: &str) -> Result<Value> {
+    pub fn key(&mut self, combo: &str) -> Result<Value> {
         self.trace("key", json!({ "combo": combo }), format!("press {combo}"), |ops| {
-            ops.chrome.key(combo)?;
-            ops.chrome.settle(8000);
+            ops.browser()?.key(combo)?;
+            ops.browser()?.settle(8000);
             Ok(json!({ "key": combo, "__summary": format!("pressed {combo}") }))
         })
     }
 
-    pub fn scroll(&self, direction: &str, amount: Option<i64>) -> Result<Value> {
+    pub fn scroll(&mut self, direction: &str, amount: Option<i64>) -> Result<Value> {
         self.trace("scroll", json!({ "direction": direction, "amount": amount }), format!("scroll {direction}"), |ops| {
-            let r = ops
-                .chrome
-                .op("scroll", json!({ "dir": direction, "amount": amount }))?;
+            let r = ops.browser()?.op("scroll", json!({ "dir": direction, "amount": amount }))?;
             let pct = r.get("pct").and_then(Value::as_i64).unwrap_or(0);
             Ok(json!({ "scroll": r, "__summary": format!("scrolled to {pct}%") }))
         })
     }
 
-    pub fn screenshot(&self, label: &str) -> Result<Value> {
+    pub fn screenshot(&mut self, label: &str) -> Result<Value> {
         self.trace("screenshot", json!({ "label": label }), format!("screenshot {label}"), |ops| {
-            let session = ops.session.borrow();
-            let dir = session.as_ref().map(|s| s.dir.clone()).unwrap_or_else(config::sessions_root);
-            let name = format!("{:03}-{}.png", session.as_ref().map(Session::events).unwrap_or(0) + 1, crate::session::slugify(label));
-            let file = dir.join("steps").join(name);
-            if let Some(parent) = file.parent() {
-                std::fs::create_dir_all(parent)?;
-            }
-            let path = ops.chrome.screenshot(&file)?;
-            Ok(json!({ "file": path, "__summary": format!("screenshot {label}") }))
+            let session = ops.session.as_ref().ok_or_else(|| AppError::new("no_session", "no run open"))?;
+            let name = format!("{:03}-{}.png", session.next_seq(), session::slugify(label));
+            let file = session.dir.join("steps").join(name);
+            ops.browser()?.screenshot(&file)?;
+            Ok(json!({ "file": file.to_string_lossy(), "__summary": format!("screenshot {label}") }))
         })
     }
 
     /* ------------------------------------------------------------- session */
 
-    pub fn control(&self, action: &str, label: Option<&str>) -> Result<Value> {
+    pub fn control(&mut self, action: &str, label: Option<&str>) -> Result<Value> {
         match action {
             "stop" => {
-                // A CLI `session stop` arrives in a fresh process: adopt the
-                // current run before finalising it.
-                if self.session.borrow().is_none()
-                    && let Some(p) = session::read_pointer()
-                        && p.dir.exists() {
-                            let s = Session::attach(p.dir, self.chrome.clone(), self.cfg.keep_frames)?;
-                            *self.session.borrow_mut() = Some(s);
-                        }
-                let session = self.session.borrow_mut().take();
-                session::clear_pointer();
-                match session {
-                    Some(s) => s.stop(self.store()),
-                    None => Ok(json!({ "stopped": false, "reason": "no active session" })),
+                if self.session.is_none() {
+                    if let Some(p) = session::read_pointer().filter(|p| p.dir.exists()) {
+                        self.session = Some(Session::attach(p.dir)?);
+                    }
                 }
+                session::clear_pointer();
+                let Some(session) = self.session.take() else {
+                    return Ok(json!({ "stopped": false, "reason": "no active session" }));
+                };
+                if let Some(browser) = self.browser.as_mut() {
+                    browser.pump(500);
+                }
+                session.stop(&self.cfg.store_url)
             }
             "start" => {
                 self.ready()?;
-                let s = self.session.borrow();
                 Ok(json!({
                     "started": true,
-                    "dir": s.as_ref().map(|x| x.dir.to_string_lossy().to_string()),
-                    "recording": s.as_ref().map(Session::recording),
+                    "dir": self.session.as_ref().map(|s| s.dir.to_string_lossy().to_string()),
                 }))
             }
-            "log" => {
-                let s = self.session.borrow();
-                Ok(json!({
-                    "dir": s.as_ref().map(|x| x.dir.to_string_lossy().to_string()),
-                    "lines": s.as_ref().map(|x| x.tail(50)).unwrap_or_default(),
-                }))
-            }
+            "log" => Ok(json!({
+                "dir": self.session.as_ref().map(|s| s.dir.to_string_lossy().to_string()),
+                "lines": self.session.as_ref().map(|s| s.tail(50)).unwrap_or_default(),
+            })),
             "list" => Ok(json!({ "sessions": list_sessions(10) })),
             _ => {
                 self.ready()?;
-                let s = self.session.borrow();
                 Ok(json!({
-                    "active": s.is_some(),
+                    "active": self.session.is_some(),
                     "label": label,
-                    "session": s.as_ref().map(Session::info),
-                    "recent": s.as_ref().map(|x| x.tail(5)).unwrap_or_default(),
-                    "last": ops_last(self),
+                    "session": self.session.as_ref().map(Session::info),
+                    "recent": self.session.as_ref().map(|s| s.tail(5)).unwrap_or_default(),
+                    "last": { "url": self.last.url, "section": self.last.section, "page": self.last.page },
                 }))
             }
         }
@@ -615,24 +661,36 @@ impl AdminOps {
     pub fn access(&self, role: Option<&str>) -> Value {
         match role {
             None | Some("") => json!({ "markdown": ACCESS }),
-            Some(r) => {
-                let low = ACCESS.to_lowercase();
-                match low.find(&r.to_lowercase()) {
-                    None => json!({ "markdown": ACCESS, "note": format!("no section headed \"{r}\"") }),
-                    Some(i) => {
-                        let start = ACCESS[..i].rfind("\n#").map(|s| s + 1).unwrap_or(0);
-                        let end = ACCESS[i..].find("\n## ").map(|e| i + e).unwrap_or(ACCESS.len());
-                        json!({ "markdown": &ACCESS[start..end] })
-                    }
+            Some(r) => match ACCESS.to_lowercase().find(&r.to_lowercase()) {
+                None => json!({ "markdown": ACCESS, "note": format!("no section headed \"{r}\"") }),
+                Some(i) => {
+                    let start = ACCESS[..i].rfind("\n#").map(|s| s + 1).unwrap_or(0);
+                    let end = ACCESS[i..].find("\n## ").map(|e| i + e).unwrap_or(ACCESS.len());
+                    json!({ "markdown": &ACCESS[start..end] })
                 }
-            }
+            },
         }
     }
 
-    pub fn save_store(&self, url: &str) -> Result<Value> {
-        config::save_store(url)?;
-        Ok(json!({ "storeUrl": url.trim_end_matches('/') }))
+    /// Raw position lookup and press, used by the map crawler: it drives dozens
+    /// of menu clicks that are not work worth auditing as steps.
+    pub fn locate(&mut self, f: u64, path: Value) -> Result<Value> {
+        self.browser()?.op("locate", json!({ "f": f, "p": path }))
     }
+
+    pub fn click_point(&mut self, x: i64, y: i64) -> Result<()> {
+        self.browser()?.click_point(x, y)
+    }
+
+    pub fn save_store(&mut self, url: &str) -> Result<Value> {
+        config::save_store(url)?;
+        self.cfg.store_url = url.trim_end_matches('/').to_string();
+        Ok(json!({ "storeUrl": self.cfg.store_url }))
+    }
+}
+
+fn is_mutating(tool: &str) -> bool {
+    matches!(tool, "goto" | "click" | "type" | "select" | "key" | "scroll")
 }
 
 fn now_ms() -> u64 {
@@ -640,24 +698,6 @@ fn now_ms() -> u64 {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis() as u64)
         .unwrap_or(0)
-}
-
-fn ops_last(ops: &AdminOps) -> Value {
-    let last = ops.last.borrow();
-    json!({ "url": last.url, "section": last.section, "page": last.page })
-}
-
-/// `box` from the probe is [left, top, width, height] in viewport pixels.
-fn bounds_of(hit: &Value) -> Option<[i64; 4]> {
-    let b = hit.get("box")?.as_array()?;
-    if b.len() != 4 {
-        return None;
-    }
-    let mut out = [0i64; 4];
-    for (i, v) in b.iter().enumerate() {
-        out[i] = v.as_i64()?;
-    }
-    Some(out)
 }
 
 pub fn absolute_url(store: &str, path: &str) -> String {
@@ -724,13 +764,15 @@ pub fn format_page(page: &Value, mode: &str) -> String {
             out.push_str("... truncated; raise max or use bc_query\n");
         }
     }
-    if mode != "elements"
-        && let Some(text) = page.get("text").and_then(Value::as_str)
-            && !text.is_empty() {
+    if mode != "elements" {
+        if let Some(text) = page.get("text").and_then(Value::as_str) {
+            if !text.is_empty() {
                 out.push_str("\n--- page text ---\n");
                 out.push_str(text);
                 out.push('\n');
             }
+        }
+    }
     out
 }
 
@@ -767,7 +809,7 @@ mod tests {
         });
         let out = format_page(&page, "full");
         assert!(out.contains("products / add"), "{out}");
-        assert!(out.contains("content-iframe") || out.contains("ToDo=viewProducts"), "{out}");
+        assert!(out.contains("ToDo=viewProducts"), "{out}");
         assert!(out.contains("0  textbox \"Product Name *\" [required]"), "{out}");
         assert!(out.contains("-> /manage/products/add"), "{out}");
         assert!(out.contains("Add product body"), "{out}");

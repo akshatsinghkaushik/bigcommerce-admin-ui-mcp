@@ -12,7 +12,7 @@ use crate::ops::{AdminOps, format_page};
 
 const PROTOCOL: &str = "2025-06-18";
 
-pub fn serve(ops: AdminOps) -> Result<()> {
+pub fn serve(mut ops: AdminOps) -> Result<()> {
     let stdin = io::stdin();
     let mut out = io::stdout();
     for line in stdin.lock().lines() {
@@ -24,14 +24,14 @@ pub fn serve(ops: AdminOps) -> Result<()> {
         let Ok(msg) = serde_json::from_str::<Value>(trimmed) else {
             continue;
         };
-        let Some(reply) = handle(&ops, &msg) else { continue };
+        let Some(reply) = handle(&mut ops, &msg) else { continue };
         let _ = writeln!(out, "{reply}");
         let _ = out.flush();
     }
     Ok(())
 }
 
-fn handle(ops: &AdminOps, msg: &Value) -> Option<Value> {
+fn handle(ops: &mut AdminOps, msg: &Value) -> Option<Value> {
     let method = msg.get("method").and_then(Value::as_str)?;
     let id = msg.get("id").cloned();
     let params = msg.get("params").cloned().unwrap_or(json!({}));
@@ -39,10 +39,7 @@ fn handle(ops: &AdminOps, msg: &Value) -> Option<Value> {
     let id = id?;
     let result = match method {
         "initialize" => {
-            let requested = params
-                .get("protocolVersion")
-                .and_then(Value::as_str)
-                .unwrap_or(PROTOCOL);
+            let requested = params.get("protocolVersion").and_then(Value::as_str).unwrap_or(PROTOCOL);
             Ok(json!({
                 "protocolVersion": requested,
                 "capabilities": {
@@ -84,10 +81,11 @@ fn handle(ops: &AdminOps, msg: &Value) -> Option<Value> {
     })
 }
 
-fn call(ops: &AdminOps, name: &str, a: &Value) -> Result<String> {
+fn call(ops: &mut AdminOps, name: &str, a: &Value) -> Result<String> {
     let text = |v: Value| Ok(pretty(&v));
     match name {
         "bc_status" => text(ops.status()?),
+        "bc_login" => text(ops.login(opt_str(a, "action").unwrap_or("status"))?),
         "bc_open" => text(ops.open(opt_str(a, "path"))?),
         "bc_goto" => text(ops.goto(need_str(a, "path")?)?),
         "bc_page" => {
@@ -136,8 +134,7 @@ fn call(ops: &AdminOps, name: &str, a: &Value) -> Result<String> {
         "bc_config" => {
             if let Some(store) = opt_str(a, "store") {
                 ops.save_store(store)?;
-                let cfg = crate::config::load()?;
-                return Ok(pretty(&cfg.to_json()));
+                return Ok(pretty(&crate::config::load()?.to_json()));
             }
             Ok(pretty(&ops.config().to_json()))
         }
@@ -163,7 +160,7 @@ fn opt_u64(a: &Value, key: &str) -> Option<u64> {
     a.get(key).and_then(Value::as_u64)
 }
 
-const INSTRUCTIONS: &str = "Drives the BigCommerce control panel in the user's own Chrome through Tabwing, as the signed-in user. Start with bc_status, then bc_page to read the screen as numbered elements, then act by ref. Refs expire whenever the page changes, so take a fresh bc_page after each action. Every call is written to an audit log and recorded to a video; bc_session stop finalises both and returns their paths. bc_nav lists control panel sections and routes, bc_access explains what each staff role may do. Confirm with the human before anything that changes production data: publishing, deleting, charging, emailing.";
+const INSTRUCTIONS: &str = "Drives the BigCommerce control panel in a headless Chrome owned by this server, using a persistent profile that is already signed in to the store. Start with bc_status, then bc_page to read the screen as numbered elements, then act by ref. Refs expire whenever the page changes, so take a fresh bc_page after each action. If the profile is not signed in, bc_login opens a visible window once so the human can sign in. Every call is written to an audit log and recorded to a video; bc_session stop finalises both and returns their paths. bc_nav lists control panel sections and routes, bc_access explains what each staff role may do. Confirm with the human before anything that changes production data: publishing, deleting, charging, emailing.";
 
 fn resources() -> Value {
     json!([
@@ -176,26 +173,48 @@ fn resources() -> Value {
     ])
 }
 
+fn read_resource(ops: &AdminOps, uri: &str) -> Result<Value> {
+    match uri {
+        "bc://navmap" => {
+            let map = pretty(&ops.nav(None)?);
+            Ok(json!({ "contents": [{ "uri": uri, "mimeType": "application/json", "text": map }] }))
+        }
+        "bc://access-control" => Ok(json!({
+            "contents": [{ "uri": uri, "mimeType": "text/markdown", "text": ops.access(None)["markdown"] }]
+        })),
+        other => Err(AppError::new("not_found", format!("unknown resource {other}"))),
+    }
+}
+
 fn tools() -> Value {
     json!([
         {
             "name": "bc_status",
             "title": "Where am I",
-            "description": "Report the store, the Agent tab being driven, the current control panel section, Tabwing bridge health and the audit session. Call this first.",
+            "description": "Report the store, the browser (headless, profile path), the current control panel section and the audit run. Call this first.",
             "inputSchema": { "type": "object", "properties": {} },
             "annotations": { "readOnlyHint": true, "openWorldHint": true }
         },
         {
+            "name": "bc_login",
+            "title": "Sign in once",
+            "description": "The persistent Chrome profile is signed in once, by a human. open: relaunch the browser with a visible window at the store login so you can sign in. done: verify the sign in and return to headless. status: report whether the profile is signed in.",
+            "inputSchema": { "type": "object", "properties": {
+                "action": { "type": "string", "enum": ["status", "open", "done"] }
+            } },
+            "annotations": { "openWorldHint": true }
+        },
+        {
             "name": "bc_open",
             "title": "Open the control panel",
-            "description": "Reuse the Agent tab already on this store, or open one, optionally navigating to a path such as /manage/products. Never signs in: a signed-out store shows its login page and the human signs in in that tab.",
+            "description": "Go to the control panel, optionally at a path such as /manage/products.",
             "inputSchema": { "type": "object", "properties": { "path": { "type": "string", "description": "control panel path, e.g. /manage/products" } } },
             "annotations": { "openWorldHint": true }
         },
         {
             "name": "bc_goto",
             "title": "Go to a control panel page",
-            "description": "Navigate the control panel shell to a path such as /manage/orders or /manage/products/categories. Prefer this over clicking through menus: one audited step instead of five.",
+            "description": "Navigate to a path such as /manage/orders or /manage/products/categories. Prefer this over clicking through menus: one audited step instead of five.",
             "inputSchema": { "type": "object", "properties": { "path": { "type": "string" } }, "required": ["path"] },
             "annotations": { "openWorldHint": true }
         },
@@ -224,7 +243,7 @@ fn tools() -> Value {
         {
             "name": "bc_type",
             "title": "Type into a field",
-            "description": "Focus a field by ref or selector, replace its contents, optionally press Enter. Reports the value the page ended up with, so a controlled input that ignored the keystrokes is visible immediately.",
+            "description": "Focus a field by ref, selector or visible label, replace its contents, optionally press Enter. Reports the value the page ended up with, so a controlled input that ignored the keystrokes is visible immediately.",
             "inputSchema": { "type": "object", "properties": {
                 "ref": { "type": "integer", "minimum": 0 },
                 "selector": { "type": "string" },
@@ -302,14 +321,14 @@ fn tools() -> Value {
         {
             "name": "bc_screenshot",
             "title": "Screenshot",
-            "description": "Save a screenshot of the current page into the session folder and return its path.",
+            "description": "Save a screenshot of the current page into the run folder and return its path.",
             "inputSchema": { "type": "object", "properties": { "label": { "type": "string" } } },
             "annotations": { "readOnlyHint": true, "openWorldHint": true }
         },
         {
             "name": "bc_session",
-            "title": "Audit session",
-            "description": "Control the audit session. status: where the log and recording are, with recent steps. log: the last 50 audited steps. stop: build the video (mp4, real timings) and the HTML report and return their paths. A session starts automatically on first use.",
+            "title": "Audit run",
+            "description": "Control the audit run. status: where the log and recording are, with recent steps. log: the last 50 audited steps. stop: build the video (mp4, real timings) and the HTML report and return their paths. A run starts automatically on first use.",
             "inputSchema": { "type": "object", "properties": {
                 "action": { "type": "string", "enum": ["status", "start", "stop", "log", "list"] },
                 "label": { "type": "string" }
@@ -338,17 +357,4 @@ fn tools() -> Value {
             "annotations": {}
         }
     ])
-}
-
-fn read_resource(ops: &AdminOps, uri: &str) -> Result<Value> {
-    match uri {
-        "bc://navmap" => {
-            let map = pretty(&ops.nav(None)?);
-            Ok(json!({ "contents": [{ "uri": uri, "mimeType": "application/json", "text": map }] }))
-        }
-        "bc://access-control" => Ok(json!({
-            "contents": [{ "uri": uri, "mimeType": "text/markdown", "text": ops.access(None)["markdown"] }]
-        })),
-        other => Err(AppError::new("not_found", format!("unknown resource {other}"))),
-    }
 }

@@ -2,7 +2,7 @@
 //! is a small CLI over the same operations, which is how the control panel map
 //! is crawled and how the driver is exercised by hand.
 
-mod chrome;
+mod browser;
 mod config;
 mod error;
 mod mcp;
@@ -41,7 +41,8 @@ fn run(args: &[String]) -> Result<i32> {
 }
 
 fn serve() -> Result<i32> {
-    let ops = AdminOps::new(config::load().unwrap_or_else(|_| config::load().expect("config")))?;
+    let cfg = config::load()?;
+    let ops = AdminOps::new(cfg)?;
     mcp::serve(ops)?;
     Ok(0)
 }
@@ -49,22 +50,24 @@ fn serve() -> Result<i32> {
 fn usage() {
     println!(
         "bigcommerce-admin-ui-mcp {}\n\n\
-         With no arguments: MCP server on stdio.\n\n\
+         With no arguments: MCP server on stdio, driving headless Chrome with a\n\
+         persistent profile.\n\n\
          CLI:\n  \
-         config [--store URL]      show or set the store this server drives\n  \
-         status                    where am I, bridge health, session\n  \
-         open [--path P]           open or reuse the store's Agent tab\n  \
-         goto <path>               navigate to a control panel path\n  \
+         config [--store URL] [--profile DIR]   show or change settings\n  \
+         login [open|done]         open a visible window to sign in once\n  \
+         status                    where am I, browser, run\n  \
+         open [--path P]           go to a control panel path\n  \
+         goto <path>\n  \
          page [--mode full|elements|text] [--max N]\n  \
          read [--limit N]          page text\n  \
          click [ref] [--selector S] [--text T]\n  \
-         type <value> [--ref N] [--selector S] [--submit]\n  \
+         type <value> [--ref N] [--selector S] [--text T] [--submit]\n  \
          select <value> [--ref N] [--selector S]\n  \
          key <combo>               Enter, Escape, Tab, Meta+a\n  \
          scroll [up|down|top|bottom] [--amount N]\n  \
          query <selector> [--limit N]\n  \
          find <text>\n  \
-         shot [label]              screenshot into the session\n  \
+         shot [label]              screenshot into the run\n  \
          session [status|start|stop|log|list]\n  \
          nav [query]               control panel map\n  \
          access [role]             role access matrix\n  \
@@ -79,14 +82,17 @@ fn cli(cmd: &str, rest: &[String]) -> Result<i32> {
         if let Some(store) = flags.get("store") {
             config::save_store(store)?;
         }
-        let cfg = config::load()?;
-        print(&cfg.to_json());
+        if let Some(profile) = flags.get("profile") {
+            config::save_profile(profile)?;
+        }
+        print(&config::load()?.to_json());
         return Ok(0);
     }
-    let ops = AdminOps::new(config::load()?)?;
+    let mut ops = AdminOps::new(config::load()?)?;
     let flag = |k: &str| flags.get(k).map(String::as_str);
     let num = |k: &str| flags.get(k).and_then(|v| v.parse::<u64>().ok());
     let value = match cmd {
+        "login" => ops.login(positional.first().map(String::as_str).unwrap_or("status"))?,
         "status" => ops.status()?,
         "open" => ops.open(flag("path"))?,
         "goto" => ops.goto(positional.first().map(String::as_str).or(flag("path")).unwrap_or("/manage/dashboard"))?,
@@ -132,8 +138,10 @@ fn cli(cmd: &str, rest: &[String]) -> Result<i32> {
         "session" => ops.control(positional.first().map(String::as_str).unwrap_or("status"), None)?,
         "nav" => ops.nav(flag("query").or_else(|| positional.first().map(String::as_str)))?,
         "access" => ops.access(positional.first().map(String::as_str)),
-        "crawl" => crawl(&ops, positional.first().map(String::as_str))?,
-        other => return Err(error::AppError::new("unknown_command", format!("unknown command {other}. Try --help."))),
+        "crawl" => crawl(&mut ops, positional.first().map(String::as_str))?,
+        other => {
+            return Err(error::AppError::new("unknown_command", format!("unknown command {other}. Try --help.")))
+        }
     };
     print(&value);
     Ok(0)
@@ -146,7 +154,7 @@ fn print(v: &Value) {
 /// Expand every side navigation menu and record the links, so `bc_nav` can
 /// answer "where does this live" without the agent walking menus. Only the
 /// shell frame is read: the content frame's own links are pages, not routes.
-fn crawl(ops: &AdminOps, out: Option<&str>) -> Result<Value> {
+fn crawl(ops: &mut AdminOps, out: Option<&str>) -> Result<Value> {
     ops.goto("/manage/dashboard")?;
     let first = ops_snapshot(ops)?;
     let labels: Vec<String> = first
@@ -159,6 +167,7 @@ fn crawl(ops: &AdminOps, out: Option<&str>) -> Result<Value> {
         // "Analytics NEW" is the badge, not the name.
         .map(|n| n.trim_end_matches(" NEW").trim().to_string())
         .collect();
+
     let mut sections: Vec<Value> = Vec::new();
     for label in labels {
         // The nav is an accordion with several panels that can be open at once,
@@ -175,14 +184,13 @@ fn crawl(ops: &AdminOps, out: Option<&str>) -> Result<Value> {
         } else if let Some((f, path)) = opener {
             // locate scrolls the button into view first: the nav runs past the
             // fold once a section is open, and a click off-screen goes nowhere.
-            if let Ok(hit) = ops.chrome_ref().op("locate", json!({ "f": f, "p": path })) {
+            if let Ok(hit) = ops.locate(f, path) {
                 let x = hit.get("x").and_then(Value::as_i64).unwrap_or(-1);
                 let y = hit.get("y").and_then(Value::as_i64).unwrap_or(-1);
-                ops_click_point(ops, x, y, None)?;
-                chrome::sleep(400);
+                ops.click_point(x, y)?;
+                browser::sleep(400);
             }
-            let scan = ops_snapshot(ops)?;
-            for e in &scan {
+            for e in ops_snapshot(ops)? {
                 if e.get("f").and_then(Value::as_u64) != Some(0) {
                     continue;
                 }
@@ -191,10 +199,11 @@ fn crawl(ops: &AdminOps, out: Option<&str>) -> Result<Value> {
                 }
                 let Some(href) = e.get("href").and_then(Value::as_str) else { continue };
                 let name = e.get("name").and_then(Value::as_str).unwrap_or("").trim().to_string();
-                if let Some(page) = page_from(&name, href)
-                    && !pages.iter().any(|p| p.get("path") == page.get("path")) {
+                if let Some(page) = page_from(&name, href) {
+                    if !pages.iter().any(|p| p.get("path") == page.get("path")) {
                         pages.push(page);
                     }
+                }
             }
         }
         if !pages.is_empty() {
@@ -224,32 +233,7 @@ fn crawl(ops: &AdminOps, out: Option<&str>) -> Result<Value> {
     }))
 }
 
-/// The Expand button that belongs to one top-level menu item, by position in
-/// the shell frame's DOM order.
-fn expand_button_for(ops: &AdminOps, label: &str) -> Result<Option<(u64, Value)>> {
-    let scan = ops_snapshot(ops)?;
-    let nav: Vec<&Value> = scan
-        .iter()
-        .filter(|e| e.get("f").and_then(Value::as_u64) == Some(0))
-        .collect();
-    let mut seen_label = false;
-    for e in nav {
-        let role = e.get("role").and_then(Value::as_str).unwrap_or("");
-        let name = e.get("name").and_then(Value::as_str).unwrap_or("");
-        if role == "menuitem" {
-            seen_label = name.starts_with(label);
-            continue;
-        }
-        if seen_label && role == "button" && (name == "Expand" || name == "Collapse") {
-            let f = e.get("f").and_then(Value::as_u64).unwrap_or(0);
-            let path = e.get("p").cloned().unwrap_or(Value::Null);
-            return Ok(Some((f, path)));
-        }
-    }
-    Ok(None)
-}
-
-fn close_open_sections(ops: &AdminOps) -> Result<()> {
+fn close_open_sections(ops: &mut AdminOps) -> Result<()> {
     for _ in 0..12 {
         let scan = ops_snapshot(ops)?;
         let open = scan.iter().find(|e| {
@@ -260,66 +244,19 @@ fn close_open_sections(ops: &AdminOps) -> Result<()> {
         let Some(btn) = open else { return Ok(()) };
         let f = btn.get("f").and_then(Value::as_u64).unwrap_or(0);
         let path = btn.get("p").cloned().unwrap_or(Value::Null);
-        if let Ok(hit) = ops.chrome_ref().op("locate", json!({ "f": f, "p": path })) {
+        if let Ok(hit) = ops.locate(f, path) {
             let x = hit.get("x").and_then(Value::as_i64).unwrap_or(-1);
             let y = hit.get("y").and_then(Value::as_i64).unwrap_or(-1);
-            ops_click_point(ops, x, y, None)?;
-            chrome::sleep(250);
+            ops.click_point(x, y)?;
+            browser::sleep(250);
         }
     }
     Ok(())
 }
 
-/// The link a leaf menu item points at (B2B, Financing, Settings).
-fn leaf_page(ops: &AdminOps, label: &str) -> Result<Option<Value>> {
-    let scan = ops_snapshot(ops)?;
-    for e in &scan {
-        if e.get("f").and_then(Value::as_u64) != Some(0) {
-            continue;
-        }
-        if e.get("role").and_then(Value::as_str) != Some("link") {
-            continue;
-        }
-        let name = e.get("name").and_then(Value::as_str).unwrap_or("").trim();
-        if name != label {
-            continue;
-        }
-        if let Some(href) = e.get("href").and_then(Value::as_str)
-            && let Some(page) = page_from(name, href) {
-                return Ok(Some(page));
-            }
-    }
-    Ok(None)
-}
-
-/// Top-level entries, which show up inside every expanded panel and belong to
-/// the menu itself rather than to the section being read.
-const TOP_LEVEL: [&str; 8] = [
-    "Home", "Orders", "Products", "Customers", "Storefront", "Marketing", "Analytics", "Apps",
-];
-
-fn page_from(name: &str, href: &str) -> Option<Value> {
-    if !href.contains("/manage") || name.is_empty() || TOP_LEVEL.contains(&name) {
-        return None;
-    }
-    let path = href
-        .split("://")
-        .nth(1)
-        .and_then(|r| r.find('/').map(|i| &r[i..]))
-        .unwrap_or(href)
-        .to_string();
-    if path.contains('#') || path.contains("legacy") || path == "/manage/dashboard" {
-        return None;
-    }
-    // Card links read "Store profile Basic information about your store"; keep
-    // enough of it to recognise, not the whole paragraph.
-    let label: String = name.chars().take(60).collect();
-    Some(json!({ "name": label.trim_end(), "path": path }))
-}
-
-/// For a section the side navigation only links to (Settings), read the page it
-/// lands on and record what it links to. One level, capped, no recursion.
-fn deepen_leaf_sections(ops: &AdminOps, sections: &mut [Value]) -> Result<()> {
+/// For a section the side navigation only links to, read the page it lands on
+/// and record what it links to. One level, capped, no recursion.
+fn deepen_leaf_sections(ops: &mut AdminOps, sections: &mut [Value]) -> Result<()> {
     for section in sections.iter_mut() {
         let pages = section.get("pages").and_then(Value::as_array).cloned().unwrap_or_default();
         if pages.len() > 1 {
@@ -330,9 +267,8 @@ fn deepen_leaf_sections(ops: &AdminOps, sections: &mut [Value]) -> Result<()> {
         if ops.goto(&path).is_err() {
             continue;
         }
-        let scan = ops_snapshot(ops)?;
         let mut found: Vec<Value> = pages.clone();
-        for e in &scan {
+        for e in ops_snapshot(ops)? {
             if e.get("f").and_then(Value::as_u64) == Some(0) {
                 continue;
             }
@@ -363,17 +299,80 @@ fn deepen_leaf_sections(ops: &AdminOps, sections: &mut [Value]) -> Result<()> {
     Ok(())
 }
 
-fn ops_snapshot(ops: &AdminOps) -> Result<Vec<Value>> {
-    let page = ops.page("elements", 600, 0)?;
-    Ok(page.get("elements").and_then(Value::as_array).cloned().unwrap_or_default())
+/// The Expand button that belongs to one top-level menu item, by position in
+/// the shell frame's DOM order.
+fn expand_button_for(ops: &mut AdminOps, label: &str) -> Result<Option<(u64, Value)>> {
+    let scan = ops_snapshot(ops)?;
+    let nav: Vec<&Value> = scan
+        .iter()
+        .filter(|e| e.get("f").and_then(Value::as_u64) == Some(0))
+        .collect();
+    let mut seen_label = false;
+    for e in nav {
+        let role = e.get("role").and_then(Value::as_str).unwrap_or("");
+        let name = e.get("name").and_then(Value::as_str).unwrap_or("");
+        if role == "menuitem" {
+            seen_label = name.starts_with(label);
+            continue;
+        }
+        if seen_label && role == "button" && (name == "Expand" || name == "Collapse") {
+            let f = e.get("f").and_then(Value::as_u64).unwrap_or(0);
+            let path = e.get("p").cloned().unwrap_or(Value::Null);
+            return Ok(Some((f, path)));
+        }
+    }
+    Ok(None)
 }
 
-fn ops_click_point(ops: &AdminOps, x: i64, y: i64, bounds: Option<[i64; 4]>) -> Result<()> {
-    // The crawl is a dev path: press the point directly rather than going
-    // through the audited click, which would log 24 expand clicks as work.
-    ops.chrome_ref().click_point(x, y, bounds)?;
-    ops.chrome_ref().settle(3000);
-    Ok(())
+/// The link a leaf menu item points at (B2B, Financing, Settings).
+fn leaf_page(ops: &mut AdminOps, label: &str) -> Result<Option<Value>> {
+    for e in ops_snapshot(ops)? {
+        if e.get("f").and_then(Value::as_u64) != Some(0) {
+            continue;
+        }
+        if e.get("role").and_then(Value::as_str) != Some("link") {
+            continue;
+        }
+        let name = e.get("name").and_then(Value::as_str).unwrap_or("").trim();
+        if name != label {
+            continue;
+        }
+        if let Some(href) = e.get("href").and_then(Value::as_str) {
+            if let Some(page) = page_from(name, href) {
+                return Ok(Some(page));
+            }
+        }
+    }
+    Ok(None)
+}
+
+/// Top-level entries, which show up inside every expanded panel and belong to
+/// the menu itself rather than to the section being read.
+const TOP_LEVEL: [&str; 8] =
+    ["Home", "Orders", "Products", "Customers", "Storefront", "Marketing", "Analytics", "Apps"];
+
+fn page_from(name: &str, href: &str) -> Option<Value> {
+    if !href.contains("/manage") || name.is_empty() || TOP_LEVEL.contains(&name) {
+        return None;
+    }
+    let path = href
+        .split("://")
+        .nth(1)
+        .and_then(|r| r.find('/').map(|i| &r[i..]))
+        .unwrap_or(href)
+        .to_string();
+    if path.contains('#') || path.contains("legacy") || path == "/manage/dashboard" {
+        return None;
+    }
+    // Card links read "Store profile Basic information about your store"; keep
+    // enough of it to recognise, not the whole paragraph.
+    let label: String = name.chars().take(60).collect();
+    Some(json!({ "name": label.trim_end(), "path": path }))
+}
+
+fn ops_snapshot(ops: &mut AdminOps) -> Result<Vec<Value>> {
+    let page = ops.page("elements", 600, 0)?;
+    Ok(page.get("elements").and_then(Value::as_array).cloned().unwrap_or_default())
 }
 
 fn parse_args(rest: &[String]) -> (BTreeMap<String, String>, Vec<String>) {
