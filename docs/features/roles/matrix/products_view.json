@@ -1,0 +1,185 @@
+{
+  "config": "products_view",
+  "permissions": [
+    "Manage Products"
+  ],
+  "routes": {
+    "/manage/orders": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders",
+      "actions": []
+    },
+    "/manage/orders/add-order": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/add-order",
+      "actions": []
+    },
+    "/manage/customers": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers",
+      "actions": []
+    },
+    "/manage/customers/add": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers/add",
+      "actions": []
+    },
+    "/manage/products": {
+      "area": "products",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products",
+      "actions": [
+        "All Products",
+        "Featured",
+        "Free Shipping",
+        "Last Import",
+        "Out Of Stock",
+        "Not Visible",
+        "Visible",
+        "Custom Views",
+        "Confirm",
+        "Clear filter",
+        "Filter",
+        "Advanced Search",
+        "View 20",
+        "small table",
+        "large table",
+        "grid",
+        "Product SKU",
+        "Stock Level",
+        "Product Name",
+        "Price",
+        "[Sample] Smith Journal 13",
+        "Options",
+        "[Sample] Dustpan & Brush",
+        "Options",
+        "[Sample] Utility Caddy",
+        "Options",
+        "[Sample] Canvas Laundry Cart",
+        "Options",
+        "[Sample] Laundry Detergent",
+        "Options",
+        "[Sample] Tiered Wire Basket",
+        "Options",
+        "[Sample] Oak Cheese Grater",
+        "Options",
+        "[Sample] 1 L Le Parfait Jar",
+        "Options",
+        "[Sample] Chemex Coffeemaker 3 Cup",
+        "Options",
+        "[Sample] Able Brewing System",
+        "Options"
+      ]
+    },
+    "/manage/products/add": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add",
+      "actions": []
+    },
+    "/manage/products/categories": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/categories",
+      "actions": []
+    },
+    "/manage/content/pages": {
+      "area": "content",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/pages",
+      "actions": []
+    },
+    "/manage/content/image-manager": {
+      "area": "content",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/image-manager",
+      "actions": []
+    },
+    "/manage/marketing/promotion-manager": {
+      "area": "marketing",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/promotion-manager",
+      "actions": []
+    },
+    "/manage/marketing/banners": {
+      "area": "marketing",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/banners",
+      "actions": []
+    },
+    "/manage/analytics/overview": {
+      "area": "analytics",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/overview",
+      "actions": []
+    },
+    "/manage/reports/sales-tax": {
+      "area": "analytics",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/reports/sales-tax",
+      "actions": []
+    },
+    "/manage/settings-list": {
+      "area": "settings",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list",
+      "actions": [
+        "File access (WebDAV)",
+        "Storefront API Playground",
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Expand",
+        "Products",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    },
+    "/manage/storefront-manager/my-themes": {
+      "area": "storefront",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/my-themes",
+      "actions": []
+    },
+    "/manage/marketplace/apps/homepage": {
+      "area": "apps",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/homepage",
+      "actions": [
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Expand",
+        "Products",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    }
+  }
+}
