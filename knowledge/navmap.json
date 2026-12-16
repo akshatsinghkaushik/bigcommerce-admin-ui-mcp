@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T04:16:29Z",
+  "generatedAt": "2026-12-16T04:57:22Z",
   "sections": [
     {
       "name": "Orders",
@@ -370,7 +370,7 @@
         },
         {
           "name": "Feedonomics Surface",
-          "path": "/manage/app/58914?expressInstallUrl=aHR0cHM6Ly9sb2dpbi5iaWdjb21tZXJjZS5jb20vb2F1dGgyL2F1dGhvcml6ZT9qd3RfdG9rZW49ZXlKMGVYQWlPaUpLVjFRaUxDSmhiR2NpT2lKSVV6STFOaUo5LmV5SmxlSEFpT2pFM09UY3pPVFV6T1RNc0ltNXZibU5sSWpvaVIyWkVkRkpCVkd0ak5rSXhhemxpV0ZOa2NHaGtkMGR4SzNKbFVqUnpRV3hNWkRoRmMxRnJRa2x5YXowaUxDSmpiR2xsYm5SZmFXUWlPaUp2YkhsbGMyNDVkbmMzY1RZd01HMXJOelYwTlRSNWVIUTNlbVF3Ym5SdElpd2ljMk52Y0dVaU9pSnpkRzl5WlY5amFHRnVibVZzWDJ4cGMzUnBibWR6SUhOMGIzSmxYMk5vWVc1dVpXeGZjMlYwZEdsdVozTWdjM1J2Y21WZmFXNTJaVzUwYjNKNVgzSmxZV1JmYjI1c2VTQnpkRzl5WlY5c2IyTmhkR2x2Ym5OZmNtVmhaRjl2Ym14NUlITjBiM0psWDNOcGRHVnpYM0psWVdSZmIyNXNlU0J6ZEc5eVpWOTJNbDlqZFhOMGIyMWxjbk5mY21WaFpGOXZibXg1SUhOMGIzSmxYM1l5WDJSbFptRjFiSFFnYzNSdmNtVmZkakpmYVc1bWIzSnRZWFJwYjI1ZmNtVmhaRjl2Ym14NUlITjBiM0psWDNZeVgyOXlaR1Z5Y3lCemRHOXlaVjkyTWw5d2NtOWtkV04wY3lCemRHOXlaVjkyTWw5MGNtRnVjMkZqZEdsdmJuTWlMQ0pqYjI1MFpYaDBJam9pYzNSdmNtVnpMMmN5YURWcE5YUnFlV2dpZlEuZ1FMWXJpdjFZLWg2RXplV1NQdDRtb2hiTVREVUk0NW9oendIWnJndE5DayZyZWRpcmVjdF91cmk9aHR0cHMlM0ElMkYlMkZmZHgtYmMuZ2FkZ2V0LmFwcCUyRmFwaSUyRmJpZ2NvbW1lcmNlJTJGaW5zdGFsbCZyZXNwb25zZV90eXBlPWNvZGU%3D"
+          "path": "/manage/app/58914?expressInstallUrl=aHR0cHM6Ly9sb2dpbi5iaWdjb21tZXJjZS5jb20vb2F1dGgyL2F1dGhvcml6ZT9qd3RfdG9rZW49ZXlKMGVYQWlPaUpLVjFRaUxDSmhiR2NpT2lKSVV6STFOaUo5LmV5SmxlSEFpT2pFM09UY3pPVGM1TWpFc0ltNXZibU5sSWpvaWNFOW1PQzlHV25rMGRtMVZORVppYWtkRlQwSnNibkZJY25FelppdGpkVWx2TmtoSVpIWldOV0pOZHowaUxDSmpiR2xsYm5SZmFXUWlPaUp2YkhsbGMyNDVkbmMzY1RZd01HMXJOelYwTlRSNWVIUTNlbVF3Ym5SdElpd2ljMk52Y0dVaU9pSnpkRzl5WlY5amFHRnVibVZzWDJ4cGMzUnBibWR6SUhOMGIzSmxYMk5vWVc1dVpXeGZjMlYwZEdsdVozTWdjM1J2Y21WZmFXNTJaVzUwYjNKNVgzSmxZV1JmYjI1c2VTQnpkRzl5WlY5c2IyTmhkR2x2Ym5OZmNtVmhaRjl2Ym14NUlITjBiM0psWDNOcGRHVnpYM0psWVdSZmIyNXNlU0J6ZEc5eVpWOTJNbDlqZFhOMGIyMWxjbk5mY21WaFpGOXZibXg1SUhOMGIzSmxYM1l5WDJSbFptRjFiSFFnYzNSdmNtVmZkakpmYVc1bWIzSnRZWFJwYjI1ZmNtVmhaRjl2Ym14NUlITjBiM0psWDNZeVgyOXlaR1Z5Y3lCemRHOXlaVjkyTWw5d2NtOWtkV04wY3lCemRHOXlaVjkyTWw5MGNtRnVjMkZqZEdsdmJuTWlMQ0pqYjI1MFpYaDBJam9pYzNSdmNtVnpMMmN5YURWcE5YUnFlV2dpZlEuNHV3NGFyZHRGX2dmMlBSc0h3UG1ZVGk2TE81b254OFUxRjU4eWJhR3lPZyZyZWRpcmVjdF91cmk9aHR0cHMlM0ElMkYlMkZmZHgtYmMuZ2FkZ2V0LmFwcCUyRmFwaSUyRmJpZ2NvbW1lcmNlJTJGaW5zdGFsbCZyZXNwb25zZV90eXBlPWNvZGU%3D"
         },
         {
           "name": "Financing",
@@ -449,10 +449,6 @@
         {
           "name": "Data solutions Web analytics, data warehouses, business inte",
           "path": "/manage/microapps/data-solutions-ui"
-        },
-        {
-          "name": "Early access Try new tools, beta functionality, and upcoming",
-          "path": "/manage/microapps/ai-labs-ui"
         },
         {
           "name": "Store-level API accounts Create specific permissions for som",

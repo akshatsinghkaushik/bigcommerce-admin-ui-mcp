@@ -296,6 +296,26 @@ pub fn write_pointer(dir: &Path) -> Result<()> {
     Ok(())
 }
 
+fn last_url_path() -> PathBuf {
+    config::home().join(".local/state/bigcommerce-admin-ui-mcp/last-url.txt")
+}
+
+/// Remember the page so the next process picks up where this one stopped.
+/// Each CLI command starts its own browser, and a blank tab is not a session.
+pub fn save_last_url(url: &str) {
+    let path = last_url_path();
+    if let Some(parent) = path.parent() {
+        let _ = fs::create_dir_all(parent);
+    }
+    let _ = fs::write(path, url);
+}
+
+pub fn load_last_url() -> Option<String> {
+    let url = fs::read_to_string(last_url_path()).ok()?;
+    let url = url.trim().to_string();
+    if url.is_empty() || url.starts_with("about:") { None } else { Some(url) }
+}
+
 pub fn clear_pointer() {
     let _ = fs::remove_file(pointer_path());
 }

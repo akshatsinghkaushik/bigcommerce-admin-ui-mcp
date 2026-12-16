@@ -198,9 +198,9 @@ fn tools() -> Value {
         {
             "name": "bc_login",
             "title": "Sign in once",
-            "description": "The persistent Chrome profile is signed in once, by a human. open: relaunch the browser with a visible window at the store login so you can sign in. done: verify the sign in and return to headless. status: report whether the profile is signed in.",
+            "description": "The persistent Chrome profile is signed in once, by a human. open: relaunch the browser with a visible window at the store login so you can sign in. done: verify the sign in, close the window and return to headless. restart: stop the profile's browser and start a clean headless one. status: report whether the profile is signed in.",
             "inputSchema": { "type": "object", "properties": {
-                "action": { "type": "string", "enum": ["status", "open", "done"] }
+                "action": { "type": "string", "enum": ["status", "open", "done", "restart"] }
             } },
             "annotations": { "openWorldHint": true }
         },

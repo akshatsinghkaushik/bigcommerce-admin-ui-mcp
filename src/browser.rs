@@ -234,8 +234,8 @@ impl Browser {
         let Some(frame_session) = params.get("sessionId").and_then(Value::as_u64) else { return };
         // Write the frame, then release the next one: Chrome pauses the stream
         // until every frame is acknowledged.
-        if let Some(cast) = self.screencast.as_mut() {
-            if let Some(data) = params.get("data").and_then(Value::as_str) {
+        if let Some(cast) = self.screencast.as_mut()
+            && let Some(data) = params.get("data").and_then(Value::as_str) {
                 cast.index += 1;
                 let name = format!("{:05}.jpg", cast.index);
                 if let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(data) {
@@ -253,7 +253,6 @@ impl Browser {
                     }
                 }
             }
-        }
         let _ = self.send(
             "Page.screencastFrameAck",
             json!({ "sessionId": frame_session }),
@@ -419,6 +418,7 @@ impl Browser {
         self.child = None;
     }
 
+
     pub fn shutdown(&mut self) {
         let _ = self.send("Page.stopScreencast", json!({}), None);
         let _ = self.ws.close(None);
@@ -457,19 +457,32 @@ fn chrome_executable() -> Result<PathBuf> {
         }
     }
     for name in ["google-chrome", "chromium", "chrome"] {
-        if let Ok(out) = Command::new("which").arg(name).output() {
-            if out.status.success() {
+        if let Ok(out) = Command::new("which").arg(name).output()
+            && out.status.success() {
                 let path = String::from_utf8_lossy(&out.stdout).trim().to_string();
                 if !path.is_empty() {
                     return Ok(PathBuf::from(path));
                 }
             }
-        }
     }
     Err(AppError::new(
         "chrome_missing",
         "no Chrome found. Install Google Chrome or set BC_CHROME to the executable.",
     ))
+}
+
+/// Stop every Chrome running on this profile, so a fresh launch owns it.
+pub fn stop_profile_browsers(profile: &Path) -> usize {
+    // No leading dashes in the pattern: pkill would read them as options.
+    let pattern = format!("user-data-dir={}", profile.display());
+    let out = Command::new("pkill").arg("-f").arg(&pattern).output();
+    let killed = out.map(|o| o.status.success()).unwrap_or(false) as usize;
+    let _ = std::fs::remove_file(profile.join("DevToolsActivePort"));
+    // Chrome needs a moment to unwind before the profile is usable again.
+    if killed > 0 {
+        sleep(600);
+    }
+    killed
 }
 
 /// The first real page in the browser, if it has one.
@@ -514,13 +527,11 @@ fn wait_for_devtools(profile: &Path, timeout: Duration) -> Result<(u16, String)>
     while started.elapsed() < timeout {
         if let Ok(raw) = std::fs::read_to_string(&file) {
             let mut lines = raw.lines();
-            if let (Some(port), Some(path)) = (lines.next(), lines.next()) {
-                if let Ok(port) = port.trim().parse::<u16>() {
-                    if path.starts_with("/devtools/") {
+            if let (Some(port), Some(path)) = (lines.next(), lines.next())
+                && let Ok(port) = port.trim().parse::<u16>()
+                    && path.starts_with("/devtools/") {
                         return Ok((port, path.trim().to_string()));
                     }
-                }
-            }
         }
         sleep(100);
     }

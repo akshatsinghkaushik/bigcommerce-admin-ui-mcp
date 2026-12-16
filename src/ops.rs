@@ -100,6 +100,11 @@ impl AdminOps {
         }
         self.browser = Some(browser);
         self.session = Some(session);
+        // A fresh browser opens on about:blank: resume the last page instead of
+        // reporting an empty tab as "where am I".
+        if let Some(url) = session::load_last_url() {
+            self.browser()?.goto(&url)?;
+        }
         self.touch();
         Ok(())
     }
@@ -111,6 +116,9 @@ impl AdminOps {
         let urls = sig.get("urls").and_then(Value::as_str).unwrap_or("");
         let url = urls.split('|').next().unwrap_or("").to_string();
         let (section, page) = parse_section(&url, &store);
+        if !url.is_empty() {
+            session::save_last_url(&url);
+        }
         self.last = Last { url, section, page };
     }
 
@@ -239,9 +247,13 @@ impl AdminOps {
     pub fn login(&mut self, action: &str) -> Result<Value> {
         match action {
             "open" => {
+                // The window has to own the profile: a leftover headless Chrome
+                // would swallow the launch and Chrome would forward the URL to
+                // it instead of opening a window.
                 if let Some(mut b) = self.browser.take() {
                     b.shutdown();
                 }
+                crate::browser::stop_profile_browsers(&self.cfg.profile);
                 self.cfg.headless = false;
                 let url = format!("{}/manage/dashboard", self.cfg.store_url);
                 let browser = self.browser()?;
@@ -255,14 +267,26 @@ impl AdminOps {
             }
             "done" => {
                 let (signed, detail) = self.signed_in(true)?;
-                if signed && !self.cfg.headless {
+                if signed {
+                    // Retire the sign-in window and carry on headless on the
+                    // same profile, which now holds the session.
                     if let Some(mut b) = self.browser.take() {
                         b.shutdown();
                     }
+                    crate::browser::stop_profile_browsers(&self.cfg.profile);
                     self.cfg.headless = true;
                     self.browser()?;
                 }
                 Ok(json!({ "signedIn": signed, "headless": self.cfg.headless, "detail": detail }))
+            }
+            "restart" => {
+                if let Some(mut b) = self.browser.take() {
+                    b.shutdown();
+                }
+                let killed = crate::browser::stop_profile_browsers(&self.cfg.profile);
+                self.browser()?;
+                let (signed, detail) = self.signed_in(true)?;
+                Ok(json!({ "restarted": true, "killed": killed, "signedIn": signed, "detail": detail }))
             }
             _ => {
                 let (signed, detail) = self.signed_in(false).unwrap_or((false, Value::Null));
@@ -582,11 +606,10 @@ impl AdminOps {
     pub fn control(&mut self, action: &str, label: Option<&str>) -> Result<Value> {
         match action {
             "stop" => {
-                if self.session.is_none() {
-                    if let Some(p) = session::read_pointer().filter(|p| p.dir.exists()) {
+                if self.session.is_none()
+                    && let Some(p) = session::read_pointer().filter(|p| p.dir.exists()) {
                         self.session = Some(Session::attach(p.dir)?);
                     }
-                }
                 session::clear_pointer();
                 let Some(session) = self.session.take() else {
                     return Ok(json!({ "stopped": false, "reason": "no active session" }));
@@ -771,15 +794,13 @@ pub fn format_page(page: &Value, mode: &str) -> String {
             out.push_str("... truncated; raise max or use bc_query\n");
         }
     }
-    if mode != "elements" {
-        if let Some(text) = page.get("text").and_then(Value::as_str) {
-            if !text.is_empty() {
+    if mode != "elements"
+        && let Some(text) = page.get("text").and_then(Value::as_str)
+            && !text.is_empty() {
                 out.push_str("\n--- page text ---\n");
                 out.push_str(text);
                 out.push('\n');
             }
-        }
-    }
     out
 }
 

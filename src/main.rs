@@ -199,11 +199,10 @@ fn crawl(ops: &mut AdminOps, out: Option<&str>) -> Result<Value> {
                 }
                 let Some(href) = e.get("href").and_then(Value::as_str) else { continue };
                 let name = e.get("name").and_then(Value::as_str).unwrap_or("").trim().to_string();
-                if let Some(page) = page_from(&name, href) {
-                    if !pages.iter().any(|p| p.get("path") == page.get("path")) {
+                if let Some(page) = page_from(&name, href)
+                    && !pages.iter().any(|p| p.get("path") == page.get("path")) {
                         pages.push(page);
                     }
-                }
             }
         }
         if !pages.is_empty() {
@@ -337,11 +336,10 @@ fn leaf_page(ops: &mut AdminOps, label: &str) -> Result<Option<Value>> {
         if name != label {
             continue;
         }
-        if let Some(href) = e.get("href").and_then(Value::as_str) {
-            if let Some(page) = page_from(name, href) {
+        if let Some(href) = e.get("href").and_then(Value::as_str)
+            && let Some(page) = page_from(name, href) {
                 return Ok(Some(page));
             }
-        }
     }
     Ok(None)
 }
