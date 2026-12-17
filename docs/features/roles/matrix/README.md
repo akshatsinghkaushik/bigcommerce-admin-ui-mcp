@@ -13,9 +13,13 @@ mean, and where the probe set cannot tell two permissions apart, is in
 | `analytics` | Analytics Store Overview, Search Statistics, Order Statistics | 3 of 18 |
 | `analytics_reports` | Analytics Store Overview Report, Real Time Report, Orders Report | 4 of 18 |
 | `banners_only` | Manage Banners | 4 of 18 |
+| `brands_modify` | Manage Brands, Add Brands, Edit Brands | 7 of 19 |
+| `brands_view` | Manage Brands | 2 of 19 |
+| `categories_modify` | Manage Products, Manage Categories, Create Categories, Edit Categories | 5 of 18 |
 | `categories_only` | Manage Products, Manage Categories | 5 of 18 |
+| `categories_view` | Manage Products, Manage Categories | 5 of 18 |
 | `content` | Manage Pages, Create Pages, Edit Pages, Manage Banners, Use Image Manager | 6 of 18 |
-| `content_editor` | Manage Products, Create Products, Edit Products, Product Options, Manage Categories, Create Categories, Edit Categories, Manage Brands, Add Brands, Edit Brands, Manage Pages, Create Pages, Edit Pages, Manage Banners, Use Image Manager | 9 of 18 |
+| `content_editor` | Manage Products, Create Products, Edit Products, Product Options, Manage Categories, Create Categories, Edit Categories, Manage Brands, Add Brands, Edit Brands, Manage Pages, Create Pages, Edit Pages, Manage Banners, Use Image Manager | 6 of 19 |
 | `customers_modify` | Manage Customers, Edit Customers, Add a Customer | 5 of 18 |
 | `customers_view` | Manage Customers | 4 of 18 |
 | `design` | Design Mode, Store Design | 4 of 18 |
@@ -28,11 +32,15 @@ mean, and where the probe set cannot tell two permissions apart, is in
 | `orders_modify` | Manage Orders, Edit Orders, Add Orders | 5 of 18 |
 | `orders_refund` | Manage Orders, Edit Orders, Capture Funds, Refund Orders | 4 of 18 |
 | `orders_view` | Manage Orders | 4 of 18 |
-| `products_modify` | Manage Products, Create Products, Edit Products | 5 of 18 |
+| `products_modify` | Manage Products, Create Products, Edit Products | 6 of 18 |
 | `products_view` | Manage Products | 4 of 18 |
+| `promotions_modify` | Manage Promotions, Add Promotions, Edit Promotions | 0 of 18 |
+| `promotions_view` | Manage Promotions | 4 of 18 |
 | `settings` | Manage Settings | 3 of 18 |
 | `tax_only` | Manage Tax Settings | 3 of 18 |
 | `users` | Manage Users, Add Users, Edit Users | 4 of 18 |
+| `users_modify` | Manage Users, Add Users, Edit Users | 4 of 18 |
+| `users_view` | Manage Users | 4 of 18 |
 
 ## What gates each route
 
@@ -41,44 +49,46 @@ The smallest permission set that reaches the route, from the measured rows.
 | Route | Gated by |
 | --- | --- |
 | `/manage/analytics/overview` | Analytics Store Overview Report, Orders Report, Real Time Report |
-| `/manage/content/image-manager` | Create Pages, Edit Pages, Manage Banners, Manage Pages, Use Image Manager |
-| `/manage/content/pages` | Create Pages, Edit Pages, Manage Banners, Manage Pages, Use Image Manager |
+| `/manage/content/image-manager` | Add Brands, Edit Brands, Manage Brands |
+| `/manage/content/pages` | Add Brands, Edit Brands, Manage Brands |
 | `/manage/customers` | Manage Customers |
 | `/manage/customers/add` | Add a Customer, Edit Customers, Manage Customers |
 | `/manage/marketing/banners` | Manage Banners |
-| `/manage/marketing/promotion-manager` | Add Promotions, Edit Promotions, Manage Banners, Manage Promotions |
+| `/manage/marketing/promotion-manager` | Manage Promotions |
 | `/manage/marketplace/apps/homepage` | nothing (loads with every permission off) |
 | `/manage/microapps/tax` | nothing (loads with every permission off) |
 | `/manage/orders` | Manage Orders |
 | `/manage/orders/add-order` | Add Orders, Edit Orders, Manage Orders |
 | `/manage/products` | Manage Products |
 | `/manage/products/add` | Create Products, Edit Products, Manage Products |
-| `/manage/products/categories` | Manage Categories, Manage Products |
+| `/manage/products/brands` | Manage Brands |
+| `/manage/products/categories` | Manage Categories, Manage Products (and 1 other minimal set) |
 | `/manage/reports/sales-tax` | Abandoned Cart Save Attempts, Abandoned Carts Report, Add Brands, Add a Customer, Analytics Store Overview, Analytics Store Overview Report, Carts Report, Create Categories, Create Products, Customer Statistics, Customers Report, Delete Brands, Delete Categories, Delete Customers, Delete Orders (Permanently), Delete Orders (Restorable), Delete Products, Delete Translations, Download Digital Products, Edit Brands, Edit Categories, Edit Inventory, Edit Products, Edit Translations, Export Catalog Entities, Export Customers, Export Orders, Export Subscribers, Google Shopping Feed, Google XML Sitemap, Insights Report, List Products on Facebook, List Products on eBay, Manage Abandoned Cart Notifications, Manage Brands, Manage Categories, Manage Customer Store Credit, Manage Email Marketing Settings, Manage Export Templates, Manage News, Manage Price Lists, Manage Products, Manage Shopping Comparison Sites, Marketing Report, Merchandising Report, Order Messages, Order Statistics, Orders Report, Product Options, Product Statistics, Purchase Funnel Report, Read Translations, Real Time Report, Restore Orders, Search Statistics, View Inventory |
 | `/manage/settings-list` | nothing (loads with every permission off) |
-| `/manage/settings/users` | Add Users, Edit Users, Manage Users |
+| `/manage/settings/users` | Manage Users |
 | `/manage/storefront-manager/my-themes` | Design Mode, Store Design |
 
 ## Route by configuration
 
-| Route | analytics | analytics_reports | banners_only | categories_only | content | content_editor | customers_modify | customers_view | design | group_high_risk | group_sales_manager | group_sales_staff | group_system_admin | marketing | none | orders_modify | orders_refund | orders_view | products_modify | products_view | settings | tax_only | users |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/manage/analytics/overview` | no | yes | no | no | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/content/image-manager` | no | no | no | no | yes | yes | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/content/pages` | no | no | no | no | yes | yes | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/customers` | no | no | no | no | no | no | yes | yes | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/customers/add` | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/marketing/banners` | no | no | yes | no | yes | yes | no | no | no | no | no | yes | no | yes | no | no | no | no | no | no | no | no | no |
-| `/manage/marketing/promotion-manager` | no | no | no | no | no | no | no | no | no | no | no | yes | no | yes | no | no | no | no | no | no | no | no | no |
-| `/manage/marketplace/apps/homepage` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `/manage/microapps/tax` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `/manage/orders` | no | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | yes | yes | yes | no | no | no | no | no |
-| `/manage/orders/add-order` | no | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | yes | no | no | no | no | no | no | no |
-| `/manage/products` | no | no | no | yes | no | yes | no | no | no | no | yes | no | no | no | no | no | no | no | yes | yes | no | no | no |
-| `/manage/products/add` | no | no | no | no | no | yes | no | no | no | no | yes | no | no | no | no | no | no | no | yes | no | no | no | no |
-| `/manage/products/categories` | no | no | no | yes | no | yes | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/reports/sales-tax` | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no | no |
-| `/manage/settings-list` | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `/manage/settings/users` | no | no | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | yes |
-| `/manage/storefront-manager/my-themes` | no | no | no | no | no | no | no | no | yes | no | no | no | yes | no | no | no | no | no | no | no | no | no | no |
+| Route | analytics | analytics_reports | banners_only | brands_modify | brands_view | categories_modify | categories_only | categories_view | content | content_editor | customers_modify | customers_view | design | group_high_risk | group_sales_manager | group_sales_staff | group_system_admin | marketing | none | orders_modify | orders_refund | orders_view | products_modify | products_view | promotions_modify | promotions_view | settings | tax_only | users | users_modify | users_view |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/manage/analytics/overview` | no | yes | no | moved | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | moved | no | no | no | no | no | no |
+| `/manage/content/image-manager` | no | no | no | yes | no | no | no | no | yes | yes | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | moved | no | no | no | no | no | no |
+| `/manage/content/pages` | no | no | no | yes | no | no | no | no | yes | yes | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | moved | no | no | no | no | no | no |
+| `/manage/customers` | no | no | no | no | no | no | no | no | no | moved | yes | yes | no | no | no | yes | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no |
+| `/manage/customers/add` | no | no | no | moved | no | no | no | no | no | moved | yes | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no |
+| `/manage/marketing/banners` | no | no | yes | moved | no | no | no | no | yes | yes | no | no | no | no | no | yes | no | yes | no | no | no | no | no | no | moved | no | no | no | no | no | no |
+| `/manage/marketing/promotion-manager` | no | no | no | no | no | no | no | no | no | moved | no | no | no | no | no | yes | no | yes | no | no | no | no | no | no | moved | yes | no | no | no | no | no |
+| `/manage/marketplace/apps/homepage` | yes | yes | yes | yes | moved | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | moved | yes | yes | yes | yes | yes | yes |
+| `/manage/microapps/tax` | yes | yes | yes | no | moved | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | moved | yes | yes | yes | yes | yes | yes |
+| `/manage/orders` | no | no | no | no | no | no | no | no | no | moved | no | no | no | no | no | yes | no | no | no | yes | yes | yes | no | no | no | no | no | no | no | no | no |
+| `/manage/orders/add-order` | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | yes | no | no | no | no | no | no | no | no | no | no | no |
+| `/manage/products` | no | no | no | yes | no | yes | yes | yes | no | moved | no | no | no | no | yes | no | no | no | no | no | no | no | yes | yes | no | no | no | no | no | no | no |
+| `/manage/products/add` | no | no | no | no | no | no | no | no | no | moved | no | no | no | no | yes | no | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no |
+| `/manage/products/brands` | ? | ? | ? | yes | yes | ? | ? | ? | ? | yes | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| `/manage/products/categories` | no | no | no | yes | no | yes | yes | yes | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | ? | no | no | no | no | no | no |
+| `/manage/reports/sales-tax` | no | no | no | moved | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | no | no | moved | no | no | no | no | no | no |
+| `/manage/settings-list` | yes | yes | yes | yes | yes | yes | yes | yes | yes | moved | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | moved | yes | yes | yes | yes | yes | yes |
+| `/manage/settings/users` | no | no | no | moved | no | no | no | no | no | moved | no | no | no | no | no | no | yes | no | no | no | no | no | no | no | moved | no | no | no | yes | yes | yes |
+| `/manage/storefront-manager/my-themes` | no | no | no | no | no | no | no | no | no | no | no | no | yes | no | no | no | yes | no | no | no | no | no | no | no | moved | no | no | no | no | no | no |
 

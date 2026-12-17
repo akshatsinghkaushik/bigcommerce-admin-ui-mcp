@@ -109,6 +109,12 @@ Measured across products, orders, customers, brands, categories and users. A
 reachability probe can never see a modify permission, so a long "opens nothing"
 list is expected and is not evidence the permission is inert.
 
+The action probe is what measures the modify half: keep the view configuration
+and the view-plus-modify configuration, then diff the action lists the same page
+offers under each (`scripts/action-report.py`). Watch out for navigation labels
+in that diff; they appear because the side menu widened, not because the page
+gained a control.
+
 When a reverse row disagrees with the forward table, trust neither: re-run the
 row. `Manage Customers` was once recorded as opening nothing while the forward
 pass reached the customers page; the re-measure agreed with the forward pass.

@@ -46,6 +46,7 @@ ROUTES = [
     ("products", "/manage/products"),
     ("products", "/manage/products/add"),
     ("products", "/manage/products/categories"),
+    ("products", "/manage/products/brands"),
     ("content", "/manage/content/pages"),
     ("content", "/manage/content/image-manager"),
     ("marketing", "/manage/marketing/promotion-manager"),
@@ -312,6 +313,15 @@ CONFIGS = {
         ALL_PERMISSIONS.index("Manage Users"):ALL_PERMISSIONS.index("View AI Settings") + 1
     ],
     "group_high_risk": ALL_PERMISSIONS[ALL_PERMISSIONS.index("View AI MCP Scopes Grants"):],
+    # View/modify pairs, so the action-level gate can be diffed per domain.
+    "brands_view": ["Manage Brands"],
+    "brands_modify": ["Manage Brands", "Add Brands", "Edit Brands"],
+    "categories_view": ["Manage Products", "Manage Categories"],
+    "categories_modify": ["Manage Products", "Manage Categories", "Create Categories", "Edit Categories"],
+    "users_view": ["Manage Users"],
+    "users_modify": ["Manage Users", "Add Users", "Edit Users"],
+    "promotions_view": ["Manage Promotions"],
+    "promotions_modify": ["Manage Promotions", "Add Promotions", "Edit Promotions"],
     "categories_only": ["Manage Products", "Manage Categories"],
     "analytics_reports": ["Analytics Store Overview Report", "Real Time Report", "Orders Report"],
     "design": ["Design Mode", "Store Design"],
@@ -447,7 +457,7 @@ def actions_of(page_text):
         name = line.split('"')[1] if '"' in line else ""
         if name and "Skip to" not in name:
             out.append(name)
-    return out[:40]
+    return out[:200]
 
 
 def probe(profile, routes):

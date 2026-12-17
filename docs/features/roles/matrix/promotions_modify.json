@@ -1,0 +1,117 @@
+{
+  "config": "promotions_modify",
+  "permissions": [
+    "Manage Promotions",
+    "Add Promotions",
+    "Edit Promotions"
+  ],
+  "routes": {
+    "/manage/orders": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders",
+      "actions": []
+    },
+    "/manage/orders/add-order": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/add-order",
+      "actions": []
+    },
+    "/manage/customers": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers",
+      "actions": []
+    },
+    "/manage/customers/add": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers/add",
+      "actions": []
+    },
+    "/manage/products": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products",
+      "actions": []
+    },
+    "/manage/products/add": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add",
+      "actions": []
+    },
+    "/manage/products/categories": {
+      "area": "products",
+      "state": "error",
+      "detail": "ERR timeout"
+    },
+    "/manage/content/pages": {
+      "area": "content",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    },
+    "/manage/content/image-manager": {
+      "area": "content",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    },
+    "/manage/marketing/promotion-manager": {
+      "area": "marketing",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    },
+    "/manage/marketing/banners": {
+      "area": "marketing",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    },
+    "/manage/analytics/overview": {
+      "area": "analytics",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    },
+    "/manage/reports/sales-tax": {
+      "area": "analytics",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    },
+    "/manage/settings-list": {
+      "area": "settings",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    },
+    "/manage/settings/users": {
+      "area": "settings",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    },
+    "/manage/microapps/tax": {
+      "area": "settings",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    },
+    "/manage/storefront-manager/my-themes": {
+      "area": "storefront",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    },
+    "/manage/marketplace/apps/homepage": {
+      "area": "apps",
+      "state": "redirected",
+      "landed": "",
+      "actions": []
+    }
+  }
+}
