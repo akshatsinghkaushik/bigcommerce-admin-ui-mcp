@@ -24,9 +24,15 @@ jobs:
       - name: Install silently
         shell: powershell
         run: |
-          Start-Process -FilePath "$env:RUNNER_TEMP\setup.exe" -ArgumentList '/S' -Wait
-          $exe = Get-ChildItem "$env:PROGRAMFILES" -Recurse -Filter 'bigcommerce-manager-app.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $exe) { throw 'the installer did not place bigcommerce-manager-app.exe' }
+          $p = Start-Process -FilePath "$env:RUNNER_TEMP\setup.exe" -ArgumentList '/S' -PassThru
+          if (-not $p.WaitForExit(180000)) { $p.Kill(); throw 'the installer did not finish in 3 minutes' }
+          "installer exit: $($p.ExitCode)"
+          $roots = @($env:PROGRAMFILES, ${env:ProgramFiles(x86)}, "$env:LOCALAPPDATA\Programs") | Where-Object { $_ -and (Test-Path $_) }
+          foreach ($r in $roots) { "root $r"; Get-ChildItem $r -Directory -ErrorAction SilentlyContinue | Select-Object -First 10 -ExpandProperty Name }
+          $exe = Get-ChildItem -Path $roots -Recurse -Include '*.exe' -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match 'commerce' -and $_.Name -notmatch 'uninstall|updater' } |
+            Select-Object -First 1
+          if (-not $exe) { throw 'no installed executable matched commerce' }
           "found: $($exe.FullName)"
           $exe.FullName | Out-File "$env:RUNNER_TEMP\exe.txt" -NoNewline
       - name: Start it and keep it up
