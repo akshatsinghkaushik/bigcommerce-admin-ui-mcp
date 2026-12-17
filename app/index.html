@@ -12,6 +12,7 @@
       <span id="store" class="chip"></span>
       <span id="bridge" class="chip chip-quiet">connecting</span>
       <span class="spacer"></span>
+      <button id="setup-btn" class="chip chip-quiet" title="Dependencies and setup">setup</button>
       <button id="model-btn" class="chip chip-quiet" title="Model and updates">model</button>
     </header>
     <main>
@@ -46,6 +47,13 @@
       </div>
       <progress id="progress" max="100" value="0" hidden></progress>
       <p id="model-log" class="muted"></p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <dialog id="setup">
+      <h2>Setup</h2>
+      <p class="muted">Everything the app needs at runtime, checked on this machine. The app installs what it can and tells you the one command for what it cannot.</p>
+      <ul id="deps" class="deps"></ul>
+      <p id="setup-log" class="muted"></p>
       <form method="dialog"><button>Close</button></form>
     </dialog>
     <script type="module" src="/src/main.js"></script>

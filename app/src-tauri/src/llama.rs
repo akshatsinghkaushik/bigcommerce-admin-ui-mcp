@@ -137,6 +137,27 @@ impl Model {
     }
 }
 
+/// The newest llama.cpp asset matching a platform hint (macos-arm64, win, ubuntu).
+pub async fn latest_server_asset_for(hint: &str) -> Result<(String, String), String> {
+    let body: Value = reqwest::get(SERVER_RELEASES)
+        .await
+        .map_err(|e| e.to_string())?
+        .json()
+        .await
+        .map_err(|e| e.to_string())?;
+    let tag = body.get("tag_name").and_then(Value::as_str).unwrap_or("latest").to_string();
+    let assets = body.get("assets").and_then(Value::as_array).cloned().unwrap_or_default();
+    let asset = assets
+        .iter()
+        .find(|a| {
+            let name = a.get("name").and_then(Value::as_str).unwrap_or("");
+            name.contains(hint) && name.ends_with(".zip")
+        })
+        .ok_or_else(|| format!("no {hint} archive in release {tag}"))?;
+    let url = asset.get("browser_download_url").and_then(Value::as_str).unwrap_or("").to_string();
+    Ok((tag, url))
+}
+
 /// The newest llama.cpp macOS arm64 asset from the latest release.
 pub async fn latest_server_asset() -> Result<(String, String), String> {
     let body: Value = reqwest::get(SERVER_RELEASES)

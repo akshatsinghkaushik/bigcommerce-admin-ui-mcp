@@ -80,3 +80,9 @@ dialog dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; font
 dialog dt { color: var(--mut); }
 .row { display: flex; gap: 8px; margin-top: 12px; }
 progress { width: 100%; margin-top: 10px; accent-color: var(--accent); }
+
+.deps { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.dep { display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; align-items: center; font-size: 12px; }
+.dep-name { font-weight: 600; }
+.dep-detail { color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dep.ok .dep-name::after { content: " ✓"; color: var(--accent); }

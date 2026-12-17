@@ -4,6 +4,7 @@
 //! uses, so the app adds a face rather than a second implementation.
 
 mod agent;
+mod deps;
 mod llama;
 mod live;
 mod mcp;
@@ -140,6 +141,19 @@ async fn model_download(kind: String, url: Option<String>, app: tauri::AppHandle
 }
 
 #[tauri::command]
+fn deps_status() -> Value {
+    deps::status()
+}
+
+#[tauri::command]
+async fn deps_install(kind: String) -> Value {
+    match deps::install(&kind).await {
+        Ok(value) => value,
+        Err(error) => json!({ "ok": false, "message": error }),
+    }
+}
+
+#[tauri::command]
 async fn update_check() -> Value {
     llama::update_check(env!("CARGO_PKG_VERSION")).await
 }
@@ -176,6 +190,8 @@ fn main() {
             model_download,
             open_path,
             update_check,
+            deps_status,
+            deps_install,
             reset_agent,
         ])
         .setup(|app| {

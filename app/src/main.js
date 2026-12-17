@@ -113,6 +113,7 @@ async function boot() {
     $('bridge').classList.toggle('ready', Boolean(info.status && info.status.includes('"connected": true')));
     renderLive(info.live);
     renderModel(info.model);
+    invoke('deps_status').then(renderDeps).catch(() => {});
     say('agent', 'Connected to the manager. Ask me to do something in the control panel, and I will show every action it takes on the left and in the live view.');
   } catch (error) {
     say('agent', `Could not start the manager: ${error}`);
@@ -167,6 +168,33 @@ $('input').addEventListener('keydown', (event) => {
     event.preventDefault();
     $('composer').requestSubmit();
   }
+});
+
+function renderDeps(status) {
+  const list = $('deps');
+  list.replaceChildren();
+  for (const dep of status.deps || []) {
+    const li = el('li', dep.ok ? 'dep ok' : 'dep');
+    li.append(el('span', 'dep-name', dep.name));
+    li.append(el('span', 'dep-detail', dep.detail));
+    const button = el('button', dep.ok ? '' : 'primary', dep.ok ? 'installed' : 'install');
+    button.disabled = dep.ok;
+    button.onclick = async () => {
+      $('setup-log').textContent = `installing ${dep.name}…`;
+      const result = await invoke('deps_install', { kind: dep.name });
+      $('setup-log').textContent = result.message || '';
+      if (result.url) invoke('open_path', { path: result.url });
+      renderDeps(await invoke('deps_status'));
+    };
+    li.append(button);
+    list.append(li);
+  }
+  $('setup-btn').classList.toggle('ready', (status.deps || []).every((d) => d.ok));
+}
+
+$('setup-btn').addEventListener('click', async () => {
+  renderDeps(await invoke('deps_status'));
+  $('setup').showModal();
 });
 
 $('model-btn').addEventListener('click', async () => {

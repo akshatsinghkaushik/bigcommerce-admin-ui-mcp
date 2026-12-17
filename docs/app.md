@@ -60,6 +60,32 @@ Verified against the local model, both cases:
 A 3B model completes these, and takes detours while doing it. That is why the app
 shows every step instead of only the answer.
 
+## Dependencies, and installing them
+
+The app checks four things on every start and installs the ones it can:
+
+| Dependency | How the app gets it |
+| --- | --- |
+| manager binary | ships inside the app bundle, copied to the data directory on first run so an update can replace it |
+| Chrome | detected at the usual path per platform, or `BC_CHROME`; **never installed silently**, the app names the command and opens the download page |
+| `llama-server` | beside the app, then on `PATH`, else downloaded from the llama.cpp release for this platform (`macos-arm64`, `macos-x64`, `win`, `ubuntu`) and unpacked with the system tool |
+| model | always downloaded, about 2 GB, replaced from the model panel |
+
+The **setup** button in the header lists all four with their resolved paths and an
+Install button per row. The button turns accent-coloured only when everything is
+present, so a machine that is missing Chrome says so before the chat fails.
+
+| Platform | Chrome command the app suggests |
+| --- | --- |
+| macOS | `brew install --cask google-chrome` |
+| Windows | `winget install --id Google.Chrome` |
+| Linux | `sudo apt install google-chrome-stable` |
+
+Everything else is self-contained: the manager is a static Rust binary, the model
+and the llama.cpp server are downloaded into the app's data directory, and
+`unzip` (or PowerShell `Expand-Archive` on Windows) is the only external tool,
+present on every supported system by default.
+
 ## The model
 
 The app owns a llama.cpp server and the GGUF it serves, and offers to replace
@@ -89,6 +115,13 @@ cd app
 npx vite build && npx vite preview --port 4183 &
 node scripts/record-gifs.mjs
 ```
+
+## The icon
+
+The app icon is the BigCommerce mark, rendered from the official SVG at 1024. The
+project is not affiliated with or endorsed by BigCommerce; the mark is used here
+because the app drives their product, and it is the only branded asset in the
+repository.
 
 ## Tests
 
