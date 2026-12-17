@@ -22,6 +22,8 @@ npm install
 npm run tauri dev      # or: npm run tauri build
 ```
 
+![The app: actions, chat, live browser](../docs/media/app/app-tour.gif)
+
 The window opens on three panes:
 
 | Pane | What it is |
@@ -75,6 +77,18 @@ either from the Model panel:
 Default model: Qwen2.5 3B Instruct, Q4_K_M. It is the smallest size that reliably
 emits the tool calls llama-server expects, and it fits on a laptop. A larger model
 is a drop-in replacement: point the panel at another GGUF URL and restart.
+
+## The GIFs
+
+`docs/media/app/app-tour.gif` is recorded from the built app in `?mock=1` mode by
+`app/scripts/record-gifs.mjs`: Playwright drives the real markup and the real
+styles, so what the GIF shows is what ships. Re-record after a UI change:
+
+```bash
+cd app
+npx vite build && npx vite preview --port 4183 &
+node scripts/record-gifs.mjs
+```
 
 ## Tests
 

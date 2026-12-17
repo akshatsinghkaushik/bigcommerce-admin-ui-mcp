@@ -1,5 +1,54 @@
-import { invoke } from '@tauri-apps/api/core';
+import { invoke as tauriInvoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
+
+// `?mock=1` renders the app against fixed data, the same convention the other
+// desktop apps use. It is what the docs GIFs are recorded from, and what the UI
+// smoke test drives, without a native window.
+const MOCK = new URLSearchParams(location.search).has('mock');
+
+const MOCK_STEPS = [
+  { tool: 'bc_status', ok: true, summary: 'products / add' },
+  { tool: 'bc_open', ok: true, summary: 'opened products' },
+  { tool: 'bc_page', ok: true, summary: 'products: 42 elements' },
+  { tool: 'bc_type', ok: true, summary: 'typed into "Filter by Keyword"' },
+  { tool: 'bc_click', ok: true, summary: 'clicked button "Filter"' },
+  { tool: 'bc_query', ok: true, summary: '13 rows for table tbody tr' },
+  { tool: 'bc_next_page', ok: false, summary: 'turned: false, no next control on this page' },
+];
+
+const mockInvoke = async (name, args = {}) => {
+  if (name === 'boot') {
+    return {
+      store: 'https://store-g2h5i5tjyh.mybigcommerce.com',
+      status: '{ "connected": true, "section": "products" }',
+      tools: 18,
+      model: { serverBinary: true, model: true, serverRuns: true, endpoint: 'http://127.0.0.1:8081/v1' },
+      live: mockLive(),
+    };
+  }
+  if (name === 'live_state') return mockLive();
+  if (name === 'model_status') return { serverBinary: true, model: true, serverRuns: true, endpoint: 'http://127.0.0.1:8081/v1' };
+  if (name === 'agent_message') {
+    return {
+      reply: 'Filtered the products list to items with "sample" in the name and read the result: 13 rows came back. The pager has no next control, so that is the whole list.',
+      summary: '6 actions, 1 failed',
+      steps: MOCK_STEPS,
+      live: mockLive(),
+    };
+  }
+  if (name === 'update_check') return { app: { current: '0.1.0', latest: null }, model: { present: true } };
+  if (name === 'model_start') return { ok: true, message: 'already running', status: {} };
+  return {};
+};
+
+const mockLive = () => ({
+  run: '2026-12-17-182600-run',
+  frame: '/mock-frame.jpg',
+  steps: MOCK_STEPS,
+  counts: { events: MOCK_STEPS.length, failed: 1 },
+});
+
+const invoke = MOCK ? mockInvoke : tauriInvoke;
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
