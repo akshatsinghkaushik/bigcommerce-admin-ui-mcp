@@ -19,5 +19,16 @@ else
   echo "no Developer ID on this machine: building unsigned"
 fi
 
-cargo build --release
-npm run tauri build
+# Default to a universal app so Intel and Apple Silicon share one download. A
+# universal app also needs a universal manager resource, which the staging
+# script lipo-joins from these two per-target builds.
+target=${1:-universal-apple-darwin}
+if [ "$target" = "universal-apple-darwin" ]; then
+  rustup target add aarch64-apple-darwin x86_64-apple-darwin >/dev/null
+  cargo build --release --target aarch64-apple-darwin
+  cargo build --release --target x86_64-apple-darwin
+  npm run tauri build -- --target universal-apple-darwin
+else
+  cargo build --release
+  npm run tauri build -- --target "$target"
+fi

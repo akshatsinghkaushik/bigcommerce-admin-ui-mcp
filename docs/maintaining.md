@@ -59,7 +59,8 @@ without anyone remembering to look.
 Tag `v<version>` after bumping the four manifests (`Cargo.toml`,
 `app/src-tauri/Cargo.toml`, `app/src-tauri/tauri.conf.json`, `app/package.json`).
 CI builds Linux and Windows and publishes the bundles; macOS is built here with
-`app/scripts/build-macos.sh` and uploaded to the same release, because this
+`app/scripts/build-macos.sh` (a universal app, so Intel and Apple Silicon share one
+download) and uploaded to the same release, because this
 account's runners refuse macOS jobs.
 
 The script signs when the keychain holds a `Developer ID Application` identity,

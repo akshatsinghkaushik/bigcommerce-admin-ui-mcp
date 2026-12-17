@@ -108,7 +108,8 @@ at another GGUF URL and restart.
 
 ## What was checked, on what
 
-- macOS: the built `.app` launches and quits, from the bundle in `target/release/bundle`.
+- macOS: the built universal `.app` (x86_64 + arm64, manager included) launches
+  and quits from the bundle in `target/universal-apple-darwin/release/bundle`.
 - Linux: on clean Ubuntu 22.04 containers, the published 0.1.3 `.deb` installs as
   `big-commerce-manager` and `/usr/bin/bigcommerce-manager-app` runs under Xvfb
   for 20 seconds without an error, and the `.AppImage` does the same for 25
