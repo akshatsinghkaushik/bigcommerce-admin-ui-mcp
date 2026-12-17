@@ -180,6 +180,15 @@ const __bc = (() => {
           state: stateOf(el),
           inputType: el.type || undefined,
           inTable: el.closest('table') ? true : undefined,
+          row: (() => {
+            // Which row this control lives in, so a probe can count per-row
+            // controls (approve, edit) instead of only page-level actions.
+            let n = el.closest('tr');
+            if (!n) return undefined;
+            const tbody = n.parentElement;
+            if (!tbody) return undefined;
+            return Array.prototype.indexOf.call(tbody.children, n);
+          })(),
           options: el.tagName === 'SELECT' ? Array.from(el.options).slice(0, 60).map((o) => ({ text: coll(o.text).slice(0, 60), value: String(o.value).slice(0, 60), selected: o.selected })) : undefined,
           x: pt.x,
           y: pt.y,

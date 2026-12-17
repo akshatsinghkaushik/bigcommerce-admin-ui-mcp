@@ -512,11 +512,21 @@ def probe(profile, routes):
             state = "redirected"
         else:
             state = "reached"
+        row_actions = []
+        if state == "reached":
+            for line in page.split("\n"):
+                parts = line.split()
+                if len(parts) < 3 or not parts[0].isdigit():
+                    continue
+                if parts[1] not in ("button", "link", "checkbox"):
+                    continue
+                row_actions.append(line.strip())
         results[path] = {
             "area": area,
             "state": state,
             "landed": landed,
             "actions": actions_of(page) if state == "reached" else [],
+            "rows": len(row_actions),
         }
     session.close()
     return results
@@ -567,6 +577,36 @@ def reverse(args):
     return 0
 
 
+def row_probe(config, route):
+    """Count the controls that live inside table rows on one list page.
+
+    A per-row approve or edit control is invisible to a page-level action probe,
+    because the same page offers the same toolbar either way.
+    """
+    import json as _json
+
+    admin = Session(ADMIN_PROFILE)
+    applied = apply_permissions(admin, CONFIGS[config])
+    print("applied:", str(applied)[:120], flush=True)
+    session = Session(USER_PROFILE)
+    session.call("bc_goto", {"path": route}, timeout=60)
+    counts = {}
+    for label, selector in [
+        ("rows", "table tbody tr"),
+        ("rowCheckboxes", "table tbody tr input[type=checkbox]"),
+        ("rowButtons", "table tbody tr button, table tbody tr a"),
+    ]:
+        r = session.call("bc_query", {"selector": selector, "limit": 200}, timeout=40)
+        try:
+            counts[label] = len(_json.loads(r)["rows"])
+        except Exception:
+            counts[label] = None
+    print(config, route, counts, flush=True)
+    session.close()
+    admin.close()
+    return 0
+
+
 def slug(text):
     return "".join(c.lower() if c.isalnum() else "-" for c in text).strip("-")
 
@@ -578,7 +618,11 @@ def main():
     ap.add_argument("--login", action="store_true", help="sign the test profile in before probing")
     ap.add_argument("--resume", action="store_true", help="skip configurations already recorded")
     ap.add_argument("--reverse", action="store_true", help="grant one permission at a time and record what it opens")
+    ap.add_argument("--rows", nargs=2, metavar=("CONFIG", "ROUTE"),
+                    help="count per-row controls on a list page under one configuration")
     args = ap.parse_args()
+    if args.rows:
+        return row_probe(args.rows[0], args.rows[1])
     if args.reverse:
         return reverse(args)
     if args.list:
