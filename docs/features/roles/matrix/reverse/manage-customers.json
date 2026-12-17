@@ -3,34 +3,102 @@
   "routes": {
     "/manage/settings-list": {
       "area": "settings-list",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add",
-      "actions": []
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list",
+      "actions": [
+        "File access (WebDAV)",
+        "Storefront API Playground",
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Expand",
+        "Customers",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
     },
     "/manage/marketplace/apps/homepage": {
       "area": "marketplace",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/categories",
-      "actions": []
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/homepage",
+      "actions": [
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Expand",
+        "Customers",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
     },
     "/manage/customers": {
       "area": "customers",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/pages",
-      "actions": []
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers",
+      "actions": [
+        "Learn more",
+        "Give feedback",
+        "Take me back",
+        "Close",
+        "Take a quick tour",
+        "Read guide instead",
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Collapse",
+        "Customers",
+        "All customers",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
     },
     "/manage/customers/add": {
       "area": "customers",
       "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/image-manager",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers/add",
       "actions": []
     },
     "/manage/customers/groups": {
       "area": "customers",
       "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/promotion-manager",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers/groups",
       "actions": []
     }
   },
-  "opened": []
+  "opened": [
+    "/manage/customers"
+  ]
 }

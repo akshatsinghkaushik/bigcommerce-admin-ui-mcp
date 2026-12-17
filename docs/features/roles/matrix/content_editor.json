@@ -97,6 +97,7 @@
         "toggle menu",
         "More pricing",
         "toggle menu",
+        "Add category",
         "Formats",
         "Font Family",
         "Font Sizes",
@@ -132,8 +133,7 @@
         "Add Modifier Option",
         "toggle menu",
         "+ Add Custom Fields",
-        "Reset",
-        "toggle menu"
+        "Reset"
       ]
     },
     "/manage/products/categories": {

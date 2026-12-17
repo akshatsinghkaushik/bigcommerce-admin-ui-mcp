@@ -1,24 +1,12 @@
 [
-  "Manage Categories",
-  "Create Categories",
-  "Edit Categories",
-  "Delete Categories",
-  "Google Shopping Feed",
   "Google XML Sitemap",
-  "Manage Brands",
-  "Add Brands",
-  "Edit Brands",
-  "Delete Brands",
   "Abandoned Cart Save Attempts",
-  "Manage Shopping Comparison Sites",
   "Manage Form Fields",
   "Add Form Fields",
   "Edit Form Fields",
   "Delete Form Fields",
-  "View Storefront During Maintenance",
   "Manage DNS Records",
   "Manage Data Warehouses",
   "Read Webhooks",
-  "Single Click Apps",
-  "Enable WebDAV"
+  "Single Click Apps"
 ]
