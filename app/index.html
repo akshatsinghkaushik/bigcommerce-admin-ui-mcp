@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BigCommerce Manager</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header id="titlebar">
+      <span class="brand">BigCommerce Manager</span>
+      <span id="store" class="chip"></span>
+      <span id="bridge" class="chip chip-quiet">connecting</span>
+      <span class="spacer"></span>
+      <button id="model-btn" class="chip chip-quiet" title="Model and updates">model</button>
+    </header>
+    <main>
+      <aside id="timeline">
+        <div class="pane-head">Actions <span id="counts" class="muted"></span></div>
+        <ol id="steps"></ol>
+      </aside>
+      <section id="chat">
+        <div class="pane-head">Chat <span id="chat-summary" class="muted"></span></div>
+        <div id="messages"></div>
+        <form id="composer">
+          <textarea id="input" rows="1" placeholder="Ask it to do something in the control panel. Shift+Enter for a new line."></textarea>
+          <button id="send" type="submit">Send</button>
+        </form>
+      </section>
+      <section id="view">
+        <div class="pane-head">Live browser <span id="run" class="muted"></span></div>
+        <div id="frame-wrap"><img id="frame" alt="The browser the agent is driving" /></div>
+        <div id="artifacts" class="muted"></div>
+      </section>
+    </main>
+    <dialog id="model">
+      <h2>Model</h2>
+      <p class="muted">The chat runs on a llama.cpp server the app owns, serving a GGUF it downloads. Both can be replaced without touching the app.</p>
+      <dl id="model-status"></dl>
+      <div class="row">
+        <button id="dl-server">Download llama-server</button>
+        <button id="dl-model">Download model</button>
+        <button id="start-model" class="primary">Start</button>
+      </div>
+      <progress id="progress" max="100" value="0" hidden></progress>
+      <p id="model-log" class="muted"></p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

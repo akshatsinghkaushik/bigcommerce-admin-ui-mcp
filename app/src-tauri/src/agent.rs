@@ -1,0 +1,140 @@
+//! The chat agent.
+//!
+//! A small, explicit loop: give the model the manager's own tool schemas, run
+//! whatever it asks for, feed the results back, and stop when it answers or runs
+//! out of steps. Every step is reported to the UI as it happens, including the
+//! failures, because the point of the app is to show what the agent did and what
+//! went wrong.
+
+use serde_json::{json, Value};
+
+use crate::llama::SERVER_PORT;
+use crate::live;
+use crate::mcp::Manager;
+
+const MAX_STEPS: usize = 8;
+
+const SYSTEM: &str = "You operate the BigCommerce control panel through the tools you are given. \
+Read before you act: call bc_page to see the screen as numbered elements, then act on a ref. Refs \
+expire whenever the page changes, so take a fresh bc_page after every action. Call bc_status first \
+if you are unsure where you are. If a tool returns an error, read it: stale_ref means re-read the \
+page, not_found means the element is not there, and a permission refusal means the signed-in \
+account may not do it. Never claim something changed unless a tool result shows it did. Confirm \
+with the user before publishing, deleting, charging or emailing.";
+
+/// MCP tools are already JSON Schema; the OpenAI shape needs them wrapped.
+fn tool_specs(tools: &[Value]) -> Value {
+    Value::Array(
+        tools
+            .iter()
+            .filter_map(|t| {
+                Some(json!({
+                    "type": "function",
+                    "function": {
+                        "name": t.get("name")?,
+                        "description": t.get("description").cloned().unwrap_or(Value::String(String::new())),
+                        "parameters": t.get("inputSchema").cloned().unwrap_or(json!({"type":"object","properties":{}})),
+                    }
+                }))
+            })
+            .collect(),
+    )
+}
+
+pub struct Step {
+    pub tool: String,
+    pub args: Value,
+    pub ok: bool,
+    pub summary: String,
+}
+
+/// One user turn: model, tools, model again, until it answers.
+pub async fn run_turn(
+    manager: &Manager,
+    history: &mut Vec<Value>,
+    user_text: &str,
+) -> Result<(String, Vec<Step>), String> {
+    let tools = manager.with(|m| m.tools())??;
+    history.push(json!({ "role": "user", "content": user_text }));
+    let mut steps = Vec::new();
+
+    for _ in 0..MAX_STEPS {
+        let mut messages = vec![json!({ "role": "system", "content": SYSTEM })];
+        messages.extend(history.iter().cloned());
+        let body = json!({
+            "model": "local",
+            "messages": messages,
+            "tools": tool_specs(&tools),
+            "tool_choice": "auto",
+            "temperature": 0.2,
+        });
+        let reply: Value = reqwest::Client::new()
+            .post(format!("http://127.0.0.1:{SERVER_PORT}/v1/chat/completions"))
+            .json(&body)
+            .send()
+            .await
+            .map_err(|e| format!("the model server is not answering ({e}); start it from the model panel"))?
+            .json()
+            .await
+            .map_err(|e| e.to_string())?;
+
+        let message = reply
+            .pointer("/choices/0/message")
+            .cloned()
+            .ok_or_else(|| format!("unexpected model reply: {reply}"))?;
+        history.push(message.clone());
+
+        let calls = message.get("tool_calls").and_then(Value::as_array).cloned().unwrap_or_default();
+        if calls.is_empty() {
+            let text = message.get("content").and_then(Value::as_str).unwrap_or("").to_string();
+            return Ok((text, steps));
+        }
+
+        for call in calls {
+            let name = call.pointer("/function/name").and_then(Value::as_str).unwrap_or("").to_string();
+            let args: Value = call
+                .pointer("/function/arguments")
+                .and_then(Value::as_str)
+                .and_then(|s| serde_json::from_str(s).ok())
+                .unwrap_or(json!({}));
+            let result = manager.with(|m| m.call(&name, args.clone()))?;
+            let (text, ok) = match result {
+                Ok(text) => (text, true),
+                Err(text) => (text, false),
+            };
+            steps.push(Step {
+                tool: name.clone(),
+                args: args.clone(),
+                ok,
+                summary: text.chars().take(400).collect(),
+            });
+            history.push(json!({
+                "role": "tool",
+                "tool_call_id": call.get("id").cloned().unwrap_or(Value::Null),
+                "content": text.chars().take(12000).collect::<String>(),
+            }));
+        }
+    }
+    Ok((
+        format!("I stopped after {MAX_STEPS} steps without finishing. The last actions are in the timeline."),
+        steps,
+    ))
+}
+
+/// A short plain-language account of what just happened, for the message bubble.
+pub fn describe(steps: &[Step]) -> String {
+    if steps.is_empty() {
+        return String::new();
+    }
+    let failed = steps.iter().filter(|s| !s.ok).count();
+    format!(
+        "{} action{}, {} failed",
+        steps.len(),
+        if steps.len() == 1 { "" } else { "s" },
+        failed
+    )
+}
+
+pub fn run_artifacts() -> Value {
+    live::artifacts()
+}

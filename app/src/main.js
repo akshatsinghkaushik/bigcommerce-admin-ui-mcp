@@ -1,0 +1,153 @@
+import { invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
+};
+
+const state = { steps: [], busy: false };
+
+function renderSteps(steps) {
+  const list = $('steps');
+  list.replaceChildren();
+  const tail = steps.slice(-80).reverse();
+  for (const step of tail) {
+    const li = el('li', step.ok === false ? 'bad' : '');
+    li.append(el('span', 'tool', step.tool || step.action));
+    const what = step.summary || step.args?.text || step.args?.path || step.args?.selector || step.label || '';
+    li.append(el('span', 'what', String(what)));
+    list.append(li);
+  }
+  const failed = steps.filter((s) => s.ok === false).length;
+  $('counts').textContent = steps.length ? `${steps.length} actions, ${failed} failed` : '';
+}
+
+function renderLive(live) {
+  if (!live) return;
+  $('run').textContent = live.run ? live.run.replace(/^.*-/, '') : 'no run yet';
+  if (live.frame) {
+    $('frame').src = live.frame;
+    $('frame').classList.add('on');
+  }
+  if (live.steps) {
+    state.steps = live.steps;
+    renderSteps(live.steps);
+  }
+}
+
+function say(who, text) {
+  const wrap = el('div', `msg ${who}`);
+  wrap.append(el('div', 'who', who === 'user' ? 'You' : 'Agent'));
+  wrap.append(el('div', 'body', text));
+  $('messages').append(wrap);
+  $('messages').scrollTop = $('messages').scrollHeight;
+  return wrap;
+}
+
+async function refresh() {
+  try {
+    renderLive(await invoke('live_state'));
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function boot() {
+  try {
+    const info = await invoke('boot', { settings: {} });
+    $('store').textContent = info.store ? info.store.replace('https://', '') : 'no store configured';
+    $('bridge').textContent = info.status && info.status.includes('"connected": true') ? 'bridge up' : 'bridge down';
+    $('bridge').classList.toggle('ready', Boolean(info.status && info.status.includes('"connected": true')));
+    renderLive(info.live);
+    renderModel(info.model);
+    say('agent', 'Connected to the manager. Ask me to do something in the control panel, and I will show every action it takes on the left and in the live view.');
+  } catch (error) {
+    say('agent', `Could not start the manager: ${error}`);
+  }
+}
+
+function renderModel(status) {
+  const list = $('model-status');
+  list.replaceChildren();
+  const rows = [
+    ['server binary', status.serverBinary ? 'installed' : 'missing'],
+    ['model file', status.model ? 'present' : 'missing'],
+    ['server', status.serverRuns ? 'running' : 'stopped'],
+    ['endpoint', status.endpoint],
+  ];
+  for (const [k, v] of rows) {
+    list.append(el('dt', '', k));
+    list.append(el('dd', '', v));
+  }
+  $('start-model').disabled = !(status.serverBinary && status.model);
+}
+
+async function send(event) {
+  event.preventDefault();
+  if (state.busy) return;
+  const input = $('input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  say('user', text);
+  const bubble = say('agent', 'Working…');
+  const body = bubble.querySelector('.body');
+  state.busy = true;
+  $('send').disabled = true;
+  try {
+    const result = await invoke('agent_message', { text });
+    body.textContent = result.reply || '(no reply)';
+    $('chat-summary').textContent = result.summary || '';
+    renderLive(result.live);
+  } catch (error) {
+    body.textContent = `That failed: ${error}`;
+  } finally {
+    state.busy = false;
+    $('send').disabled = false;
+    input.focus();
+  }
+}
+
+$('composer').addEventListener('submit', send);
+$('input').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault();
+    $('composer').requestSubmit();
+  }
+});
+
+$('model-btn').addEventListener('click', async () => {
+  renderModel(await invoke('model_status'));
+  $('model').showModal();
+});
+$('start-model').addEventListener('click', async () => {
+  const result = await invoke('model_start');
+  $('model-log').textContent = result.message;
+  renderModel(result.status);
+});
+$('dl-server').addEventListener('click', async () => {
+  $('model-log').textContent = 'downloading llama-server…';
+  const status = await invoke('model_download', { kind: 'server' });
+  renderModel(status);
+  $('model-log').textContent = 'llama-server installed. Unzip it into the app data directory if it arrived as an archive.';
+});
+$('dl-model').addEventListener('click', async () => {
+  $('model-log').textContent = 'downloading the model…';
+  const status = await invoke('model_download', { kind: 'model' });
+  renderModel(status);
+  $('model-log').textContent = 'model ready. Press Start.';
+});
+
+listen('model:progress', (event) => {
+  const { seen, total } = event.payload;
+  const bar = $('progress');
+  bar.hidden = false;
+  bar.value = total ? Math.round((seen / total) * 100) : 0;
+});
+
+boot();
+setInterval(refresh, 1500);

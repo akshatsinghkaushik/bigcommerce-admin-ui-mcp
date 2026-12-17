@@ -1,0 +1,82 @@
+:root {
+  color-scheme: dark;
+  --bg: #111110;
+  --panel: #191918;
+  --panel-2: #1f1f1d;
+  --fg: #ecebe4;
+  --mut: #9a988f;
+  --line: #2a2a27;
+  --accent: #d97706;
+  --bad: #ff8a80;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+header {
+  height: 44px; padding: 0 14px 0 92px; display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--line); -webkit-app-region: drag; background: var(--panel);
+}
+header button, header .chip { -webkit-app-region: no-drag; }
+.brand { font-weight: 600; letter-spacing: -0.01em; }
+.spacer { flex: 1; }
+.chip {
+  font-size: 12px; color: var(--mut); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 999px; background: var(--panel-2);
+}
+.chip-quiet { cursor: pointer; font: inherit; }
+.chip.ready { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 50%, var(--line)); }
+main {
+  flex: 1; display: grid; grid-template-columns: 260px minmax(320px, 1fr) minmax(320px, 1.1fr);
+  min-height: 0;
+}
+section, aside { min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+#view { border-right: 0; }
+.pane-head {
+  padding: 10px 14px; font-size: 12px; text-transform: none; letter-spacing: .01em;
+  color: var(--fg); font-weight: 600; border-bottom: 1px solid var(--line);
+  display: flex; gap: 8px; align-items: baseline;
+}
+.muted { color: var(--mut); font-weight: 400; font-size: 12px; }
+#steps { list-style: none; margin: 0; padding: 6px; overflow: auto; font-size: 12px; }
+#steps li { padding: 6px 8px; border-radius: 8px; display: grid; gap: 2px; }
+#steps li + li { border-top: 1px solid var(--line); }
+#steps .tool { color: var(--accent); font-weight: 600; }
+#steps li.bad .tool { color: var(--bad); }
+#steps .what { color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#messages { flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.msg { max-width: 62ch; }
+.msg .who { font-size: 11px; color: var(--mut); margin-bottom: 4px; }
+.msg.agent .body { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.msg.user { align-self: flex-end; text-align: right; }
+.msg.user .body { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.msg .body { white-space: pre-wrap; }
+#composer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+#input {
+  flex: 1; resize: none; background: var(--panel); color: var(--fg); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 10px 12px; font: inherit; max-height: 160px;
+}
+#input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+button {
+  background: var(--panel-2); color: var(--fg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #16150f; border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+#frame-wrap { flex: 1; display: grid; place-items: center; background: #0b0b0a; min-height: 0; }
+#frame { max-width: 100%; max-height: 100%; object-fit: contain; display: none; }
+#frame.on { display: block; }
+#artifacts { padding: 10px 14px; border-top: 1px solid var(--line); }
+#artifacts a { color: var(--accent); margin-right: 10px; }
+dialog { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; width: 460px; }
+dialog::backdrop { background: #000a; }
+dialog h2 { margin: 0 0 6px; font-size: 15px; }
+dialog dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; font-size: 12px; }
+dialog dt { color: var(--mut); }
+.row { display: flex; gap: 8px; margin-top: 12px; }
+progress { width: 100%; margin-top: 10px; accent-color: var(--accent); }
