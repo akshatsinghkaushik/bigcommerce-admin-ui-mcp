@@ -3,7 +3,7 @@
 # Every sample is a short read-only operation: nothing here saves or deletes.
 set -eu
 
-BIN="${BIN:-bigcommerce-admin-ui-mcp}"
+BIN="${BIN:-bigcommerce-manager}"
 OUT="${OUT:-docs/media}"
 mkdir -p "$OUT"
 

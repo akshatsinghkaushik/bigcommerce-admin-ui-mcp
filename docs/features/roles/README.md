@@ -11,8 +11,8 @@ The measured summary, and the rule all of this produces, is
 
 | Role | Profile | Inventory | Status |
 | --- | --- | --- | --- |
-| Store owner / administrator | `~/.local/share/bigcommerce-admin-ui-mcp/profile` | [../README.md](../README.md) | 100 of 102 routes supported |
-| Content editor (custom) | `~/.local/share/bigcommerce-admin-ui-mcp/profile-editor` | `roles/content-editor/` | 13 of 78 routes reachable, 9 of 18 in the matrix probe, see [content-editor.md](content-editor.md) |
+| Store owner / administrator | `~/.local/share/bigcommerce-manager/profile` | [../README.md](../README.md) | 100 of 102 routes supported |
+| Content editor (custom) | `~/.local/share/bigcommerce-manager/profile-editor` | `roles/content-editor/` | 13 of 78 routes reachable, 9 of 18 in the matrix probe, see [content-editor.md](content-editor.md) |
 | Every other permission set | same profile, permissions edited between runs | [matrix/](matrix/README.md) | 19 configurations measured; [findings.md](matrix/findings.md) says what gates what |
 
 ## The content editor account
@@ -34,8 +34,8 @@ back from the form before saving.
 1. Sign the role's profile in by hand:
 
    ```bash
-   BC_PROFILE=~/.local/share/bigcommerce-admin-ui-mcp/profile-editor \
-     bigcommerce-admin-ui-mcp login open
+   BC_PROFILE=~/.local/share/bigcommerce-manager/profile-editor \
+     bigcommerce-manager login open
    ```
 
    The invite has to be accepted and a password set in that window. The tool
@@ -44,8 +44,8 @@ back from the form before saving.
 2. Inventory as that role, into its own tree:
 
    ```bash
-   BC_PROFILE=~/.local/share/bigcommerce-admin-ui-mcp/profile-editor \
-     bigcommerce-admin-ui-mcp inventory --as content-editor
+   BC_PROFILE=~/.local/share/bigcommerce-manager/profile-editor \
+     bigcommerce-manager inventory --as content-editor
    ```
 
 3. Diff against the administrator inventory. What is missing from a role is the

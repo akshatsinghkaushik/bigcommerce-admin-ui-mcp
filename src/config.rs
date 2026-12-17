@@ -45,11 +45,11 @@ pub fn home() -> PathBuf {
 }
 
 pub fn path() -> PathBuf {
-    home().join(".config/bigcommerce-admin-ui-mcp/config.json")
+    home().join(".config/bigcommerce-manager/config.json")
 }
 
 pub fn default_profile() -> PathBuf {
-    home().join(".local/share/bigcommerce-admin-ui-mcp/profile")
+    home().join(".local/share/bigcommerce-manager/profile")
 }
 
 pub fn load() -> Result<Config> {
@@ -103,7 +103,7 @@ fn update(change: impl FnOnce(&mut FileConfig)) -> Result<()> {
 }
 
 pub fn sessions_root() -> PathBuf {
-    home().join(".local/share/bigcommerce-admin-ui-mcp/sessions")
+    home().join(".local/share/bigcommerce-manager/sessions")
 }
 
 pub fn no_store_error() -> AppError {

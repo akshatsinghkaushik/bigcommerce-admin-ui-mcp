@@ -5,9 +5,9 @@
 # your profile, then checks Chrome and installs ffmpeg if winget can.
 $ErrorActionPreference = 'Stop'
 
-$Repo = 'https://github.com/akshatsinghkaushik/bigcommerce-admin-ui-mcp'
-$Dir = Join-Path $env:LOCALAPPDATA 'bigcommerce-admin-ui-mcp\src'
-$BinDir = Join-Path $env:LOCALAPPDATA 'bigcommerce-admin-ui-mcp\bin'
+$Repo = 'https://github.com/akshatsinghkaushik/bigcommerce-manager'
+$Dir = Join-Path $env:LOCALAPPDATA 'bigcommerce-manager\src'
+$BinDir = Join-Path $env:LOCALAPPDATA 'bigcommerce-manager\bin'
 
 function Say($message) { Write-Host "`n== $message" -ForegroundColor Cyan }
 
@@ -35,8 +35,8 @@ if (Test-Path (Join-Path $Dir '.git')) {
 Say '3/4 build'
 cargo build --release --manifest-path (Join-Path $Dir 'Cargo.toml')
 New-Item -ItemType Directory -Force -Path $BinDir | Out-Null
-$exe = Join-Path $BinDir 'bigcommerce-admin-ui-mcp.exe'
-Copy-Item (Join-Path $Dir 'target\release\bigcommerce-admin-ui-mcp.exe') $exe -Force
+$exe = Join-Path $BinDir 'bigcommerce-manager.exe'
+Copy-Item (Join-Path $Dir 'target\release\bigcommerce-manager.exe') $exe -Force
 Write-Host "installed $exe"
 
 Say '4/4 checks'
@@ -52,7 +52,7 @@ Write-Host @"
 
 Two steps left:
 
-  bigcommerce-admin-ui-mcp config --store https://store-abc.mybigcommerce.com
-  bigcommerce-admin-ui-mcp login open      # sign in once in the window that opens
+  bigcommerce-manager config --store https://store-abc.mybigcommerce.com
+  bigcommerce-manager login open      # sign in once in the window that opens
 
 "@

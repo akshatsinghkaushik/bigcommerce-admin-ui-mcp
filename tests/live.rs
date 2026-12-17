@@ -6,7 +6,7 @@
 use std::process::Command;
 
 fn op(args: &[&str]) -> (bool, String) {
-    let out = Command::new(env!("CARGO_BIN_EXE_bigcommerce-admin-ui-mcp"))
+    let out = Command::new(env!("CARGO_BIN_EXE_bigcommerce-manager"))
         .args(args)
         .output()
         .expect("run the binary");

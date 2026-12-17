@@ -15,7 +15,7 @@ recording.
 Regenerate them against a signed-in profile:
 
 ```bash
-BIN=./target/release/bigcommerce-admin-ui-mcp sh scripts/make-samples.sh
+BIN=./target/release/bigcommerce-manager sh scripts/make-samples.sh
 ```
 
 Each sample is a read-only operation. The script records a run, converts the

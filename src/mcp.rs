@@ -46,7 +46,7 @@ fn handle(ops: &mut AdminOps, msg: &Value) -> Option<Value> {
                     "tools": { "listChanged": false },
                     "resources": { "subscribe": false, "listChanged": false },
                 },
-                "serverInfo": { "name": "bigcommerce-admin-ui-mcp", "version": env!("CARGO_PKG_VERSION") },
+                "serverInfo": { "name": "bigcommerce-manager", "version": env!("CARGO_PKG_VERSION") },
                 "instructions": INSTRUCTIONS,
             }))
         }
@@ -438,7 +438,7 @@ fn tools() -> Value {
         {
             "name": "bc_config",
             "title": "Configure the store",
-            "description": "Show or set the store URL this server drives. Persists to ~/.config/bigcommerce-admin-ui-mcp/config.json.",
+            "description": "Show or set the store URL this server drives. Persists to ~/.config/bigcommerce-manager/config.json.",
             "inputSchema": { "type": "object", "properties": { "store": { "type": "string" } } },
             "annotations": {}
         }

@@ -29,10 +29,10 @@ import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-BIN = ROOT / "target/release/bigcommerce-admin-ui-mcp"
-ADMIN = pathlib.Path.home() / ".local/share/bigcommerce-admin-ui-mcp/profile"
-USER = pathlib.Path.home() / ".local/share/bigcommerce-admin-ui-mcp/profile-editor"
-CREDS = pathlib.Path.home() / ".config/bigcommerce-admin-ui-mcp/editor-profile.json"
+BIN = ROOT / "target/release/bigcommerce-manager"
+ADMIN = pathlib.Path.home() / ".local/share/bigcommerce-manager/profile"
+USER = pathlib.Path.home() / ".local/share/bigcommerce-manager/profile-editor"
+CREDS = pathlib.Path.home() / ".config/bigcommerce-manager/editor-profile.json"
 OUT = ROOT / "docs/features/roles/matrix/writes.md"
 
 CREATE_SET = ["Manage Brands", "Add Brands", "Edit Brands"]

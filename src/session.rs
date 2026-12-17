@@ -509,7 +509,7 @@ pub struct Pointer {
 }
 
 fn pointer_path() -> PathBuf {
-    config::home().join(".local/state/bigcommerce-admin-ui-mcp/current.json")
+    config::home().join(".local/state/bigcommerce-manager/current.json")
 }
 
 pub fn read_pointer() -> Option<Pointer> {
@@ -528,7 +528,7 @@ pub fn write_pointer(dir: &Path) -> Result<()> {
 }
 
 fn last_url_path() -> PathBuf {
-    config::home().join(".local/state/bigcommerce-admin-ui-mcp/last-url.txt")
+    config::home().join(".local/state/bigcommerce-manager/last-url.txt")
 }
 
 /// Remember the page so the next process picks up where this one stopped.

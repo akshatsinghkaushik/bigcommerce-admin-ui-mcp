@@ -1,13 +1,13 @@
 [package]
-name = "bigcommerce-admin-ui-mcp"
+name = "bigcommerce-manager"
 version = "0.1.0"
 edition = "2024"
 description = "MCP server that drives the BigCommerce control panel in a headless Chrome it owns, with step by step audit logging and video recording"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/akshatsinghkaushik/bigcommerce-admin-ui-mcp"
+repository = "https://github.com/akshatsinghkaushik/bigcommerce-manager"
 
 [[bin]]
-name = "bigcommerce-admin-ui-mcp"
+name = "bigcommerce-manager"
 path = "src/main.rs"
 
 [dependencies]

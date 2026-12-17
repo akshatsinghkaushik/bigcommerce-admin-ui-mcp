@@ -5,7 +5,7 @@ is stdio JSON-RPC, so any harness that speaks MCP can run it.
 
 ```mermaid
 flowchart LR
-    A[Agent or CLI] -->|MCP tools over stdio| S[bigcommerce-admin-ui-mcp]
+    A[Agent or CLI] -->|MCP tools over stdio| S[bigcommerce-manager]
     S -->|DevTools protocol over ws| C[Headless Chrome]
     C -->|page + same-origin iframe| P[Control panel]
     S -->|audit.jsonl, steps, frames| R[Run folder]
@@ -74,7 +74,7 @@ quiet samples are required before an action is considered finished.
 ## The browser
 
 `src/browser.rs` starts Chrome with `--headless=new` on the profile in
-`~/.local/share/bigcommerce-admin-ui-mcp/profile`, reads `DevToolsActivePort`,
+`~/.local/share/bigcommerce-manager/profile`, reads `DevToolsActivePort`,
 and attaches over a WebSocket. A second process on the same profile joins the
 running browser instead of starting another one, which is how the CLI and a live
 MCP session share a single window. A browser that accepts the socket and then

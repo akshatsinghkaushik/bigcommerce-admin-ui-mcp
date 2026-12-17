@@ -1,4 +1,4 @@
-# bigcommerce-admin-ui-mcp
+# bigcommerce-manager
 
 A local MCP server that drives the BigCommerce control panel in a headless
 Chrome it owns, and leaves a step by step record of everything it did.
@@ -12,16 +12,16 @@ recorded, so a run can be reviewed afterwards instead of taken on trust.
 **macOS or Linux**
 
 ```bash
-git clone https://github.com/akshatsinghkaushik/bigcommerce-admin-ui-mcp
-cd bigcommerce-admin-ui-mcp
+git clone https://github.com/akshatsinghkaushik/bigcommerce-manager
+cd bigcommerce-manager
 ./scripts/install.sh
 ```
 
 **Windows** (PowerShell)
 
 ```powershell
-git clone https://github.com/akshatsinghkaushik/bigcommerce-admin-ui-mcp
-cd bigcommerce-admin-ui-mcp
+git clone https://github.com/akshatsinghkaushik/bigcommerce-manager
+cd bigcommerce-manager
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 ```
 
@@ -36,15 +36,15 @@ ffmpeg   ok      /opt/homebrew/bin/ffmpeg
 Then, two commands:
 
 ```bash
-bigcommerce-admin-ui-mcp config --store https://store-abc.mybigcommerce.com
-bigcommerce-admin-ui-mcp login open
+bigcommerce-manager config --store https://store-abc.mybigcommerce.com
+bigcommerce-manager login open
 ```
 
 A Chrome window opens at your store. Sign in, then call `bc_login` with
 `{"action": "done"}` from your agent, or run:
 
 ```bash
-bigcommerce-admin-ui-mcp login done
+bigcommerce-manager login done
 ```
 
 It should answer `"signedIn": true`. That is the whole setup. The profile keeps
@@ -58,7 +58,7 @@ Add this to your agent's MCP config, with the path the installer printed:
 {
   "mcpServers": {
     "bigcommerce-admin": {
-      "command": "/Users/you/.local/bin/bigcommerce-admin-ui-mcp"
+      "command": "/Users/you/.local/bin/bigcommerce-manager"
     }
   }
 }
@@ -69,7 +69,7 @@ ask for `bc_status`; it answers with the store, the browser and the current page
 
 ## What a run leaves behind
 
-Each run writes to `~/.local/share/bigcommerce-admin-ui-mcp/sessions/<run>/`:
+Each run writes to `~/.local/share/bigcommerce-manager/sessions/<run>/`:
 
 | File | For |
 | --- | --- |
@@ -81,7 +81,7 @@ Each run writes to `~/.local/share/bigcommerce-admin-ui-mcp/sessions/<run>/`:
 
 Both reports and the video are built automatically when the run stops. Ask the
 agent for `bc_session` with `{"action": "stop"}`, or run
-`bigcommerce-admin-ui-mcp session stop`. It returns the paths.
+`bigcommerce-manager session stop`. It returns the paths.
 
 ## Tools
 
@@ -113,14 +113,14 @@ over the DevTools protocol.
 | --- | --- | --- |
 | `chrome   missing` from `setup` | Chrome or Chromium not installed | install Chrome, or set `BC_CHROME` to the binary |
 | `"signedIn": false` after `login done` | the sign-in did not finish, or the store signed out | run `login open` again and finish signing in |
-| `browser_launch: Chrome did not open a debugging port` | a previous browser still owns the profile | `bigcommerce-admin-ui-mcp login restart` |
-| `video.mp4` is missing | ffmpeg not found | run `bigcommerce-admin-ui-mcp setup`, or install ffmpeg yourself |
+| `browser_launch: Chrome did not open a debugging port` | a previous browser still owns the profile | `bigcommerce-manager login restart` |
+| `video.mp4` is missing | ffmpeg not found | run `bigcommerce-manager setup`, or install ffmpeg yourself |
 | `stale_ref` from `bc_click` | the page changed since the last read | call `bc_page` again, then act |
 | `not_found` for a visible element | the element is inside a cross-origin frame | out of scope; see Limits |
 
 ## Configuration
 
-`~/.config/bigcommerce-admin-ui-mcp/config.json` holds `storeUrl`, `profile`,
+`~/.config/bigcommerce-manager/config.json` holds `storeUrl`, `profile`,
 `headless` and `keepFrames`. Environment overrides:
 
 | Variable | Effect |
@@ -140,7 +140,7 @@ navigation, plus one level down for sections that hide their pages behind a
 landing page. To refresh it against your own store:
 
 ```bash
-bigcommerce-admin-ui-mcp crawl   # needs the signed-in profile
+bigcommerce-manager crawl   # needs the signed-in profile
 cargo build --release            # the map is embedded in the binary
 ```
 

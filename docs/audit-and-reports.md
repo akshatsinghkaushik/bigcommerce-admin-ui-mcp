@@ -7,7 +7,7 @@ and `video.mp4` of the screen.
 ## The run folder
 
 ```
-~/.local/share/bigcommerce-admin-ui-mcp/sessions/2026-12-16-101500-run/
+~/.local/share/bigcommerce-manager/sessions/2026-12-16-101500-run/
   audit.jsonl      one line per tool call, append only
   steps/           PNG of each call that could have changed the page
   frames/          screencast frames (removed once the video is built)
@@ -19,7 +19,7 @@ and `video.mp4` of the screen.
 ```
 
 A run is shared across processes through
-`~/.local/state/bigcommerce-admin-ui-mcp/current.json`, so a CLI call and an MCP
+`~/.local/state/bigcommerce-manager/current.json`, so a CLI call and an MCP
 session land in the same folder. It lapses after six hours of inactivity, or when
 `bc_session stop` finalises it.
 
@@ -116,7 +116,7 @@ the fastest way to see the shape of the output before you produce one.
 ## Reading a run later
 
 ```bash
-bigcommerce-admin-ui-mcp session log      # last 50 audited steps
-bigcommerce-admin-ui-mcp session list     # recent runs
-bigcommerce-admin-ui-mcp session stop     # finalise: reports and video
+bigcommerce-manager session log      # last 50 audited steps
+bigcommerce-manager session list     # recent runs
+bigcommerce-manager session stop     # finalise: reports and video
 ```

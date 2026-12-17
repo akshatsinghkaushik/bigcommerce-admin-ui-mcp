@@ -23,9 +23,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-BIN = os.path.join(HERE, "..", "target/release/bigcommerce-admin-ui-mcp")
-ADMIN = os.path.expanduser("~/.local/share/bigcommerce-admin-ui-mcp/profile")
-USER = os.path.expanduser("~/.local/share/bigcommerce-admin-ui-mcp/profile-editor")
+BIN = os.path.join(HERE, "..", "target/release/bigcommerce-manager")
+ADMIN = os.path.expanduser("~/.local/share/bigcommerce-manager/profile")
+USER = os.path.expanduser("~/.local/share/bigcommerce-manager/profile-editor")
 
 # Permission sets the run needs. The harness owns the knowledge of labels.
 CREATE_SET = ["Manage Brands", "Add Brands", "Edit Brands"]

@@ -63,8 +63,8 @@ loudly instead of quietly.
 ## Regenerating it
 
 ```bash
-bigcommerce-admin-ui-mcp crawl                      # the route map
-bigcommerce-admin-ui-mcp inventory                  # the feature inventory
+bigcommerce-manager crawl                      # the route map
+bigcommerce-manager inventory                  # the feature inventory
 python3 scripts/permission-matrix.py                # page level, every configuration
 python3 scripts/permission-matrix.py --reverse      # one permission at a time
 python3 scripts/action-report.py > docs/features/roles/matrix/actions.md

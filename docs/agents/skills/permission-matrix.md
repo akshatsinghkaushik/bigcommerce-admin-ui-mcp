@@ -21,7 +21,7 @@ They are embedded in the binary at build time, so each rebuild needs a
 1. **What changed upstream**
 
    ```bash
-   bigcommerce-admin-ui-mcp changelog
+   bigcommerce-manager changelog
    ```
 
    New entries since `docs/features/_changelog.json`. A permission change or a
@@ -30,7 +30,7 @@ They are embedded in the binary at build time, so each rebuild needs a
 2. **Did the navigation change**
 
    ```bash
-   bigcommerce-admin-ui-mcp crawl
+   bigcommerce-manager crawl
    cargo build --release
    ```
 
@@ -40,7 +40,7 @@ They are embedded in the binary at build time, so each rebuild needs a
 3. **Did any page change** (run as the administrator)
 
    ```bash
-   bigcommerce-admin-ui-mcp inventory          # about 12 minutes, every route
+   bigcommerce-manager inventory          # about 12 minutes, every route
    ```
 
    A page that flips `[Supported]` to `[Todo]` is either a platform change or a
@@ -51,8 +51,8 @@ They are embedded in the binary at build time, so each rebuild needs a
    First check the user form for new permission labels:
 
    ```bash
-   BC_PROFILE=~/.local/share/bigcommerce-admin-ui-mcp/profile \
-     bigcommerce-admin-ui-mcp page --mode elements --max 200
+   BC_PROFILE=~/.local/share/bigcommerce-manager/profile \
+     bigcommerce-manager page --mode elements --max 200
    # on /manage/settings/users/3/edit, every permission is a labelled checkbox
    ```
 

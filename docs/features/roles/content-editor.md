@@ -7,7 +7,7 @@ the inventory wrote while signed in as this account.
 ## The account
 
 - email `ghostlesssshell+bc-editor@gmail.com`, active, on its own Chrome profile
-  (`~/.local/share/bigcommerce-admin-ui-mcp/profile-editor`)
+  (`~/.local/share/bigcommerce-manager/profile-editor`)
 - permissions, and nothing else: products (manage, create, edit, options,
   categories, brands), storefront content (pages, banners, image manager)
 - absent by design: orders, customers, reviews, promotions, settings, users,
@@ -138,15 +138,15 @@ permission behind each page.
 
 The invite was accepted and a password set through the control panel, driven by
 the MCP itself, and the profile then signed in. The password lives in
-`~/.config/bigcommerce-admin-ui-mcp/editor-profile.json` with mode 600, outside
+`~/.config/bigcommerce-manager/editor-profile.json` with mode 600, outside
 this repository, and nothing in the tool or the docs depends on it: the account
 and the profile are what the workflow needs, and both are replaceable.
 
 Re-run with:
 
 ```bash
-BC_PROFILE=~/.local/share/bigcommerce-admin-ui-mcp/profile-editor \
-  bigcommerce-admin-ui-mcp inventory --as content-editor
+BC_PROFILE=~/.local/share/bigcommerce-manager/profile-editor \
+  bigcommerce-manager inventory --as content-editor
 python3 scripts/role-diff.py docs/features/_inventory.json \
   docs/features/roles/content-editor/_inventory.json
 ```

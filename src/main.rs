@@ -53,7 +53,7 @@ fn serve() -> Result<i32> {
 
 fn usage() {
     println!(
-        "bigcommerce-admin-ui-mcp {}\n\n\
+        "bigcommerce-manager {}\n\n\
          With no arguments: MCP server on stdio, driving headless Chrome with a\n\
          persistent profile.\n\n\
          CLI:\n  \
@@ -111,10 +111,10 @@ fn setup() -> Result<i32> {
     }
     let cfg = config::load()?;
     if cfg.store_url.is_empty() {
-        println!("\nnext     set your store:  bigcommerce-admin-ui-mcp config --store https://store-abc.mybigcommerce.com");
+        println!("\nnext     set your store:  bigcommerce-manager config --store https://store-abc.mybigcommerce.com");
     }
-    println!("         sign in once:    bigcommerce-admin-ui-mcp login open");
-    let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_else(|_| "bigcommerce-admin-ui-mcp".into());
+    println!("         sign in once:    bigcommerce-manager login open");
+    let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_else(|_| "bigcommerce-manager".into());
     println!(
         "\nMCP config for Claude Code, Cursor or OpenCode:\n\n  \"bigcommerce-admin\": {{ \"command\": \"{exe}\" }}\n"
     );

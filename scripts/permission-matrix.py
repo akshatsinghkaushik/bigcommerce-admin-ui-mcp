@@ -13,11 +13,11 @@ actually depends on.
 
 Needs two signed-in profiles:
 
-    ~/.local/share/bigcommerce-admin-ui-mcp/profile          (administrator)
-    ~/.local/share/bigcommerce-admin-ui-mcp/profile-editor   (the test account)
+    ~/.local/share/bigcommerce-manager/profile          (administrator)
+    ~/.local/share/bigcommerce-manager/profile-editor   (the test account)
 
 and the test account's password at
-~/.config/bigcommerce-admin-ui-mcp/editor-profile.json (mode 600). Nothing here
+~/.config/bigcommerce-manager/editor-profile.json (mode 600). Nothing here
 prints or stores a credential anywhere else.
 """
 import argparse
@@ -29,10 +29,10 @@ import sys
 from pathlib import Path
 
 HOME = Path.home()
-BIN = Path(__file__).resolve().parent.parent / "target/release/bigcommerce-admin-ui-mcp"
-ADMIN_PROFILE = HOME / ".local/share/bigcommerce-admin-ui-mcp/profile"
-USER_PROFILE = HOME / ".local/share/bigcommerce-admin-ui-mcp/profile-editor"
-CREDENTIALS = HOME / ".config/bigcommerce-admin-ui-mcp/editor-profile.json"
+BIN = Path(__file__).resolve().parent.parent / "target/release/bigcommerce-manager"
+ADMIN_PROFILE = HOME / ".local/share/bigcommerce-manager/profile"
+USER_PROFILE = HOME / ".local/share/bigcommerce-manager/profile-editor"
+CREDENTIALS = HOME / ".config/bigcommerce-manager/editor-profile.json"
 TEST_EMAIL = "ghostlesssshell+bc-editor@gmail.com"
 OUT = Path(__file__).resolve().parent.parent / "docs/features/roles/matrix"
 

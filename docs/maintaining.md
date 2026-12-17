@@ -8,7 +8,7 @@ snapshot. Each has a command, and each is safe to re-run.
 The side navigation, crawled. Re-run when sections or sub-pages change:
 
 ```bash
-bigcommerce-admin-ui-mcp crawl
+bigcommerce-manager crawl
 cargo build --release        # the map is embedded in the binary
 ```
 
@@ -18,9 +18,9 @@ Walks every route in the map and records what each page offers, with a status
 tag. This is the slow one: about one page every six seconds.
 
 ```bash
-bigcommerce-admin-ui-mcp inventory              # every route, about 12 minutes
-bigcommerce-admin-ui-mcp inventory --retry      # only the pages not yet supported
-bigcommerce-admin-ui-mcp inventory --only add   # one matching route, for a fix
+bigcommerce-manager inventory              # every route, about 12 minutes
+bigcommerce-manager inventory --retry      # only the pages not yet supported
+bigcommerce-manager inventory --only add   # one matching route, for a fix
 ```
 
 `--retry` is the one to use while working through the tail: it keeps every page
@@ -36,8 +36,8 @@ date line followed by a title. The first run writes the snapshot; later runs
 report only entries that are not in it.
 
 ```bash
-bigcommerce-admin-ui-mcp changelog            # what is new since the snapshot
-bigcommerce-admin-ui-mcp changelog --update   # accept the current list
+bigcommerce-manager changelog            # what is new since the snapshot
+bigcommerce-manager changelog --update   # accept the current list
 ```
 
 A weekly job runs the first form and appends the result to
