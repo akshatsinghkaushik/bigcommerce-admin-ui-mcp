@@ -21,6 +21,10 @@ PAIRS = [
     ("categories_view", "categories_modify", "/manage/products/categories", "Categories"),
     ("users_view", "users_modify", "/manage/settings/users", "Users"),
     ("promotions_view", "promotions_modify", "/manage/marketing/promotion-manager", "Promotions"),
+    ("pages_view", "pages_modify", "/manage/content/pages", "Pages"),
+    ("inventory_view", "inventory_modify", "/manage/microapps/inventory-settings-ui", "Inventory"),
+    ("reviews_view", "reviews_modify", "/manage/products/product-reviews", "Reviews"),
+    ("locations_view", "locations_modify", "/manage/microapps/inventory-locations-app", "Locations"),
 ]
 
 # Navigation labels that appear because a different permission widened the side
@@ -62,7 +66,12 @@ def main():
         if nav:
             cell += f" (plus navigation: {', '.join(nav)})"
         create_word = any(w in x.lower() for x in ui for w in ("add", "create", "new"))
-        gate = "the create/add permission" if create_word else "not a create control, see the note"
+        if not ui:
+            gate = "no difference observed"
+        elif create_word:
+            gate = "the create/add permission"
+        else:
+            gate = "not a create control, see the note"
         out.append(f"| {label} | {len(a)} | {cell} | {gate} |")
     out.append("\n## Reading it\n")
     out.append(
@@ -71,6 +80,11 @@ def main():
         "on users, `Create a Category` on categories. That is the action-level gate the\n"
         "page-level matrix cannot show, and it is the measurement the 85 permissions\n"
         "which open no page need.\n\n"
+        "Three areas show no difference at all: Inventory, Reviews and Locations\n"
+        "(whose page does not load directly under either configuration). For reviews\n"
+        "that is informative rather than a failure: `Manage Reviews` and `Approve\n"
+        "Selected` produce the same toolbar, so approval is a per-row control the\n"
+        "probe does not enumerate rather than a page-level one.\n\n"
         "One area breaks the pattern. Promotions gains a dismissable setup notice and a\n"
         "guide link rather than a create control, so either the create flow lives on\n"
         "another route or the notice stands in for it. That is recorded as an open\n"

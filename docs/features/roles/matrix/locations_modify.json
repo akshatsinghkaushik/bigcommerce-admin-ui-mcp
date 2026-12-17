@@ -1,0 +1,191 @@
+{
+  "config": "locations_modify",
+  "permissions": [
+    "View Locations",
+    "Create Locations",
+    "Edit Locations"
+  ],
+  "routes": {
+    "/manage/orders": {
+      "area": "orders",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders",
+      "actions": []
+    },
+    "/manage/orders/add-order": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products",
+      "actions": []
+    },
+    "/manage/customers": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add",
+      "actions": []
+    },
+    "/manage/customers/add": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/categories",
+      "actions": []
+    },
+    "/manage/products": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/brands",
+      "actions": []
+    },
+    "/manage/products/add": {
+      "area": "products",
+      "state": "redirected",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/product-reviews",
+      "actions": []
+    },
+    "/manage/products/categories": {
+      "area": "products",
+      "state": "redirected",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage",
+      "actions": []
+    },
+    "/manage/products/brands": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/brands",
+      "actions": []
+    },
+    "/manage/products/product-reviews": {
+      "area": "products",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/product-reviews",
+      "actions": [
+        "Delete Selected",
+        "Approve Selected",
+        "Disapprove Selected",
+        "Clear filter",
+        "Filter",
+        "Product",
+        "Product",
+        "Rating",
+        "Rating",
+        "Posted By",
+        "Posted By",
+        "Date",
+        "Date",
+        "Status",
+        "Status",
+        "[Sample] Orbit Terrarium - Large",
+        "Options",
+        "[Sample] 1 L Le Parfait Jar",
+        "Options",
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Collapse",
+        "Products",
+        "Reviews",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    },
+    "/manage/microapps/inventory-locations-app": {
+      "area": "locations",
+      "state": "redirected",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/dashboard",
+      "actions": []
+    },
+    "/manage/microapps/inventory-settings-ui": {
+      "area": "settings",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/inventory-settings-ui",
+      "actions": [
+        "Settings",
+        "toggle menu",
+        "toggle menu",
+        "toggle menu",
+        "toggle menu",
+        "Learn more",
+        "Add new message",
+        "Cancel",
+        "Save",
+        "Open Resource Center"
+      ]
+    },
+    "/manage/content/pages": {
+      "area": "content",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/promotion-manager",
+      "actions": []
+    },
+    "/manage/content/image-manager": {
+      "area": "content",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/banners",
+      "actions": []
+    },
+    "/manage/marketing/promotion-manager": {
+      "area": "marketing",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/overview",
+      "actions": []
+    },
+    "/manage/marketing/banners": {
+      "area": "marketing",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/reports/sales-tax",
+      "actions": []
+    },
+    "/manage/analytics/overview": {
+      "area": "analytics",
+      "state": "redirected",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list",
+      "actions": []
+    },
+    "/manage/reports/sales-tax": {
+      "area": "analytics",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/users",
+      "actions": []
+    },
+    "/manage/settings-list": {
+      "area": "settings",
+      "state": "redirected",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/tax",
+      "actions": []
+    },
+    "/manage/settings/users": {
+      "area": "settings",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/my-themes",
+      "actions": []
+    },
+    "/manage/microapps/tax": {
+      "area": "settings",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/tax",
+      "actions": []
+    },
+    "/manage/storefront-manager/my-themes": {
+      "area": "storefront",
+      "state": "error",
+      "detail": "ERR timeout"
+    },
+    "/manage/marketplace/apps/homepage": {
+      "area": "apps",
+      "state": "redirected",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/my-themes",
+      "actions": []
+    }
+  }
+}
