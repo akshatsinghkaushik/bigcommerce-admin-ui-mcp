@@ -4,6 +4,9 @@ The same control panel at a different permission level is a different panel.
 This folder holds one inventory per role, each taken while signed in as that
 role, so "what can this person do" is a diff rather than an opinion.
 
+The measured summary, and the rule all of this produces, is
+[../permission-map.md](../permission-map.md).
+
 ## What exists
 
 | Role | Profile | Inventory | Status |

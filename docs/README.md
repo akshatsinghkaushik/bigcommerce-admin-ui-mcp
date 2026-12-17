@@ -4,6 +4,7 @@
 | --- | --- |
 | [Getting started](../README.md#quickstart) | install, sign in, connect an agent |
 | [features/](features/README.md) | every control panel page, what it offers, and whether the driver can act on it |
+| [features/permission-map.md](features/permission-map.md) | what each permission actually does, measured at page, action and write level |
 | [operations/](operations/README.md) | task recipes: what to ask an agent, and the steps it takes |
 | [architecture.md](architecture.md) | how the driver works: browser, frames, input, screenshots |
 | [audit-and-reports.md](audit-and-reports.md) | the audit line, both reports, the network map, the video |

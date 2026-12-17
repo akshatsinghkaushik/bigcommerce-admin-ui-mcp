@@ -69,16 +69,42 @@ name are still different roles; match on the role id, not the label.
 3. Never use this reference to plan around a permission the account does not
    have. Ask the human to act as an account that does.
 
-## Observed: a products-only role
+## Measured, not assumed
 
-A user with products and storefront content, and nothing else, reached 13 of the
-78 routes an administrator reaches: products 6 of 13, content 2 of 3, the B2B,
-Financing and Settings landing pages, and one microapp. Everything under orders,
-customers, settings, microapps and marketplace was refused.
+Three levels were measured on a scratch store by driving the control panel as one
+staff account with different permission sets. The full tables are
+`docs/features/roles/matrix/`; this is the part worth carrying in the tool.
 
-The full matrix, including every denied route, is
-`docs/features/roles/content-editor.md`. It was produced by driving the control
-panel as that account, not by reading a permission table.
+### The rule
+
+**`Manage X` gates the page. `Create` / `Add X` gates the control that starts a
+write on it. `Edit` and `Delete` gate the actions inside a record.**
+
+Measured across products, orders, customers, brands, categories, users and pages:
+a role with only `Manage Products` sees the product list and no `Add` button; the
+button appears the moment `Create Products` is granted. Delete is the same shape:
+a brand created with `Add Brands` is deleted only with `Delete Brands`.
+
+### Consequences worth knowing before you drive the UI
+
+- A page that loads does not mean an action is allowed. The Settings landing page
+  and the app marketplace load with every permission off.
+- A permission can have no visible effect at all. `Approve Selected` renders the
+  same reviews page as `Manage Reviews`; the server enforces it. Approving the
+  same page as a reviewer with fewer rights is the only way to see the difference,
+  and that needs a record in the right state.
+- The tax settings microapp loads for eight different settings permissions, so it
+  is not evidence of any one of them.
+- `Manage DNS Records` is on `manage.bigcommerce.com`, a different host from the
+  store. The driver works inside the store domain, so it is out of scope rather
+  than untested.
+
+### Where a permission lives when its page is absent
+
+Store logs, webhooks, form fields, data warehouses, the XML sitemap and single
+click apps had no route on this store. That is a property of the store, not of
+the permission, and the matrix records those names as unmeasurable there rather
+than as inert.
 
 ## Evidence
 
