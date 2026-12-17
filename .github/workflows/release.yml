@@ -49,7 +49,7 @@ jobs:
           find app/src-tauri/target -path '*bundle/dmg/*.dmg' -exec cp {} out/ \;
           find app/src-tauri/target -path '*bundle/macos/*.app' -maxdepth 6 -exec sh -c 'cd "$(dirname "$1")" && zip -qry "$OLDPWD/out/$(basename "$1" .app)-macos.zip" "$(basename "$1")"' _ {} \;
           find app/src-tauri/target -path '*bundle/deb/*.deb' -exec cp {} out/ \;
-          find app/src-tauri/target -path '*bundle/appimage/*.AppImage' -exec cp {} out/ \;
+          find app/src-tauri/target -path '*bundle/appimage/*.AppImage' ! -name 'linuxdeploy*' -exec cp {} out/ \;
           find app/src-tauri/target -path '*bundle/msi/*.msi' -exec cp {} out/ \;
           find app/src-tauri/target -path '*bundle/nsis/*.exe' -exec cp {} out/ \;
           ls -la out
