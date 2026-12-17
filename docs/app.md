@@ -106,6 +106,16 @@ turn ran out of steps, instead of reading the error and changing the call. The 7
 still fits on a laptop. A larger model is a drop-in replacement: point the panel
 at another GGUF URL and restart.
 
+## What was checked, on what
+
+- macOS: the built `.app` launches and quits, from the bundle in `target/release/bundle`.
+- Linux: the published 0.1.3 `.deb` installs as `big-commerce-manager` on a clean
+  Ubuntu 22.04 container and `/usr/bin/bigcommerce-manager-app` runs under Xvfb
+  without an error for the full 20 second window (2026-12-18).
+- Windows: the bundles build in CI; nothing here can run them.
+- Both suites pass against a signed-in store with the local model: every tool
+  answers, and the chat completes the filter turn and a navigation turn.
+
 ## The GIFs
 
 `docs/media/app/app-tour.gif` is recorded from the built app in `?mock=1` mode by
