@@ -240,7 +240,7 @@ TARGETS = [
     ("import", ["/manage/products/import?step=1", "/manage/customers/import"]),
     ("export", ["/manage/products/export", "/manage/orders/export"]),
     ("script", ["/manage/script-manager"]),
-    ("log", ["/manage/settings-list"]),
+    ("log", ["/manage/settings/logs", "/manage/settings-list"]),
     ("webdav", ["/manage/settings-list"]),
     ("api", ["/manage/settings-list", "/manage/microapps/api-accounts-ui"]),
     ("return", ["/manage/orders"]),

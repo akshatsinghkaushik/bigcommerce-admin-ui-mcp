@@ -64,6 +64,12 @@ def main():
         )
         for perm in unmapped:
             out.append(f"- {perm}")
+    out.append("\n## Outside the driver\n")
+    out.append(
+        "- **Manage DNS Records** is not measurable here. The Settings landing page links\n"
+        "  Domain name to `manage.bigcommerce.com`, the account console on another host.\n"
+        "  The driver works inside the store domain, so this is a boundary, not a gap.\n"
+    )
     print("\n".join(out) + "\n")
     return 0
 
