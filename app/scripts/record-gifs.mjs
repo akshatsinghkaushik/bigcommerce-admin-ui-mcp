@@ -21,7 +21,7 @@ const H = 840;
 
 const shots = [
   { name: 'boot', steps: [] },
-  { name: 'chat-answer', ask: 'Filter products to items with sample in the name and tell me how many rows came back.' },
+  { name: 'chat-answer', ask: 'Filter the products list to terrarium and tell me which products remain.' },
   { name: 'model-panel', dialog: true },
 ];
 
@@ -44,7 +44,7 @@ await snap(); // boot
 await page.waitForTimeout(600);
 
 // A real turn, against the mock transport: same markup, same code path.
-await page.fill('#input', 'Filter products to items with sample in the name and tell me how many rows came back.');
+await page.fill('#input', 'Filter the products list to terrarium and tell me which products remain.');
 await snap();
 await page.click('#send');
 await page.waitForTimeout(400);

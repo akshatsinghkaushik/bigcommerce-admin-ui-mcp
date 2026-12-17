@@ -7,13 +7,9 @@ import { listen } from '@tauri-apps/api/event';
 const MOCK = new URLSearchParams(location.search).has('mock');
 
 const MOCK_STEPS = [
-  { tool: 'bc_status', ok: true, summary: 'products / add' },
-  { tool: 'bc_open', ok: true, summary: 'opened products' },
-  { tool: 'bc_page', ok: true, summary: 'products: 42 elements' },
-  { tool: 'bc_type', ok: true, summary: 'typed into "Filter by Keyword"' },
-  { tool: 'bc_click', ok: true, summary: 'clicked button "Filter"' },
-  { tool: 'bc_query', ok: true, summary: '13 rows for table tbody tr' },
-  { tool: 'bc_next_page', ok: false, summary: 'turned: false, no next control on this page' },
+  { tool: 'bc_goto', ok: true, summary: 'reached /manage/products' },
+  { tool: 'bc_type', ok: true, summary: 'typed "terrarium" into \"Filter by Keyword\", pressed Enter' },
+  { tool: 'bc_query', ok: true, summary: '2 rows for table tbody tr' },
 ];
 
 const mockInvoke = async (name, args = {}) => {
@@ -30,13 +26,13 @@ const mockInvoke = async (name, args = {}) => {
   if (name === 'model_status') return { serverBinary: true, model: true, serverRuns: true, endpoint: 'http://127.0.0.1:8081/v1' };
   if (name === 'agent_message') {
     return {
-      reply: 'Filtered the products list to items with "sample" in the name and read the result: 13 rows came back. The pager has no next control, so that is the whole list.',
-      summary: '6 actions, 1 failed',
+      reply: 'Filtered the products list to "terrarium": two products remain, Orbit Terrarium - Small and Orbit Terrarium - Large.',
+      summary: '3 actions, 0 failed',
       steps: MOCK_STEPS,
       live: mockLive(),
     };
   }
-  if (name === 'update_check') return { app: { current: '0.1.0', latest: null }, model: { present: true } };
+  if (name === 'update_check') return { app: { current: '0.1.2', latest: null }, model: { present: true } };
   if (name === 'model_start') return { ok: true, message: 'already running', status: {} };
   if (name === 'deps_status') {
     return {
@@ -45,7 +41,7 @@ const mockInvoke = async (name, args = {}) => {
         { name: 'manager', ok: true, detail: '~/Library/Application Support/bigcommerce-manager/bigcommerce-manager' },
         { name: 'chrome', ok: true, detail: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' },
         { name: 'llama-server', ok: true, detail: '/opt/homebrew/bin/llama-server' },
-        { name: 'model', ok: false, detail: 'download the GGUF' },
+        { name: 'model', ok: true, detail: '~/Library/Application Support/bigcommerce-manager/models/model.gguf (4400 MB)' },
       ],
     };
   }
