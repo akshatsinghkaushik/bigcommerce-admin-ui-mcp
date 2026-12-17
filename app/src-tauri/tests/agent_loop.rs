@@ -113,6 +113,35 @@ async fn the_model_completes_a_multi_step_action() {
     assert!(steps.iter().all(|s| s.tool.starts_with("bc_")), "only manager tools are allowed");
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_model_reads_another_section() {
+    // A second, different task: navigate to a section and read it. The filter
+    // turn proves acting; this proves the model is not tuned to one page.
+    if !enabled() {
+        return;
+    }
+    let manager = mcp::Manager::new(manager_binary(), None);
+    let mut history = Vec::new();
+    let (reply, steps) = agent::run_turn(
+        &manager,
+        &mut history,
+        "Open the customers list and tell me what the page is called.",
+    )
+    .await
+    .expect("the turn should complete");
+    let tools: Vec<&str> = steps.iter().map(|s| s.tool.as_str()).collect();
+    eprintln!("steps: {tools:?}");
+    eprintln!("reply: {reply}");
+    assert!(
+        tools.iter().any(|t| *t == "bc_goto" || *t == "bc_open"),
+        "should have navigated, got {tools:?}"
+    );
+    assert!(
+        reply.to_lowercase().contains("customer"),
+        "the answer should name the page: {reply}"
+    );
+}
+
 #[test]
 fn the_live_view_reads_the_current_run() {
     if !enabled() {
