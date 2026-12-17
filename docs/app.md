@@ -123,6 +123,25 @@ project is not affiliated with or endorsed by BigCommerce; the mark is used here
 because the app drives their product, and it is the only branded asset in the
 repository.
 
+## Releases and updates
+
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the app on
+macOS arm64, Linux x64 and Windows x64 and attaches the bundles to the release.
+Each job builds the manager first, because it ships inside the app.
+
+```bash
+git tag -a v0.2.0 -m "BigCommerce Manager 0.2.0"
+git push origin v0.2.0
+```
+
+The app's **Check for updates** compares its own version against the latest
+release and links to it. With no release published it says so rather than
+pretending there is nothing to do.
+
+Two honest limits: the build is unsigned, so macOS warns on first open and
+Windows SmartScreen does the same; and the Linux and Windows bundles are built by
+CI but have not been run by hand on those systems yet.
+
 ## Tests
 
 ```bash

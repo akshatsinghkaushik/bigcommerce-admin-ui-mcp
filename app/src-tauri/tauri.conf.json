@@ -6,7 +6,7 @@
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:5183",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "node scripts/stage-manager.mjs && npm run build",
     "frontendDist": "../dist"
   },
   "app": {
@@ -37,7 +37,7 @@
       "icons/icon.png"
     ],
     "resources": {
-      "../../target/release/bigcommerce-manager": "bigcommerce-manager"
+      "bin/manager-bin": "bigcommerce-manager"
     }
   }
 }

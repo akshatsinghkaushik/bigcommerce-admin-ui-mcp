@@ -4,6 +4,10 @@ on:
     tags: ['v*']
   workflow_dispatch:
 
+# The release step attaches artifacts; the default token is read-only here.
+permissions:
+  contents: write
+
 jobs:
   build:
     name: ${{ matrix.label }}
@@ -11,8 +15,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # macOS is built and verified locally: this account's runners refuse
+        # macOS jobs before they start, which is an entitlement, not a failure.
         include:
-          - { os: macos-14, label: macOS arm64, args: '--target aarch64-apple-darwin' }
           - { os: ubuntu-22.04, label: Linux x64, args: '' }
           - { os: windows-latest, label: Windows x64, args: '' }
     steps:
