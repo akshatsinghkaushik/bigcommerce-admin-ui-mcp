@@ -9,8 +9,8 @@ identity=$(security find-identity -v -p codesigning 2>/dev/null | grep -o '"Deve
 if [ -n "$identity" ]; then
   export APPLE_SIGNING_IDENTITY="$identity"
   echo "signing as $identity"
+  # Tauri notarizes out of the box when these three are present.
   if [ -n "${APPLE_ID:-}" ] && [ -n "${APPLE_PASSWORD:-}" ] && [ -n "${APPLE_TEAM_ID:-}" ]; then
-    export APPLE_NOTARIZE=true
     echo "notarizing"
   else
     echo "no APPLE_ID / APPLE_PASSWORD / APPLE_TEAM_ID: signed, not notarized"
