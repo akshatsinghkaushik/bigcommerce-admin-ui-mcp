@@ -44,6 +44,13 @@ pub fn server_binary() -> PathBuf {
     bundled
 }
 
+/// Below this the file is not the default model (the 3B was about 2.1 GB).
+pub const MODEL_MIN_BYTES: u64 = 4_000_000_000;
+
+pub fn model_size() -> u64 {
+    std::fs::metadata(model_path()).map(|m| m.len()).unwrap_or(0)
+}
+
 pub fn model_path() -> PathBuf {
     models_dir().join("model.gguf")
 }

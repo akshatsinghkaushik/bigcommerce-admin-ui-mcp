@@ -69,7 +69,7 @@ The app checks four things on every start and installs the ones it can:
 | manager binary | ships inside the app bundle, copied to the data directory on first run so an update can replace it |
 | Chrome | detected at the usual path per platform, or `BC_CHROME`; **never installed silently**, the app names the command and opens the download page |
 | `llama-server` | beside the app, then on `PATH`, else downloaded from the llama.cpp release for this platform (`macos-arm64`, `macos-x64`, `win`, `ubuntu`) and unpacked with the system tool |
-| model | always downloaded, about 2 GB, replaced from the model panel |
+| model | always downloaded, about 4.7 GB, replaced from the model panel; an older 2 GB file is reported as out of date |
 
 The **setup** button in the header lists all four with their resolved paths and an
 Install button per row. The button turns accent-coloured only when everything is

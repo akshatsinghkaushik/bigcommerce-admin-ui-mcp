@@ -178,11 +178,16 @@ const __bc = (() => {
     return String(el.value);
   }
 
-  // Only these accept typed text; a button or link must not swallow a value.
+  // Only these accept typed text; a button, link or picker must not swallow a
+  // value, and a disabled or read-only field would send the text elsewhere.
   function typeable(el) {
     const tag = (el.tagName || '').toLowerCase();
-    if (tag === 'textarea' || tag === 'select') return true;
-    if (tag === 'input' && !['button','submit','reset','checkbox','radio','file','image','range','color'].includes((el.type||'').toLowerCase())) return true;
+    if (el.disabled || el.readOnly) return false;
+    if (tag === 'textarea') return true;
+    if (tag === 'input') {
+      const bad = ['button','submit','reset','checkbox','radio','file','image','range','color','date','datetime-local','time','month','week'];
+      return !bad.includes((el.type || '').toLowerCase());
+    }
     return !!el.isContentEditable;
   }
 
@@ -337,7 +342,7 @@ const __bc = (() => {
     const el = ref.p ? at(d.doc, ref.p) : deepQuery(d.doc, `[data-bc-ref="${ref.m}"]`);
     if (!el) return { ok: false, reason: 'element gone' };
     const pt = pointOf(d, el, true);
-    return { ok: true, f: Number(ref.f), p: pathOf(el), m: ref.m, name: nameOf(el), role: roleOf(el), value: fieldValue(el), typeable: typeable(el), ...pt };
+    return { ok: true, f: Number(ref.f), p: ref.p ? pathOf(el) : undefined, m: ref.m, name: nameOf(el), role: roleOf(el), value: fieldValue(el), typeable: typeable(el), ...pt };
   }
 
   // Focus the element itself rather than clicking its coordinates, which can
@@ -395,7 +400,7 @@ const __bc = (() => {
       // A small model often passes an ARIA role ("textbox") where a CSS
       // selector belongs. CSS wins; a role only resolves when exactly one
       // element on the whole page has it.
-      const ROLE = ['textbox', 'searchbox', 'combobox', 'spinbutton', 'button', 'link', 'checkbox', 'radio'];
+      const ROLE = ['textbox', 'combobox', 'button', 'link', 'checkbox', 'radio'];
       const byRole = ROLE.includes(String(q.selector).toLowerCase());
       for (const i of order) {
         const d = ds[i];
@@ -415,7 +420,9 @@ const __bc = (() => {
           const d = ds[i];
           if (!d) continue;
           let list = [];
-          try { list = Array.from(d.doc.querySelectorAll(INTER)); } catch (e) {}
+          for (const root of roots(d.doc)) {
+            try { list = list.concat(Array.from(root.querySelectorAll(INTER))); } catch (e) {}
+          }
           for (const e of list) {
             if (shown(e) && roleOf(e).toLowerCase() === String(q.selector).toLowerCase()) hits.push({ i, e });
           }
@@ -426,7 +433,9 @@ const __bc = (() => {
           return { ok: true, f: i, p: pathOf(e), name: nameOf(e), role: roleOf(e), value: fieldValue(e), typeable: typeable(e), ...pt };
         }
         if (hits.length > 1) {
-          return { ok: false, reason: 'several ' + q.selector + ' elements: ' + hits.map(({ e }) => '"' + nameOf(e) + '"').join(', ') + '; pass text with the label you want' };
+          const names = hits.slice(0, 10).map(({ e }) => '"' + nameOf(e) + '"').join(', ');
+          const more = hits.length > 10 ? ' and ' + (hits.length - 10) + ' more' : '';
+          return { ok: false, reason: 'several ' + q.selector + ' elements: ' + names + more + '; pass text with the label you want' };
         }
       }
       return { ok: false, reason: 'no visible element matches ' + q.selector };
@@ -439,10 +448,13 @@ const __bc = (() => {
     }
     if (q.focused) {
       for (let i = ds.length - 1; i >= 0; i--) {
-        const el = ds[i].doc.activeElement;
-        if (!el || el === ds[i].doc.body || !shown(el)) continue;
+        let el = ds[i].doc.activeElement;
+        if (!el || el === ds[i].doc.body) continue;
+        // The active element of a shadow root is reported as its host.
+        while (el && el.shadowRoot && el.shadowRoot.activeElement) el = el.shadowRoot.activeElement;
+        if (!shown(el)) continue;
         const pt = pointOf(ds[i], el, true);
-        return { ok: true, f: i, p: pathOf(el), name: nameOf(el), role: roleOf(el), value: fieldValue(el), typeable: typeable(el), ...pt };
+        return { ok: true, f: i, p: inShadow(el) ? undefined : pathOf(el), m: el.getAttribute('data-bc-ref') || undefined, name: nameOf(el), role: roleOf(el), value: fieldValue(el), typeable: typeable(el), ...pt };
       }
       return { ok: false, reason: 'no field is focused; click one first or give ref, selector or text' };
     }

@@ -134,9 +134,12 @@ pub fn status() -> Value {
                 "note": "From llama.cpp. A llama-server on PATH is used instead of the app's copy."
             },
             {
+                // The file name is fixed, so an older install keeps its 3B
+                // under it. The size is what distinguishes the two.
                 "name": "model",
-                "ok": llama::model_path().exists(),
-                "detail": llama::model_path().to_string_lossy(),
+                "ok": llama::model_size() >= llama::MODEL_MIN_BYTES,
+                "detail": format!("{} ({} MB)", llama::model_path().to_string_lossy(),
+                                  llama::model_size() / 1_000_000),
                 "install": "download the GGUF",
                 "note": "Qwen2.5 7B Instruct, about 4.7 GB, replaced from the model panel."
             }

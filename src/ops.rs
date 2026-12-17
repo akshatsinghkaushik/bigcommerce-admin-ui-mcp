@@ -346,6 +346,7 @@ impl AdminOps {
 
     pub fn page(&mut self, mode: &str, max: u32, limit: u32) -> Result<Value> {
         self.trace("page", json!({ "mode": mode }), "page".into(), |ops| {
+            let sig_before = ops.browser()?.sig().ok();
             let mut scan = ops
                 .browser()?
                 .scan(max, if mode == "elements" { 0 } else { limit }, mode != "elements")?;
@@ -384,12 +385,27 @@ impl AdminOps {
                     })
                 })
                 .collect();
-            // Remember the frame URLs these refs belong to.
-            ops.refs_sig = ops
-                .browser()
-                .and_then(|b| b.sig())
-                .ok()
-                .and_then(|s| s.get("urls").and_then(Value::as_str).map(str::to_string));
+            // Pin the refs to the page they were scanned from. Both halves of
+            // the fingerprint count: a same-URL re-render (a row deleted, a
+            // filter applied in place) changes n or len without a navigation.
+            let sig_now = ops.browser()?.sig().ok();
+            let urls_of = |s: &Value| s.get("urls").and_then(Value::as_str).unwrap_or("").to_string();
+            ops.refs_sig = match (sig_before, sig_now) {
+                // Same frames before and after the scan, so the paths belong to
+                // what was read. A frame that navigated inside that window makes
+                // them untrustworthy. Counts may drift on a live page; pin the
+                // sampled values and let the next action surface the drift.
+                (Some(before), Some(now)) if urls_of(&before) == urls_of(&now) => {
+                    let n = now.get("n").and_then(Value::as_u64).unwrap_or(0);
+                    let len = now.get("len").and_then(Value::as_u64).unwrap_or(0);
+                    Some(format!("{n}|{len}|{}", urls_of(&now)))
+                }
+                _ => None,
+            };
+            if ops.refs_sig.is_none() {
+                // The page moved under the scan; its paths cannot be trusted.
+                ops.refs.clear();
+            }
             if let Some(session) = ops.session.as_ref() {
                 let persisted: Vec<Value> =
                     ops.refs.iter().map(|r| json!({ "f": r.f, "p": r.p, "m": r.m })).collect();
@@ -512,15 +528,23 @@ impl AdminOps {
             .ok_or_else(|| AppError::new("bad_request", "ref must be a number from a bc_page scan"))? as usize;
         // A ref is a position in a frame, not an identity: after a navigation
         // the same path is a different element. Say so instead of clicking it.
-        if let Some(saved) = self.refs_sig.clone() {
-            if let Ok(sig) = self.browser().and_then(|b| b.sig()) {
-                let now = sig.get("urls").and_then(Value::as_str).unwrap_or("");
-                if now != saved {
-                    return Err(AppError::new(
-                        "stale_ref",
-                        "the page changed since the last bc_page scan; call bc_page again for fresh refs".to_string(),
-                    ));
-                }
+        let Some(saved) = self.refs_sig.clone() else {
+            // No fingerprint means these refs came from another run; the page
+            // may be anywhere.
+            return Err(AppError::new(
+                "stale_ref",
+                "these refs came from an earlier run; call bc_page for fresh refs".to_string(),
+            ));
+        };
+        if let Ok(sig) = self.browser().and_then(|b| b.sig()) {
+            let n = sig.get("n").and_then(Value::as_u64).unwrap_or(0);
+            let len = sig.get("len").and_then(Value::as_u64).unwrap_or(0);
+            let urls = sig.get("urls").and_then(Value::as_str).unwrap_or("");
+            if format!("{n}|{len}|{urls}") != saved {
+                return Err(AppError::new(
+                    "stale_ref",
+                    "the page changed since the last bc_page scan; call bc_page again for fresh refs".to_string(),
+                ));
             }
         }
         if let Some(hit) = self.refs.get(idx) {
@@ -641,13 +665,20 @@ impl AdminOps {
                 browser.settle(8000);
             }
             // Read the field back: a controlled input that ignored the
-            // keystrokes must look different from one that took them.
+            // keystrokes must look different from one that took them. Use the
+            // element found before typing: with the focused fallback the field
+            // has usually lost focus by now, and Enter may have navigated.
+            let concrete = if hit.get("p").is_some() || hit.get("m").and_then(Value::as_str).is_some() {
+                json!({ "f": hit.get("f"), "p": hit.get("p"), "m": hit.get("m") })
+            } else {
+                target.clone()
+            };
             let after = {
                 let browser = ops.browser()?;
-                if target.get("p").is_some() {
-                    browser.op("locate", target)
+                if concrete.get("p").is_some() || concrete.get("m").and_then(Value::as_str).is_some() {
+                    browser.op("locate", concrete)
                 } else {
-                    browser.op("seek", target)
+                    browser.op("seek", concrete)
                 }
             };
             let got = after
@@ -1087,10 +1118,7 @@ pub fn format_page(page: &Value, mode: &str) -> String {
             .map(|els| {
                 els.iter()
                     .filter(|e| {
-                        matches!(
-                            e.get("role").and_then(Value::as_str).unwrap_or(""),
-                            "textbox" | "searchbox" | "combobox" | "spinbutton"
-                        )
+                        e.get("role").and_then(Value::as_str) == Some("textbox")
                     })
                     .map(|e| {
                         format!(

@@ -64,6 +64,12 @@ pub struct Step {
     pub summary: String,
 }
 
+/// Should this call be refused as a repeat of one that already failed? Never
+/// the page read: it is the recovery the refusal asks for.
+fn repeats_failure(failed: &[String], name: &str, key: &str) -> bool {
+    name != "bc_page" && failed.contains(&key.to_string())
+}
+
 /// One user turn: model, tools, model again, until it answers.
 pub async fn run_turn(
     manager: &Manager,
@@ -117,7 +123,7 @@ pub async fn run_turn(
                 .and_then(|s| serde_json::from_str(s).ok())
                 .unwrap_or(json!({}));
             let key = format!("{name}:{}", args);
-            let (text, ok) = if failed.contains(&key) {
+            let (text, ok) = if repeats_failure(&failed, &name, &key) {
                 (
                     "blocked: this exact call failed before and would fail again. Call bc_page to see the current page, then act on a fresh ref.".to_string(),
                     false,
@@ -128,7 +134,11 @@ pub async fn run_turn(
                     Err(text) => (text, false),
                 }
             };
-            if !ok {
+            if ok {
+                // A successful call may have changed the page; an identical
+                // retry is now a fresh attempt, not a repeat.
+                failed.clear();
+            } else if name != "bc_page" {
                 failed.push(key);
             }
             let mut text = text;
@@ -174,4 +184,19 @@ pub fn describe(steps: &[Step]) -> String {
 
 pub fn run_artifacts() -> Value {
     live::artifacts()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::repeats_failure;
+
+    #[test]
+    fn a_failed_call_is_refused_but_bc_page_and_other_args_are_not() {
+        let failed = vec!["bc_type:{\"ref\":82,\"value\":\"terrarium\"}".to_string()];
+        assert!(repeats_failure(&failed, "bc_type", "bc_type:{\"ref\":82,\"value\":\"terrarium\"}"));
+        // A different target is a different attempt.
+        assert!(!repeats_failure(&failed, "bc_type", "bc_type:{\"ref\":18}"));
+        // The page read is the recovery the refusal asks for.
+        assert!(!repeats_failure(&failed, "bc_page", "bc_page:{}"));
+    }
 }
