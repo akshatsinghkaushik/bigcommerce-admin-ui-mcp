@@ -49,6 +49,11 @@ ROUTES = [
     ("products", "/manage/products/brands"),
     ("products", "/manage/products/product-reviews"),
     ("locations", "/manage/microapps/inventory-locations-app"),
+    ("products", "/manage/products/import?step=1"),
+    ("products", "/manage/microapps/ng-brands/add"),
+    ("settings", "/admin/users/new"),
+    ("settings", "/manage/settings/users/new"),
+    ("products", "/manage/products/brands/add"),
     ("settings", "/manage/microapps/inventory-settings-ui"),
     ("content", "/manage/content/pages"),
     ("content", "/manage/content/image-manager"),
@@ -618,9 +623,18 @@ def main():
     ap.add_argument("--login", action="store_true", help="sign the test profile in before probing")
     ap.add_argument("--resume", action="store_true", help="skip configurations already recorded")
     ap.add_argument("--reverse", action="store_true", help="grant one permission at a time and record what it opens")
+    ap.add_argument("--set-only", metavar="PERM,PERM,...",
+                    help="apply this exact permission set and exit")
     ap.add_argument("--rows", nargs=2, metavar=("CONFIG", "ROUTE"),
                     help="count per-row controls on a list page under one configuration")
     args = ap.parse_args()
+    if args.set_only:
+        perms = [x.strip() for x in args.set_only.split(",") if x.strip()]
+        admin = Session(ADMIN_PROFILE)
+        applied = apply_permissions(admin, perms)
+        admin.close()
+        print(str(applied)[:160])
+        return 0
     if args.rows:
         return row_probe(args.rows[0], args.rows[1])
     if args.reverse:

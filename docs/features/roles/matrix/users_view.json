@@ -6,173 +6,178 @@
   "routes": {
     "/manage/orders": {
       "area": "orders",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/orders/add-order": {
       "area": "orders",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/add-order",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/customers": {
       "area": "customers",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/customers/add": {
       "area": "customers",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers/add",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/products": {
       "area": "products",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/products/add": {
       "area": "products",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/products/categories": {
       "area": "products",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/categories",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
+    },
+    "/manage/products/brands": {
+      "area": "products",
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
+    },
+    "/manage/products/product-reviews": {
+      "area": "products",
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
+    },
+    "/manage/microapps/inventory-locations-app": {
+      "area": "locations",
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
+    },
+    "/manage/products/import?step=1": {
+      "area": "products",
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
+    },
+    "/manage/microapps/ng-brands/add": {
+      "area": "products",
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
+    },
+    "/admin/users/new": {
+      "area": "settings",
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
+    },
+    "/manage/microapps/inventory-settings-ui": {
+      "area": "settings",
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/content/pages": {
       "area": "content",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/pages",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/content/image-manager": {
       "area": "content",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/image-manager",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/marketing/promotion-manager": {
       "area": "marketing",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/promotion-manager",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/marketing/banners": {
       "area": "marketing",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/banners",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/analytics/overview": {
       "area": "analytics",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/overview",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/reports/sales-tax": {
       "area": "analytics",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/reports/sales-tax",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/settings-list": {
       "area": "settings",
-      "state": "reached",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list",
-      "actions": [
-        "File access (WebDAV)",
-        "Users",
-        "Storefront API Playground",
-        "Home",
-        "Akshat's Store",
-        "Submit search",
-        "Help button",
-        "Notifications count: 0",
-        "My profile",
-        "BigCommerce Companion",
-        "View storefront",
-        "Home",
-        "B2B",
-        "Expand",
-        "Channels",
-        "Financing",
-        "Settings",
-        "Collapse navigation",
-        "Open Resource Center"
-      ]
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/settings/users": {
       "area": "settings",
-      "state": "reached",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/users",
-      "actions": [
-        "View 20",
-        "Email",
-        "User Role",
-        "Status",
-        "Options",
-        "Options",
-        "Options",
-        "View 20",
-        "Home",
-        "Akshat's Store",
-        "Submit search",
-        "Help button",
-        "Notifications count: 0",
-        "My profile",
-        "BigCommerce Companion",
-        "View storefront",
-        "Home",
-        "B2B",
-        "Expand",
-        "Channels",
-        "Financing",
-        "Settings",
-        "Collapse navigation",
-        "Open Resource Center"
-      ]
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/microapps/tax": {
       "area": "settings",
-      "state": "reached",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/tax",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/storefront-manager/my-themes": {
       "area": "storefront",
-      "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/my-themes",
-      "actions": []
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     },
     "/manage/marketplace/apps/homepage": {
       "area": "apps",
-      "state": "reached",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/homepage",
-      "actions": [
-        "Home",
-        "Akshat's Store",
-        "Submit search",
-        "Help button",
-        "Notifications count: 0",
-        "My profile",
-        "BigCommerce Companion",
-        "View storefront",
-        "Home",
-        "B2B",
-        "Expand",
-        "Channels",
-        "Financing",
-        "Settings",
-        "Collapse navigation",
-        "Open Resource Center"
-      ]
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
     }
   }
 }
