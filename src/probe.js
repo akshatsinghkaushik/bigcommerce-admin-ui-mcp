@@ -94,7 +94,8 @@ const __bc = (() => {
       const ty = (el.type || 'text').toLowerCase();
       if (ty === 'checkbox') return 'checkbox';
       if (ty === 'radio') return 'radio';
-      if (/^(submit|button|reset|image)$/.test(ty)) return 'button';
+      if (/^(submit|button|reset|image|file)$/.test(ty)) return 'button';
+      if (ty === 'range') return 'slider';
       return 'textbox';
     }
     return t;
@@ -687,5 +688,5 @@ const __bc = (() => {
     return null;
   }
 
-  return { docs, scan, sig, locate, focus, seek, text, links, query, find, setValue, clearField, setChecked, setCheckedMany, scroll, node };
+  return { docs, scan, sig, locate, focus, seek, text, links, query, find, setValue, clearField, setChecked, setCheckedMany, scroll, node, roleOf, typeable };
 })();

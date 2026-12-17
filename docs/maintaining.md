@@ -73,3 +73,7 @@ Windows CI signs when the repository has `WINDOWS_CERT_PFX` (the base64 of a
 After publishing, `gh workflow run windows-smoke -f tag=v<version>` installs the
 release on a `windows-latest` runner, starts it, and fails if the app exits
 within twenty seconds. It tests the published installer, not the tree.
+
+The in-page helpers that classify controls (`typeable`, `roleOf`) run without a
+page and have tests: `node --test tests/probe.test.mjs`. The rest of `probe.js`
+needs a real page and is covered by the live suites.
