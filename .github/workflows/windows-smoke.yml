@@ -19,7 +19,7 @@ jobs:
           $tag = "${{ inputs.tag }}"
           $ver = $tag.TrimStart('v')
           $url = "https://github.com/akshatsinghkaushik/bigcommerce-manager/releases/download/$tag/BigCommerce.Manager_${ver}_x64-setup.exe"
-          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\setup.exe" -MaximumRetryCount 3
+          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\setup.exe"
           Get-Item "$env:RUNNER_TEMP\setup.exe" | Select-Object Length
       - name: Install silently
         shell: powershell
