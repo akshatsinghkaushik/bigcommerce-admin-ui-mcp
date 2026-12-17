@@ -95,6 +95,20 @@
       "actions": [],
       "rows": 0
     },
+    "/manage/settings/users/new": {
+      "area": "settings",
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
+    },
+    "/manage/products/brands/add": {
+      "area": "products",
+      "state": "redirected",
+      "landed": "https://login.bigcommerce.com/login",
+      "actions": [],
+      "rows": 0
+    },
     "/manage/microapps/inventory-settings-ui": {
       "area": "settings",
       "state": "redirected",
@@ -139,10 +153,8 @@
     },
     "/manage/reports/sales-tax": {
       "area": "analytics",
-      "state": "redirected",
-      "landed": "https://login.bigcommerce.com/login",
-      "actions": [],
-      "rows": 0
+      "state": "error",
+      "detail": "ERR timeout"
     },
     "/manage/settings-list": {
       "area": "settings",
@@ -154,28 +166,28 @@
     "/manage/settings/users": {
       "area": "settings",
       "state": "redirected",
-      "landed": "https://login.bigcommerce.com/login",
+      "landed": "",
       "actions": [],
       "rows": 0
     },
     "/manage/microapps/tax": {
       "area": "settings",
       "state": "redirected",
-      "landed": "https://login.bigcommerce.com/login",
+      "landed": "",
       "actions": [],
       "rows": 0
     },
     "/manage/storefront-manager/my-themes": {
       "area": "storefront",
       "state": "redirected",
-      "landed": "https://login.bigcommerce.com/login",
+      "landed": "",
       "actions": [],
       "rows": 0
     },
     "/manage/marketplace/apps/homepage": {
       "area": "apps",
       "state": "redirected",
-      "landed": "https://login.bigcommerce.com/login",
+      "landed": "",
       "actions": [],
       "rows": 0
     }
