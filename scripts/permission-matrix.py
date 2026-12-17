@@ -241,6 +241,7 @@ TARGETS = [
     ("export", ["/manage/products/export", "/manage/orders/export"]),
     ("script", ["/manage/script-manager"]),
     ("log", ["/manage/settings/logs", "/manage/settings-list"]),
+    ("news", ["/admin/index.php?ToDo=viewNewsletter"]),
     ("webdav", ["/manage/settings-list"]),
     ("api", ["/manage/settings-list", "/manage/microapps/api-accounts-ui"]),
     ("return", ["/manage/orders"]),
