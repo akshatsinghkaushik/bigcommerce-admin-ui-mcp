@@ -1,0 +1,88 @@
+{
+  "permission": "Product Options",
+  "routes": {
+    "/manage/settings-list": {
+      "area": "settings-list",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list",
+      "actions": [
+        "File access (WebDAV)",
+        "Storefront API Playground",
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Expand",
+        "Products",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    },
+    "/manage/marketplace/apps/homepage": {
+      "area": "marketplace",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/homepage",
+      "actions": [
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Expand",
+        "Products",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    },
+    "/manage/products": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products",
+      "actions": []
+    },
+    "/manage/products/add": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add",
+      "actions": []
+    },
+    "/manage/products/categories": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/categories",
+      "actions": []
+    },
+    "/manage/products/brands": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/brands",
+      "actions": []
+    },
+    "/manage/products/search": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/search",
+      "actions": []
+    }
+  },
+  "opened": []
+}

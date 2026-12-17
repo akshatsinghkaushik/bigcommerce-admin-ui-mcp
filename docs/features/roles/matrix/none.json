@@ -1,0 +1,176 @@
+{
+  "config": "none",
+  "permissions": [],
+  "routes": {
+    "/manage/orders": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders",
+      "actions": []
+    },
+    "/manage/orders/add-order": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders/add-order",
+      "actions": []
+    },
+    "/manage/customers": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers",
+      "actions": []
+    },
+    "/manage/customers/add": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/customers/add",
+      "actions": []
+    },
+    "/manage/products": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products",
+      "actions": []
+    },
+    "/manage/products/add": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add",
+      "actions": []
+    },
+    "/manage/products/categories": {
+      "area": "products",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/categories",
+      "actions": []
+    },
+    "/manage/content/pages": {
+      "area": "content",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/pages",
+      "actions": []
+    },
+    "/manage/content/image-manager": {
+      "area": "content",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/image-manager",
+      "actions": []
+    },
+    "/manage/marketing/promotion-manager": {
+      "area": "marketing",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/promotion-manager",
+      "actions": []
+    },
+    "/manage/marketing/banners": {
+      "area": "marketing",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/banners",
+      "actions": []
+    },
+    "/manage/analytics/overview": {
+      "area": "analytics",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/overview",
+      "actions": []
+    },
+    "/manage/reports/sales-tax": {
+      "area": "analytics",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/reports/sales-tax",
+      "actions": []
+    },
+    "/manage/settings-list": {
+      "area": "settings",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list",
+      "actions": [
+        "File access (WebDAV)",
+        "Storefront API Playground",
+        "Store-level API accounts",
+        "Storefront API tokens",
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Expand",
+        "Apps",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    },
+    "/manage/settings/users": {
+      "area": "settings",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings/users",
+      "actions": []
+    },
+    "/manage/microapps/tax": {
+      "area": "settings",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/tax",
+      "actions": []
+    },
+    "/manage/storefront-manager/my-themes": {
+      "area": "storefront",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/my-themes",
+      "actions": []
+    },
+    "/manage/marketplace/apps/homepage": {
+      "area": "apps",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/homepage",
+      "actions": [
+        "BigCommerce AI for Ecommerce Operations by Noibu",
+        "TaxCloud",
+        "Mailchimp",
+        "Feedonomics Surface",
+        "Yotpo Product Reviews",
+        "B2B Edition",
+        "ShipStation",
+        "ShipperHQ",
+        "BigCommerce Data Migration",
+        "Stand With Ukraine",
+        "Smart Search and Product Filters by Searchanise",
+        "PayFabric",
+        "Discover apps in the App Marketplace",
+        "Discover apps in the App Marketplace",
+        "Learn more",
+        "Learn more",
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Collapse",
+        "Apps",
+        "App marketplace",
+        "My apps",
+        "Develop",
+        "B2B Dev",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    }
+  }
+}

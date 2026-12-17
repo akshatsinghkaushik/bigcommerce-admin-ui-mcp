@@ -1,0 +1,36 @@
+{
+  "permission": "Manage Customers",
+  "routes": {
+    "/manage/settings-list": {
+      "area": "settings-list",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add",
+      "actions": []
+    },
+    "/manage/marketplace/apps/homepage": {
+      "area": "marketplace",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/categories",
+      "actions": []
+    },
+    "/manage/customers": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/pages",
+      "actions": []
+    },
+    "/manage/customers/add": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/image-manager",
+      "actions": []
+    },
+    "/manage/customers/groups": {
+      "area": "customers",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/promotion-manager",
+      "actions": []
+    }
+  },
+  "opened": []
+}

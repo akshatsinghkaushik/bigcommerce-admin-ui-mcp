@@ -1,0 +1,78 @@
+{
+  "permission": "Manage Payments",
+  "routes": {
+    "/manage/settings-list": {
+      "area": "settings-list",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list",
+      "actions": [
+        "Payments",
+        "File access (WebDAV)",
+        "Storefront API Playground",
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    },
+    "/manage/marketplace/apps/homepage": {
+      "area": "marketplace",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/homepage",
+      "actions": [
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    },
+    "/manage/microapps/payments-settings-ui": {
+      "area": "microapps",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/payments-settings-ui",
+      "actions": [
+        "Settings",
+        "Learn more",
+        "toggle menu",
+        "+ 2 more",
+        "Learn More",
+        "Set up",
+        "Learn more",
+        "Set up",
+        "Learn more",
+        "Learn more",
+        "+ 2 more",
+        "Set up",
+        "Embedded and Open providers explained",
+        "Open Resource Center"
+      ]
+    }
+  },
+  "opened": [
+    "/manage/microapps/payments-settings-ui"
+  ]
+}

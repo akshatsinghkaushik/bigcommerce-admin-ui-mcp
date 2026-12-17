@@ -1,0 +1,54 @@
+{
+  "permission": "Refund Orders",
+  "routes": {
+    "/manage/settings-list": {
+      "area": "settings-list",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/add",
+      "actions": []
+    },
+    "/manage/marketplace/apps/homepage": {
+      "area": "marketplace",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/categories",
+      "actions": []
+    },
+    "/manage/orders": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/pages",
+      "actions": []
+    },
+    "/manage/orders/add-order": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/content/image-manager",
+      "actions": []
+    },
+    "/manage/orders/search": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/promotion-manager",
+      "actions": []
+    },
+    "/manage/orders/draft-orders": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketing/banners",
+      "actions": []
+    },
+    "/manage/orders/view-shipments": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/analytics/overview",
+      "actions": []
+    },
+    "/manage/orders/tracking-numbers?step=1": {
+      "area": "orders",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/reports/sales-tax",
+      "actions": []
+    }
+  },
+  "opened": []
+}

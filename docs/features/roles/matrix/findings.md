@@ -1,3 +1,10 @@
+> **Status, 2026-12-17: re-measured, and the reverse direction is now measured too.**
+> The forward table below was regenerated after the collapsed-group fix, and
+> `reverse.md` answers the other direction: every permission granted alone, and
+> the pages it opens. Two permission families produce a long list of pages; most
+> permissions open none and are recorded as action-level.
+>
+> Older note, kept because it explains the shape of the work:
 > **Status, 2026-12-16: being re-measured.** The first forward run applied
 > permission sets while the form's groups were collapsed, so the "off" half of
 > each set silently failed and consecutive configurations inherited each other's

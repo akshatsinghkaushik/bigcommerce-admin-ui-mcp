@@ -1,0 +1,65 @@
+{
+  "permission": "Manage Reviews",
+  "routes": {
+    "/manage/settings-list": {
+      "area": "settings-list",
+      "state": "redirected",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/tax",
+      "actions": []
+    },
+    "/manage/marketplace/apps/homepage": {
+      "area": "marketplace",
+      "state": "refused",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/my-themes",
+      "actions": []
+    },
+    "/manage/products/product-reviews": {
+      "area": "products",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products/product-reviews",
+      "actions": [
+        "Delete Selected",
+        "Approve Selected",
+        "Disapprove Selected",
+        "Clear filter",
+        "Filter",
+        "Product",
+        "Product",
+        "Rating",
+        "Rating",
+        "Posted By",
+        "Posted By",
+        "Date",
+        "Date",
+        "Status",
+        "Status",
+        "[Sample] Orbit Terrarium - Large",
+        "Options",
+        "[Sample] 1 L Le Parfait Jar",
+        "Options",
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Collapse",
+        "Products",
+        "Reviews",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    }
+  },
+  "opened": [
+    "/manage/products/product-reviews"
+  ]
+}

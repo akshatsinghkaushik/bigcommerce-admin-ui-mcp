@@ -378,17 +378,22 @@ class Session:
 
 def apply_permissions(session, perms):
     """Set the test account's permission checkboxes to exactly `perms`."""
-    session.call("bc_goto", {"path": "/manage/settings/users"})
-    # Open the last row's Options menu and choose Edit: that row is the test
-    # account, because it is the newest staff user on the store.
-    page = session.call("bc_page", {"mode": "elements", "max": 40})
-    refs = [line.split()[0] for line in page.split("\n") if 'button "Options"' in line]
-    if not refs:
-        return "no options button"
-    session.call("bc_click", {"ref": int(refs[-1])})
-    clicked = session.call("bc_click", {"text": "Edit"})
-    if clicked.startswith("ERR"):
-        return f"edit: {clicked[:60]}"
+    # The menu is a popover: it can close between opening it and picking Edit,
+    # and the page itself can still be mounting. Try the whole approach again.
+    opened = False
+    for _ in range(3):
+        session.call("bc_goto", {"path": "/manage/settings/users"})
+        page = session.call("bc_page", {"mode": "elements", "max": 40})
+        refs = [line.split()[0] for line in page.split("\n") if 'button "Options"' in line]
+        if not refs:
+            continue
+        session.call("bc_click", {"ref": int(refs[-1])})
+        clicked = session.call("bc_click", {"text": "Edit"})
+        if not clicked.startswith("ERR"):
+            opened = True
+            break
+    if not opened:
+        return "edit: could not open the user form"
     session.call("bc_wait", {"text": "Permissions", "timeoutMs": 15000})
     # Every permission group starts collapsed, and a checkbox inside a collapsed
     # group cannot be clicked. Expanding first is the difference between setting
@@ -423,6 +428,11 @@ def actions_of(page_text):
 
 def probe(profile, routes):
     """Visit each route as whoever this profile is, and record the result."""
+    # A browser left by the previous configuration gets attached to instead of a
+    # fresh one, and it is already half dead.
+    subprocess.run(["pkill", "-f", f"user-data-dir={profile}"], capture_output=True)
+    import time as _t
+    _t.sleep(1)
     session = Session(profile)
     if session.dead:
         return {path: {"area": area, "state": "error", "detail": "session dead"} for area, path in routes}
@@ -475,11 +485,26 @@ def reverse(args):
     """
     out_dir = OUT / "reverse"
     out_dir.mkdir(parents=True, exist_ok=True)
-    perms = [p for p in ALL_PERMISSIONS if not (args.resume and (out_dir / f"{slug(p)}.json").exists())]
+    # A permission whose name maps to no probed route cannot open one, so it is
+    # recorded as unmapped rather than spending a run proving it. That is a
+    # statement about the probe set, and the report says so.
+    unmapped = [p for p in ALL_PERMISSIONS if len(routes_for(p)) <= len(BASELINE)]
+    (out_dir / "_unmapped.json").write_text(json.dumps(unmapped, indent=2))
+    perms = [
+        p
+        for p in ALL_PERMISSIONS
+        if len(routes_for(p)) > len(BASELINE)
+        and not (args.resume and (out_dir / f"{slug(p)}.json").exists())
+    ]
     if args.only:
         perms = [p for p in ALL_PERMISSIONS if p == args.only] or [args.only]
     admin = Session(ADMIN_PROFILE)
-    for perm in perms:
+    for index, perm in enumerate(perms):
+        # The admin session is long lived by design, but a run this long outlives
+        # one browser: recycle it every ten permissions.
+        if index and index % 10 == 0:
+            admin.close()
+            admin = Session(ADMIN_PROFILE)
         routes = routes_for(perm)
         applied = apply_permissions(admin, [perm])
         failed = isinstance(applied, str) or str(applied.get("apply", "")).startswith("ERR")

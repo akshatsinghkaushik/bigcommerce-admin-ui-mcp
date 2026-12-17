@@ -1,0 +1,88 @@
+{
+  "permission": "Manage Settings",
+  "routes": {
+    "/manage/settings-list": {
+      "area": "settings-list",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/settings-list",
+      "actions": [
+        "Store profile",
+        "Localization",
+        "Currencies",
+        "Website",
+        "Display",
+        "Share",
+        "URL structure",
+        "Search",
+        "Security & Privacy",
+        "Miscellaneous",
+        "Order notifications",
+        "Returns",
+        "Inventory",
+        "Gift wrapping",
+        "Comments",
+        "Promotions and coupons",
+        "Domain name",
+        "SSL certificates",
+        "Accounting",
+        "Checkout",
+        "Account sign up form",
+        "File access (WebDAV)",
+        "Storefront API Playground",
+        "MCP",
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Expand",
+        "Products",
+        "Expand",
+        "Marketing",
+        "B2B",
+        "Expand",
+        "Channels"
+      ]
+    },
+    "/manage/marketplace/apps/homepage": {
+      "area": "marketplace",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/marketplace/apps/homepage",
+      "actions": [
+        "Home",
+        "Akshat's Store",
+        "Submit search",
+        "Help button",
+        "Notifications count: 0",
+        "My profile",
+        "BigCommerce Companion",
+        "View storefront",
+        "Home",
+        "Expand",
+        "Products",
+        "Expand",
+        "Marketing",
+        "B2B",
+        "Expand",
+        "Channels",
+        "Financing",
+        "Settings",
+        "Collapse navigation",
+        "Open Resource Center"
+      ]
+    },
+    "/manage/microapps/tax": {
+      "area": "microapps",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/tax",
+      "actions": []
+    }
+  },
+  "opened": [
+    "/manage/microapps/tax"
+  ]
+}
