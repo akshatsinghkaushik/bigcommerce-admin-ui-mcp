@@ -178,6 +178,14 @@ const __bc = (() => {
     return String(el.value);
   }
 
+  // Only these accept typed text; a button or link must not swallow a value.
+  function typeable(el) {
+    const tag = (el.tagName || '').toLowerCase();
+    if (tag === 'textarea' || tag === 'select') return true;
+    if (tag === 'input' && !['button','submit','reset','checkbox','radio','file','image','range','color'].includes((el.type||'').toLowerCase())) return true;
+    return !!el.isContentEditable;
+  }
+
   function pointOf(d, el, scroll) {
     const r = scroll ? reveal(d, el) : el.getBoundingClientRect();
     return {
@@ -329,7 +337,21 @@ const __bc = (() => {
     const el = ref.p ? at(d.doc, ref.p) : deepQuery(d.doc, `[data-bc-ref="${ref.m}"]`);
     if (!el) return { ok: false, reason: 'element gone' };
     const pt = pointOf(d, el, true);
-    return { ok: true, name: nameOf(el), role: roleOf(el), value: fieldValue(el), ...pt };
+    return { ok: true, f: Number(ref.f), p: pathOf(el), m: ref.m, name: nameOf(el), role: roleOf(el), value: fieldValue(el), typeable: typeable(el), ...pt };
+  }
+
+  // Focus the element itself rather than clicking its coordinates, which can
+  // land on whatever scrolled under the point.
+  function focus(q) {
+    const ds = docs();
+    const d = ds[Number(q.f)];
+    if (!d) return { ok: false, reason: 'frame gone' };
+    const el = q.p ? at(d.doc, q.p) : deepQuery(d.doc, `[data-bc-ref="${q.m}"]`);
+    if (!el) return { ok: false, reason: 'element gone' };
+    try { el.scrollIntoView({ block: 'center' }); } catch (e) {}
+    try { el.focus(); } catch (e) {}
+    const active = d.doc.activeElement === el || (d.doc.activeElement && el.contains(d.doc.activeElement));
+    return { ok: !!active, focused: nameOf(el), active: !!active };
   }
 
   function matches(el, need) {
@@ -370,14 +392,41 @@ const __bc = (() => {
     if (q.selector) {
       const fi = q.frame == null ? null : Number(q.frame);
       const order = fi == null ? ds.map((d, i) => i) : [fi];
+      // A small model often passes an ARIA role ("textbox") where a CSS
+      // selector belongs. CSS wins; a role only resolves when exactly one
+      // element on the whole page has it.
+      const ROLE = ['textbox', 'searchbox', 'combobox', 'spinbutton', 'button', 'link', 'checkbox', 'radio'];
+      const byRole = ROLE.includes(String(q.selector).toLowerCase());
       for (const i of order) {
         const d = ds[i];
         if (!d) continue;
         let el = null;
-        try { el = deepQuery(d.doc, q.selector); } catch (e) { throw new Error('bad selector: ' + q.selector); }
+        try { el = deepQuery(d.doc, q.selector); } catch (e) {
+          if (!byRole) throw new Error('bad selector: ' + q.selector);
+        }
         if (el && shown(el)) {
           const pt = pointOf(d, el, true);
-          return { ok: true, f: i, p: pathOf(el), name: nameOf(el), role: roleOf(el), value: fieldValue(el), ...pt };
+          return { ok: true, f: i, p: pathOf(el), name: nameOf(el), role: roleOf(el), value: fieldValue(el), typeable: typeable(el), ...pt };
+        }
+      }
+      if (byRole) {
+        const hits = [];
+        for (const i of order) {
+          const d = ds[i];
+          if (!d) continue;
+          let list = [];
+          try { list = Array.from(d.doc.querySelectorAll(INTER)); } catch (e) {}
+          for (const e of list) {
+            if (shown(e) && roleOf(e).toLowerCase() === String(q.selector).toLowerCase()) hits.push({ i, e });
+          }
+        }
+        if (hits.length === 1) {
+          const { i, e } = hits[0];
+          const pt = pointOf(ds[i], e, true);
+          return { ok: true, f: i, p: pathOf(e), name: nameOf(e), role: roleOf(e), value: fieldValue(e), typeable: typeable(e), ...pt };
+        }
+        if (hits.length > 1) {
+          return { ok: false, reason: 'several ' + q.selector + ' elements: ' + hits.map(({ e }) => '"' + nameOf(e) + '"').join(', ') + '; pass text with the label you want' };
         }
       }
       return { ok: false, reason: 'no visible element matches ' + q.selector };
@@ -386,7 +435,16 @@ const __bc = (() => {
       const hit = firstMatch(ds, coll(q.text).toLowerCase());
       if (!hit) return { ok: false, reason: 'no element with text ' + q.text };
       const pt = pointOf(hit.d, hit.el, true);
-      return { ok: true, f: hit.f, p: pathOf(hit.el), name: nameOf(hit.el), role: roleOf(hit.el), value: fieldValue(hit.el), ...pt };
+      return { ok: true, f: hit.f, p: pathOf(hit.el), name: nameOf(hit.el), role: roleOf(hit.el), value: fieldValue(hit.el), typeable: typeable(hit.el), ...pt };
+    }
+    if (q.focused) {
+      for (let i = ds.length - 1; i >= 0; i--) {
+        const el = ds[i].doc.activeElement;
+        if (!el || el === ds[i].doc.body || !shown(el)) continue;
+        const pt = pointOf(ds[i], el, true);
+        return { ok: true, f: i, p: pathOf(el), name: nameOf(el), role: roleOf(el), value: fieldValue(el), typeable: typeable(el), ...pt };
+      }
+      return { ok: false, reason: 'no field is focused; click one first or give ref, selector or text' };
     }
     return { ok: false, reason: 'need ref, selector or text' };
   }
@@ -617,5 +675,5 @@ const __bc = (() => {
     return null;
   }
 
-  return { docs, scan, sig, locate, seek, text, links, query, find, setValue, clearField, setChecked, setCheckedMany, scroll, node };
+  return { docs, scan, sig, locate, focus, seek, text, links, query, find, setValue, clearField, setChecked, setCheckedMany, scroll, node };
 })();

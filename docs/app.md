@@ -55,9 +55,9 @@ Verified against the local model, both cases:
 | Ask | Tool chain the model produced |
 | --- | --- |
 | "Where am I?" | `bc_status` → answered with the store and section |
-| "Go to products, filter to sample, how many rows" | `bc_status`, `bc_open`, `bc_page`, `bc_find`, `bc_select`, `bc_next_page`, `bc_query`, `bc_read`, `bc_wait` → answered with the count |
+| "Go to products, filter to terrarium, which products remain" | `bc_goto`, `bc_type` (label + submit), `bc_query` → answered with the two Orbit Terrarium products |
 
-A 3B model completes these, and takes detours while doing it. That is why the app
+A 7B model completes these, and still takes the odd detour. That is why the app
 shows every step instead of only the answer.
 
 ## Dependencies, and installing them
@@ -100,9 +100,11 @@ either from the Model panel:
 - the server runs with a 16k context, because a page read plus eighteen tool
   schemas does not fit in 8k.
 
-Default model: Qwen2.5 3B Instruct, Q4_K_M. It is the smallest size that reliably
-emits the tool calls llama-server expects, and it fits on a laptop. A larger model
-is a drop-in replacement: point the panel at another GGUF URL and restart.
+Default model: Qwen2.5 7B Instruct, Q4_K_M (about 4.7 GB). The 3B was tried
+first and rejected: when a tool call failed it repeated the same call until the
+turn ran out of steps, instead of reading the error and changing the call. The 7B
+still fits on a laptop. A larger model is a drop-in replacement: point the panel
+at another GGUF URL and restart.
 
 ## The GIFs
 

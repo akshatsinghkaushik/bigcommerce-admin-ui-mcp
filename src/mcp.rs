@@ -275,7 +275,7 @@ fn tools() -> Value {
         {
             "name": "bc_type",
             "title": "Type into a field",
-            "description": "Focus a field by ref, selector or visible label, replace its contents, optionally press Enter. Reports the value the page ended up with, so a controlled input that ignored the keystrokes is visible immediately.",
+            "description": "Focus a field by ref, selector or visible label, replace its contents, optionally press Enter. With no ref, selector or label it types into the field you last clicked. Reports the value the page ended up with, so a controlled input that ignored the keystrokes is visible immediately.",
             "inputSchema": { "type": "object", "properties": {
                 "ref": { "type": "integer", "minimum": 0 },
                 "selector": { "type": "string" },

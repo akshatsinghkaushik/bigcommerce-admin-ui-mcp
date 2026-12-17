@@ -8,7 +8,7 @@
 //!    platform, so the app detects it and opens the right page or names the right
 //!    package;
 //! 3. `llama-server`, from llama.cpp, beside the app or on PATH, else downloaded;
-//! 4. the GGUF model, always downloaded, because it is 2 GB.
+//! 4. the GGUF model, always downloaded, because it is 4.7 GB.
 //!
 //! Every check returns the same shape so the setup screen is one list rather than
 //! four special cases.
@@ -138,7 +138,7 @@ pub fn status() -> Value {
                 "ok": llama::model_path().exists(),
                 "detail": llama::model_path().to_string_lossy(),
                 "install": "download the GGUF",
-                "note": "Qwen2.5 3B Instruct, about 2 GB, replaced from the model panel."
+                "note": "Qwen2.5 7B Instruct, about 4.7 GB, replaced from the model panel."
             }
         ]
     })

@@ -49,21 +49,66 @@ async fn the_model_completes_a_multi_step_action() {
         return;
     }
     let manager = mcp::Manager::new(manager_binary(), None);
+    // The Chrome profile is shared between tests, so start every run on the
+    // products list; otherwise the turn inherits whatever page the last test
+    // left open and has no reason to navigate.
+    let mut setup = mcp::Mcp::start(&manager_binary(), None).expect("the manager should start");
+    setup
+        .call("bc_goto", serde_json::json!({ "path": "/manage/products" }))
+        .expect("setup should reach the products list");
+    drop(setup);
     let mut history = Vec::new();
     let (reply, steps) = agent::run_turn(
         &manager,
         &mut history,
-        "Go to the products list, filter it to items with sample in the name, and tell me how many rows came back. Do not change any product.",
+        // Not "sample": every product in this store is named "[Sample] ...", so
+        // that filter is already true of the unfiltered list and the model can
+        // answer by reading alone. Terrarium appears on only two products.
+        "Go to the products list, set the keyword filter to terrarium, apply it, and tell me which products remain. Do not change any product.",
     )
     .await
     .expect("the turn should complete");
     let tools: Vec<&str> = steps.iter().map(|s| s.tool.as_str()).collect();
     eprintln!("steps: {tools:?}");
+    for s in &steps {
+        eprintln!(
+            "  {} {} {} {}",
+            s.tool,
+            s.args,
+            if s.ok { "ok" } else { "FAILED" },
+            s.summary.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(200).collect::<String>()
+        );
+    }
     eprintln!("reply: {reply}");
     assert!(tools.contains(&"bc_goto") || tools.contains(&"bc_page"), "should have navigated or read");
+    // Typing into the filter is the only way to produce the filtered list, so a
+    // read-only turn cannot pass this any more.
     assert!(
-        tools.contains(&"bc_type") || tools.contains(&"bc_click") || tools.contains(&"bc_query"),
-        "should have acted on the list, got {tools:?}"
+        tools.contains(&"bc_type"),
+        "should have typed the filter, got {tools:?}"
+    );
+    assert!(
+        !reply.to_lowercase().contains("no product"),
+        "the answer contradicts itself: {reply}"
+    );
+    let lower = reply.to_lowercase();
+    // The unfiltered list also contains both Orbit Terrarium rows, so naming
+    // them proves nothing. The filtered page holds exactly those two, so the
+    // answer must say two and must not carry any other product.
+    assert!(
+        !lower.contains("smith journal") && !lower.contains("dustpan"),
+        "the answer lists unfiltered rows: {reply}"
+    );
+    assert!(
+        lower
+            .split(|c: char| !c.is_alphanumeric())
+            .any(|w| w == "2" || w == "two"),
+        "the answer should state the filtered count of 2: {reply}"
+    );
+    assert!(
+        reply.to_lowercase().contains("orbit terrarium - large")
+            && reply.to_lowercase().contains("orbit terrarium - small"),
+        "the answer should name both filtered products: {reply}"
     );
     assert!(steps.iter().all(|s| s.tool.starts_with("bc_")), "only manager tools are allowed");
 }

@@ -12,7 +12,7 @@ use crate::llama::SERVER_PORT;
 use crate::live;
 use crate::mcp::Manager;
 
-const MAX_STEPS: usize = 8;
+const MAX_STEPS: usize = 12;
 
 const SYSTEM: &str = "You operate the BigCommerce control panel through the tools you are given.\n\n\
 Reading is not doing. If the user asks for an action (filter, search, change, create, delete), reading \
@@ -21,11 +21,22 @@ bc_upload, bc_key). Only skip acting if the page already shows the result you we
 Every number and name in your answer must come from a tool result in this turn. If you did not query \
 for it, say you did not. Never estimate a row count you did not read.\n\n\
 Read before you act: call bc_page to see the screen as numbered elements, then act on a ref. Refs \
-expire whenever the page changes, so take a fresh bc_page after every action. Call bc_status first if \
-you are unsure where you are. If a tool returns an error, read it: stale_ref means re-read the page, \
-not_found means the element is not there, and a permission refusal means the signed-in account may \
-not do it. When you finish, state what you did, what the last tool result showed, and anything that \
-failed. Confirm with the user before publishing, deleting, charging or emailing.";
+expire whenever the page changes, so take a fresh bc_page after every action. Filters and searches \
+are text fields on the page itself (for example \"Filter by Keyword\"): type into one with bc_type \
+using its visible label and submit=true, which presses Enter to apply it. Do not click navigation \
+or saved-search links to look for them. To read the rows of a list, call bc_query with \
+selector table tbody tr; element ids change when the list reloads. Call \
+bc_status first if you are unsure where you are. If a tool returns an error, call bc_page again \
+before your next action, then retry on the fresh refs: \
+stale_ref means the page changed, not_found means the element is not there, and a permission refusal \
+means the signed-in account may not do it. A worked example: to filter the products list, call \
+bc_type with text \"Filter by Keyword\", value \"terrarium\", submit true, then bc_query with \
+selector table tbody tr, then answer with the row count and the product names you saw. If you acted \
+but have not read the result, read it first; never answer with a question back to the user. When you \
+finish, report the row count and names from \
+your last bc_query result and nothing else; do not describe rows you did not see. If you ran out \
+of steps before doing the work, say that instead of reporting a result. Confirm with the user \
+before publishing, deleting, charging or emailing.";
 
 /// MCP tools are already JSON Schema; the OpenAI shape needs them wrapped.
 fn tool_specs(tools: &[Value]) -> Value {
@@ -62,6 +73,9 @@ pub async fn run_turn(
     let tools = manager.with(|m| m.tools())??;
     history.push(json!({ "role": "user", "content": user_text }));
     let mut steps = Vec::new();
+    // A small model will happily repeat a call that just failed; the same
+    // arguments will fail again. Refuse the repeat so it has to re-read.
+    let mut failed: Vec<String> = Vec::new();
 
     for _ in 0..MAX_STEPS {
         let mut messages = vec![json!({ "role": "system", "content": SYSTEM })];
@@ -102,11 +116,29 @@ pub async fn run_turn(
                 .and_then(Value::as_str)
                 .and_then(|s| serde_json::from_str(s).ok())
                 .unwrap_or(json!({}));
-            let result = manager.with(|m| m.call(&name, args.clone()))?;
-            let (text, ok) = match result {
-                Ok(text) => (text, true),
-                Err(text) => (text, false),
+            let key = format!("{name}:{}", args);
+            let (text, ok) = if failed.contains(&key) {
+                (
+                    "blocked: this exact call failed before and would fail again. Call bc_page to see the current page, then act on a fresh ref.".to_string(),
+                    false,
+                )
+            } else {
+                match manager.with(|m| m.call(&name, args.clone()))? {
+                    Ok(text) => (text, true),
+                    Err(text) => (text, false),
+                }
             };
+            if !ok {
+                failed.push(key);
+            }
+            let mut text = text;
+            if !ok && text.contains("not_a_field") {
+                // The ref looked like a field but is a button; the label path
+                // is what works.
+                text = format!(
+                    "{text}\nHint: pass text with the field's visible label from bc_page (for example \"Filter by Keyword\") instead of a ref."
+                );
+            }
             steps.push(Step {
                 tool: name.clone(),
                 args: args.clone(),

@@ -12,10 +12,11 @@ use serde_json::{json, Value};
 
 pub const SERVER_PORT: u16 = 8081;
 pub const SERVER_RELEASES: &str = "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest";
-/// Qwen2.5 3B Instruct, Q4_K_M: small enough to run on a laptop, and one of the
-/// few models this size that emits tool calls in the shape llama-server expects.
+/// Qwen2.5 7B Instruct, Q4_K_M: still a laptop-size model, and the smallest one
+/// tested here that reliably turns a tool error into a different call. The 3B
+/// repeated the same failing call until the turn ran out of steps.
 pub const DEFAULT_MODEL_URL: &str =
-    "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf";
+    "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf";
 
 pub fn data_dir() -> PathBuf {
     dirs::data_dir().unwrap_or_default().join("bigcommerce-manager")

@@ -33,6 +33,9 @@ pub struct AdminOps {
     browser: Option<Browser>,
     session: Option<Session>,
     refs: Vec<RefItem>,
+    // Frame URLs of the page the refs were scanned from; a ref is only valid
+    // while the page still has them.
+    refs_sig: Option<String>,
     last: Last,
 }
 
@@ -46,6 +49,7 @@ impl AdminOps {
             browser: None,
             session: None,
             refs: Vec::new(),
+            refs_sig: None,
             last: Last::default(),
         })
     }
@@ -380,6 +384,12 @@ impl AdminOps {
                     })
                 })
                 .collect();
+            // Remember the frame URLs these refs belong to.
+            ops.refs_sig = ops
+                .browser()
+                .and_then(|b| b.sig())
+                .ok()
+                .and_then(|s| s.get("urls").and_then(Value::as_str).map(str::to_string));
             if let Some(session) = ops.session.as_ref() {
                 let persisted: Vec<Value> =
                     ops.refs.iter().map(|r| json!({ "f": r.f, "p": r.p, "m": r.m })).collect();
@@ -496,10 +506,23 @@ impl AdminOps {
         })
     }
 
-    fn resolve_ref(&self, r: &Value) -> Result<Value> {
+    fn resolve_ref(&mut self, r: &Value) -> Result<Value> {
         let idx = r
             .as_u64()
             .ok_or_else(|| AppError::new("bad_request", "ref must be a number from a bc_page scan"))? as usize;
+        // A ref is a position in a frame, not an identity: after a navigation
+        // the same path is a different element. Say so instead of clicking it.
+        if let Some(saved) = self.refs_sig.clone() {
+            if let Ok(sig) = self.browser().and_then(|b| b.sig()) {
+                let now = sig.get("urls").and_then(Value::as_str).unwrap_or("");
+                if now != saved {
+                    return Err(AppError::new(
+                        "stale_ref",
+                        "the page changed since the last bc_page scan; call bc_page again for fresh refs".to_string(),
+                    ));
+                }
+            }
+        }
         if let Some(hit) = self.refs.get(idx) {
             return Ok(json!({ "f": hit.f, "p": hit.p, "m": hit.m }));
         }
@@ -568,6 +591,8 @@ impl AdminOps {
         self.trace("type", args, label, |ops| {
             let target = match ref_ {
                 Some(r) => ops.resolve_ref(r)?,
+                // Click a field, then type with no target: use the focused field.
+                None if selector.is_none() && text.is_none() => json!({ "focused": true }),
                 None => json!({ "selector": selector, "text": text }),
             };
             let hit = {
@@ -584,12 +609,28 @@ impl AdminOps {
                     hit.get("reason").and_then(Value::as_str).unwrap_or("field not found").to_string(),
                 ));
             }
+            let name = hit.get("name").and_then(Value::as_str).unwrap_or("").to_string();
+            // Typing into a button silently does nothing; say so instead.
+            if hit.get("typeable").and_then(Value::as_bool) == Some(false) {
+                return Err(AppError::new(
+                    "not_a_field",
+                    format!("\"{name}\" is a {}; target a text field instead", hit.get("role").and_then(Value::as_str).unwrap_or("control")),
+                ));
+            }
             let x = hit.get("x").and_then(Value::as_i64).unwrap_or(-1);
             let y = hit.get("y").and_then(Value::as_i64).unwrap_or(-1);
-            let name = hit.get("name").and_then(Value::as_str).unwrap_or("").to_string();
             {
                 let browser = ops.browser()?;
-                browser.click_point(x, y)?;
+                // Focus the field in-page; a click at its coordinates can land
+                // on whatever is under the point after the list scrolled.
+                let focused = hit.get("p").is_some()
+                    && browser
+                        .op("focus", json!({ "f": hit.get("f"), "p": hit.get("p"), "m": hit.get("m") }))
+                        .map(|v| v.get("ok").and_then(Value::as_bool) == Some(true))
+                        .unwrap_or(false);
+                if !focused {
+                    browser.click_point(x, y)?;
+                }
                 // Replace, do not append: empty the field through its native
                 // setter first, which a controlled input picks up.
                 let _ = browser.op("clearField", json!({ "f": hit.get("f"), "p": hit.get("p") }));
@@ -1038,6 +1079,33 @@ pub fn format_page(page: &Value, mode: &str) -> String {
         }
     }
     if mode != "text" {
+        // Fields first: in a long listing a small model loses the one textbox
+        // it needs among hundreds of links.
+        let fields: Vec<String> = page
+            .get("elements")
+            .and_then(Value::as_array)
+            .map(|els| {
+                els.iter()
+                    .filter(|e| {
+                        matches!(
+                            e.get("role").and_then(Value::as_str).unwrap_or(""),
+                            "textbox" | "searchbox" | "combobox" | "spinbutton"
+                        )
+                    })
+                    .map(|e| {
+                        format!(
+                            "{}  {} \"{}\"",
+                            e.get("ref").and_then(Value::as_u64).unwrap_or(0),
+                            e.get("role").and_then(Value::as_str).unwrap_or(""),
+                            e.get("name").and_then(Value::as_str).unwrap_or("")
+                        )
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        if !fields.is_empty() {
+            out.push_str(&format!("text fields: {}\n", fields.join(" | ")));
+        }
         out.push_str("\nelements (ref role \"name\" [state]):\n");
         for e in page.get("elements").and_then(Value::as_array).cloned().unwrap_or_default() {
             let st = e
