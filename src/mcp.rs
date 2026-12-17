@@ -146,6 +146,10 @@ fn call(ops: &mut AdminOps, name: &str, a: &Value) -> Result<String> {
             let r = ops.read(opt_u64(a, "limit").unwrap_or(10_000) as u32)?;
             Ok(r.get("text").and_then(Value::as_str).unwrap_or("").to_string())
         }
+        "bc_click_at" => text(ops.click_at(
+            need_u64(a, "x")? as i64,
+            need_u64(a, "y")? as i64,
+        )?),
         "bc_screenshot" => text(ops.screenshot(opt_str(a, "label").unwrap_or("shot"))?),
         "bc_session" => text(ops.control(opt_str(a, "action").unwrap_or("status"), opt_str(a, "label"))?),
         "bc_nav" => text(ops.nav(opt_str(a, "query"))?),
@@ -176,6 +180,12 @@ fn need_str<'a>(a: &'a Value, key: &str) -> Result<&'a str> {
 
 fn opt_str<'a>(a: &'a Value, key: &str) -> Option<&'a str> {
     a.get(key).and_then(Value::as_str).filter(|s| !s.is_empty())
+}
+
+fn need_u64(a: &Value, key: &str) -> Result<u64> {
+    a.get(key)
+        .and_then(Value::as_u64)
+        .ok_or_else(|| AppError::new("bad_request", format!("missing required argument \"{key}\"")))
 }
 
 fn opt_u64(a: &Value, key: &str) -> Option<u64> {
@@ -383,6 +393,16 @@ fn tools() -> Value {
             "description": "The visible text of the control panel content frame, for reading rather than acting.",
             "inputSchema": { "type": "object", "properties": { "limit": { "type": "integer", "minimum": 200, "maximum": 40000 } } },
             "annotations": { "readOnlyHint": true, "openWorldHint": true }
+        },
+        {
+            "name": "bc_click_at",
+            "title": "Click a point",
+            "description": "Click viewport coordinates. The escape hatch for anything the DOM cannot reach: a modal in a closed shadow root, a canvas control, a plugin portal. Take a screenshot first to find the point.",
+            "inputSchema": { "type": "object", "properties": {
+                "x": { "type": "integer", "minimum": 0 },
+                "y": { "type": "integer", "minimum": 0 }
+            }, "required": ["x", "y"] },
+            "annotations": { "openWorldHint": true, "destructiveHint": true }
         },
         {
             "name": "bc_screenshot",

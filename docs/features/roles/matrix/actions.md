@@ -30,12 +30,15 @@ The create itself was then proven for real on the scratch store: with
 a brand through the UI, and the brand appeared in the list. So the modify
 permission gates the write, not just the button.
 
-Deleting it again did not work, and the reason is a driver limit rather than a
-permission one: the delete runs behind a confirmation dialog rendered in a shadow
-root, and the probe walks iframes but not shadow roots, so the dialog's buttons
-cannot be addressed. One test brand is left on the store as a result
-(`BC Matrix Test 20260817-175245` era names); remove it from Products > Brands,
-tick the row, Delete, and confirm.
+The delete was then proven too. The confirmation dialog is rendered outside the
+reachable DOM (its Cancel and OK buttons appear in neither the document nor an
+open shadow root), so the probe gained `bc_click_at` for exactly this case: take a
+screenshot, read the point, press it. With that, the brand was deleted and
+verified gone. The store is clean.
+
+Two capabilities came out of this row, both useful beyond it: the probe now walks
+open shadow roots, and `bc_click_at` addresses a viewport point for anything the
+DOM cannot reach, such as a closed-shadow modal or a canvas control.
 
 ## Per-row controls, measured
 

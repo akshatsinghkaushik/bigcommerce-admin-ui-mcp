@@ -40,6 +40,37 @@ const __bc = (() => {
     return out;
   }
 
+  // Every root a selector can be run against: the document, then each open
+  // shadow root beneath it. querySelectorAll does not cross a shadow boundary,
+  // and the control panel's newer screens put dialogs and menus behind one.
+  function roots(doc) {
+    const out = [doc];
+    const walk = (node) => {
+      let list = [];
+      try { list = Array.from(node.querySelectorAll('*')); } catch (e) { return; }
+      for (const el of list) {
+        if (!el.shadowRoot) continue;
+        out.push(el.shadowRoot);
+        walk(el.shadowRoot);
+      }
+    };
+    walk(doc);
+    return out;
+  }
+
+  function deepQuery(doc, selector) {
+    for (const root of roots(doc)) {
+      let hit = null;
+      try { hit = root.querySelector(selector); } catch (e) { throw new Error('bad selector: ' + selector); }
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  function inShadow(el) {
+    try { return el.getRootNode() instanceof ShadowRoot; } catch (e) { return false; }
+  }
+
   function shown(el) {
     if (!el.isConnected) return false;
     let r;
@@ -158,6 +189,8 @@ const __bc = (() => {
     };
   }
 
+  let markerSeq = 0;
+
   function scan(opts) {
     opts = opts || {};
     const max = Math.min(Number(opts.max) || 300, MAX_EL);
@@ -167,14 +200,17 @@ const __bc = (() => {
     const groups = ds.map((d, fi) => ({ d, fi, els: [], heads: [] })).reverse();
     for (const g of groups) {
       let list = [];
-      try { list = Array.from(g.d.doc.querySelectorAll(INTER)); } catch (e) { continue; }
+      for (const root of roots(g.d.doc)) {
+        try { list = list.concat(Array.from(root.querySelectorAll(INTER))); } catch (e) {}
+      }
       for (const el of list) {
         if (!shown(el)) continue;
         const pt = pointOf(g.d, el, false);
         const item = {
           ref: 0,
           f: g.fi,
-          p: pathOf(el),
+          p: inShadow(el) ? undefined : pathOf(el),
+          m: undefined,
           role: roleOf(el),
           name: nameOf(el),
           state: stateOf(el),
@@ -194,6 +230,13 @@ const __bc = (() => {
           y: pt.y,
           box: pt.box,
         };
+        if (!item.p) {
+          // A shadow element has no child-index path from the document, so it
+          // carries a marker attribute and is found by it next time.
+          const marker = 'r' + (++markerSeq);
+          el.setAttribute('data-bc-ref', marker);
+          item.m = marker;
+        }
         const href = el.getAttribute('href');
         if (href && el.tagName === 'A') item.href = href;
         g.els.push(item);
@@ -283,7 +326,7 @@ const __bc = (() => {
     const ds = docs();
     const d = ds[Number(ref.f)];
     if (!d) return { ok: false, reason: 'frame gone' };
-    const el = at(d.doc, ref.p);
+    const el = ref.p ? at(d.doc, ref.p) : deepQuery(d.doc, `[data-bc-ref="${ref.m}"]`);
     if (!el) return { ok: false, reason: 'element gone' };
     const pt = pointOf(d, el, true);
     return { ok: true, name: nameOf(el), role: roleOf(el), value: fieldValue(el), ...pt };
@@ -331,7 +374,7 @@ const __bc = (() => {
         const d = ds[i];
         if (!d) continue;
         let el = null;
-        try { el = d.doc.querySelector(q.selector); } catch (e) { throw new Error('bad selector: ' + q.selector); }
+        try { el = deepQuery(d.doc, q.selector); } catch (e) { throw new Error('bad selector: ' + q.selector); }
         if (el && shown(el)) {
           const pt = pointOf(d, el, true);
           return { ok: true, f: i, p: pathOf(el), name: nameOf(el), role: roleOf(el), value: fieldValue(el), ...pt };
@@ -381,7 +424,9 @@ const __bc = (() => {
       const d = ds[i];
       if (!d) continue;
       let list = [];
-      try { list = Array.from(d.doc.querySelectorAll(q.selector)); } catch (e) { throw new Error('bad selector: ' + q.selector); }
+      for (const root of roots(d.doc)) {
+        try { list = list.concat(Array.from(root.querySelectorAll(q.selector))); } catch (e) { throw new Error('bad selector: ' + q.selector); }
+      }
       for (const el of list) {
         if (rows.length >= limit) break;
         if (!shown(el)) continue;
@@ -560,7 +605,7 @@ const __bc = (() => {
     if (q.selector) {
       for (const d of ds) {
         let el = null;
-        try { el = d.doc.querySelector(q.selector); } catch (e) { throw new Error('bad selector: ' + q.selector); }
+        try { el = deepQuery(d.doc, q.selector); } catch (e) { throw new Error('bad selector: ' + q.selector); }
         if (el && shown(el)) return el;
       }
       return null;

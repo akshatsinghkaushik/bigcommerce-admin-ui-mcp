@@ -18,6 +18,7 @@ const ACCESS: &str = include_str!("../knowledge/access-control.md");
 struct RefItem {
     f: u64,
     p: Value,
+    m: Option<String>,
 }
 
 #[derive(Default)]
@@ -84,7 +85,13 @@ impl AdminOps {
                 self.refs = s
                     .load_refs()
                     .into_iter()
-                    .filter_map(|r| Some(RefItem { f: r.get("f")?.as_u64()?, p: r.get("p")?.clone() }))
+                    .filter_map(|r| {
+                        Some(RefItem {
+                            f: r.get("f")?.as_u64()?,
+                            p: r.get("p").cloned().unwrap_or(Value::Null),
+                            m: r.get("m").and_then(Value::as_str).map(str::to_string),
+                        })
+                    })
                     .collect();
                 s
             }
@@ -365,10 +372,17 @@ impl AdminOps {
             let elements = scan.get("elements").and_then(Value::as_array).cloned().unwrap_or_default();
             ops.refs = elements
                 .iter()
-                .filter_map(|e| Some(RefItem { f: e.get("f")?.as_u64()?, p: e.get("p")?.clone() }))
+                .filter_map(|e| {
+                    Some(RefItem {
+                        f: e.get("f")?.as_u64()?,
+                        p: e.get("p").cloned().unwrap_or(Value::Null),
+                        m: e.get("m").and_then(Value::as_str).map(str::to_string),
+                    })
+                })
                 .collect();
             if let Some(session) = ops.session.as_ref() {
-                let persisted: Vec<Value> = ops.refs.iter().map(|r| json!({ "f": r.f, "p": r.p })).collect();
+                let persisted: Vec<Value> =
+                    ops.refs.iter().map(|r| json!({ "f": r.f, "p": r.p, "m": r.m })).collect();
                 let _ = session.save_refs(&persisted);
             }
             let count = elements.len();
@@ -487,10 +501,10 @@ impl AdminOps {
             .as_u64()
             .ok_or_else(|| AppError::new("bad_request", "ref must be a number from a bc_page scan"))? as usize;
         if let Some(hit) = self.refs.get(idx) {
-            return Ok(json!({ "f": hit.f, "p": hit.p }));
+            return Ok(json!({ "f": hit.f, "p": hit.p, "m": hit.m }));
         }
         if let Some(hit) = self.session.as_ref().and_then(|s| s.load_refs().get(idx).cloned()) {
-            return Ok(json!({ "f": hit.get("f"), "p": hit.get("p") }));
+            return Ok(json!({ "f": hit.get("f"), "p": hit.get("p"), "m": hit.get("m") }));
         }
         Err(AppError::new(
             "stale_ref",
@@ -796,6 +810,16 @@ impl AdminOps {
         })
     }
 
+    /// Click a viewport point. The escape hatch for anything the DOM cannot
+    /// reach: a modal in a closed shadow root, a canvas, a plugin portal.
+    pub fn click_at(&mut self, x: i64, y: i64) -> Result<Value> {
+        self.trace("click_at", json!({ "x": x, "y": y }), format!("click at {x},{y}"), |ops| {
+            ops.browser()?.click_point(x, y)?;
+            ops.browser()?.settle(8000);
+            Ok(json!({ "x": x, "y": y, "__summary": format!("clicked at {x},{y}") }))
+        })
+    }
+
     pub fn screenshot(&mut self, label: &str) -> Result<Value> {
         self.trace("screenshot", json!({ "label": label }), format!("screenshot {label}"), |ops| {
             let session = ops.session.as_ref().ok_or_else(|| AppError::new("no_session", "no run open"))?;
@@ -960,7 +984,7 @@ fn is_mutating(tool: &str) -> bool {
     matches!(
         tool,
         "goto" | "click" | "type" | "select" | "key" | "scroll" | "upload" | "check" | "check_many"
-            | "next_page"
+            | "next_page" | "click_at"
     )
 }
 

@@ -115,6 +115,12 @@ offers under each (`scripts/action-report.py`). Watch out for navigation labels
 in that diff; they appear because the side menu widened, not because the page
 gained a control.
 
+Two UI shapes need care. Open shadow roots are walked by the probe, but a closed
+shadow root is not, and a modal that lives there will show in a screenshot and in
+neither the DOM nor the marker refs: use `bc_click_at` with a point read from the
+screenshot. And applying a permission set signs the test account out, so the order
+is apply, then sign in, then act.
+
 When a reverse row disagrees with the forward table, trust neither: re-run the
 row. `Manage Customers` was once recorded as opening nothing while the forward
 pass reached the customers page; the re-measure agreed with the forward pass.
