@@ -147,6 +147,13 @@ as a permission without effect.
 - View Storefront During Maintenance
 - Yes, allow this user to use WebDAV
 
+## Not measurable on this store
+
+These names have no page that the crawl or the route probes could reach on this
+store. Form fields, data warehouses, webhooks, the XML sitemap and single click
+apps are settings-area features this store does not expose as a route, and DNS
+lives on the account console. Measure them again on a store that has them.
+
 ## Not probed
 
 These names map to no route the harness probes, so they are unmeasured rather than measured as opening nothing: adding the page they gate to `TARGETS` is the work they need.
@@ -161,6 +168,15 @@ These names map to no route the harness probes, so they are unmeasured rather th
 - Manage Data Warehouses
 - Read Webhooks
 - Single Click Apps
+
+## The rule these rows support
+
+The Manage permission gates the page; create, add, edit and delete gate
+actions inside it. Measured: Manage Products opens the list and Create/Edit/
+Delete Products open nothing; the same holds for orders, customers, brands,
+categories and users. A page-reachability probe therefore cannot see the
+modify permissions, and calling them inert would be wrong.
+
 
 ## Outside the driver
 

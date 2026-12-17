@@ -102,6 +102,17 @@ When the reverse list shows a permission that opens nothing the probe covers,
 either the probe set is missing the page (add the route to `TARGETS`) or the
 permission really is action-level (record that, do not guess).
 
+## The rule the reverse pass found
+
+**Manage gates the page; create, add, edit and delete gate actions inside it.**
+Measured across products, orders, customers, brands, categories and users. A
+reachability probe can never see a modify permission, so a long "opens nothing"
+list is expected and is not evidence the permission is inert.
+
+When a reverse row disagrees with the forward table, trust neither: re-run the
+row. `Manage Customers` was once recorded as opening nothing while the forward
+pass reached the customers page; the re-measure agreed with the forward pass.
+
 ## Rules that keep the numbers honest
 
 - **Probe, never read back.** `bc_check` reports a state whether or not its

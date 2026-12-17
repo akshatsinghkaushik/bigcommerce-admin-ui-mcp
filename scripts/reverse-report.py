@@ -64,6 +64,14 @@ def main():
         )
         for perm in unmapped:
             out.append(f"- {perm}")
+    out.append("\n## The rule these rows support\n")
+    out.append(
+        "The Manage permission gates the page; create, add, edit and delete gate\n"
+        "actions inside it. Measured: Manage Products opens the list and Create/Edit/\n"
+        "Delete Products open nothing; the same holds for orders, customers, brands,\n"
+        "categories and users. A page-reachability probe therefore cannot see the\n"
+        "modify permissions, and calling them inert would be wrong.\n"
+    )
     out.append("\n## Outside the driver\n")
     out.append(
         "- **Manage DNS Records** is not measurable here. The Settings landing page links\n"

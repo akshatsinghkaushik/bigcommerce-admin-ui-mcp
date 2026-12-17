@@ -82,6 +82,14 @@ python3 scripts/permission-matrix.py --only content_editor
 # then, as that profile: products loads, orders and settings/users are refused
 ```
 
+## The rule the reverse pass found
+
+Manage gates the page; create, add, edit and delete gate actions inside it. That
+is why 85 of 130 measured permissions open no page, and why a reachability probe
+alone cannot answer what a modify permission does. The next step for those is
+the action probe: does the Save button exist, and is it enabled, for a role that
+can manage but not edit.
+
 ## Adding to this
 
 `scripts/permission-matrix.py --only <config>` measures one configuration;
