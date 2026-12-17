@@ -61,14 +61,20 @@ def main():
         cell = ", ".join(f"`{x}`" for x in ui) or "nothing"
         if nav:
             cell += f" (plus navigation: {', '.join(nav)})"
-        out.append(f"| {label} | {len(a)} | {cell} | the create/add permission |")
+        create_word = any(w in x.lower() for x in ui for w in ("add", "create", "new"))
+        gate = "the create/add permission" if create_word else "not a create control, see the note"
+        out.append(f"| {label} | {len(a)} | {cell} | {gate} |")
     out.append("\n## Reading it\n")
     out.append(
         "Across every area measured, the modify permission adds the create control and\n"
         "little else: `Add` on products, orders and customers, `Create a User Account`\n"
         "on users, `Create a Category` on categories. That is the action-level gate the\n"
         "page-level matrix cannot show, and it is the measurement the 85 permissions\n"
-        "which open no page need.\n"
+        "which open no page need.\n\n"
+        "One area breaks the pattern. Promotions gains a dismissable setup notice and a\n"
+        "guide link rather than a create control, so either the create flow lives on\n"
+        "another route or the notice stands in for it. That is recorded as an open\n"
+        "question, not folded into the rule.\n"
     )
     print("\n".join(out) + "\n")
     return 0
