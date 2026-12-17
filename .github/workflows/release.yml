@@ -53,6 +53,8 @@ jobs:
           find app/src-tauri/target -path '*bundle/msi/*.msi' -exec cp {} out/ \;
           find app/src-tauri/target -path '*bundle/nsis/*.exe' -exec cp {} out/ \;
           ls -la out
+          # An empty out/ published a release with no downloads once; fail here instead.
+          test -n "$(ls -A out)" || { echo "nothing bundled; release/bundle holds:"; find app/src-tauri/target/release/bundle -maxdepth 2 2>/dev/null; exit 1; }
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
