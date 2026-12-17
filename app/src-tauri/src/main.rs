@@ -140,6 +140,11 @@ async fn model_download(kind: String, url: Option<String>, app: tauri::AppHandle
 }
 
 #[tauri::command]
+async fn update_check() -> Value {
+    llama::update_check(env!("CARGO_PKG_VERSION")).await
+}
+
+#[tauri::command]
 fn open_path(path: String) -> Result<(), String> {
     std::process::Command::new("open").arg(path).spawn().map(|_| ()).map_err(|e| e.to_string())
 }
@@ -170,6 +175,7 @@ fn main() {
             model_start,
             model_download,
             open_path,
+            update_check,
             reset_agent,
         ])
         .setup(|app| {

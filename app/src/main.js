@@ -142,6 +142,29 @@ $('dl-model').addEventListener('click', async () => {
   $('model-log').textContent = 'model ready. Press Start.';
 });
 
+$('check-updates').addEventListener('click', async () => {
+  const line = $('update-line');
+  line.textContent = 'checking…';
+  try {
+    const info = await invoke('update_check');
+    const app = info.app || {};
+    const model = info.model || {};
+    const appLine = app.latest
+      ? (app.updateAvailable ? `app ${app.current} → ${app.latest} available` : `app ${app.current} is current`)
+      : `app ${app.current} (no release published yet)`;
+    line.textContent = `${appLine}. model ${model.present ? 'present' : 'missing'}.`;
+    if (app.url) {
+      const link = document.createElement('a');
+      link.href = '#';
+      link.textContent = ' open release';
+      link.onclick = (e) => { e.preventDefault(); invoke('open_path', { path: app.url }); };
+      line.append(link);
+    }
+  } catch (error) {
+    line.textContent = `update check failed: ${error}`;
+  }
+});
+
 listen('model:progress', (event) => {
   const { seen, total } = event.payload;
   const bar = $('progress');

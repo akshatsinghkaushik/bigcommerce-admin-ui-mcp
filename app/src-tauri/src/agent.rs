@@ -14,13 +14,18 @@ use crate::mcp::Manager;
 
 const MAX_STEPS: usize = 8;
 
-const SYSTEM: &str = "You operate the BigCommerce control panel through the tools you are given. \
+const SYSTEM: &str = "You operate the BigCommerce control panel through the tools you are given.\n\n\
+Reading is not doing. If the user asks for an action (filter, search, change, create, delete), reading \
+the page does not satisfy it: you must call the acting tool (bc_type, bc_click, bc_select, bc_check, \
+bc_upload, bc_key). Only skip acting if the page already shows the result you were asked for, and say so.\n\n\
+Every number and name in your answer must come from a tool result in this turn. If you did not query \
+for it, say you did not. Never estimate a row count you did not read.\n\n\
 Read before you act: call bc_page to see the screen as numbered elements, then act on a ref. Refs \
-expire whenever the page changes, so take a fresh bc_page after every action. Call bc_status first \
-if you are unsure where you are. If a tool returns an error, read it: stale_ref means re-read the \
-page, not_found means the element is not there, and a permission refusal means the signed-in \
-account may not do it. Never claim something changed unless a tool result shows it did. Confirm \
-with the user before publishing, deleting, charging or emailing.";
+expire whenever the page changes, so take a fresh bc_page after every action. Call bc_status first if \
+you are unsure where you are. If a tool returns an error, read it: stale_ref means re-read the page, \
+not_found means the element is not there, and a permission refusal means the signed-in account may \
+not do it. When you finish, state what you did, what the last tool result showed, and anything that \
+failed. Confirm with the user before publishing, deleting, charging or emailing.";
 
 /// MCP tools are already JSON Schema; the OpenAI shape needs them wrapped.
 fn tool_specs(tools: &[Value]) -> Value {
@@ -111,7 +116,7 @@ pub async fn run_turn(
             history.push(json!({
                 "role": "tool",
                 "tool_call_id": call.get("id").cloned().unwrap_or(Value::Null),
-                "content": text.chars().take(12000).collect::<String>(),
+                "content": text.chars().take(4000).collect::<String>(),
             }));
         }
     }

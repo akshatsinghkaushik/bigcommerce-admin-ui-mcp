@@ -12,9 +12,10 @@ use serde_json::{json, Value};
 
 pub const SERVER_PORT: u16 = 8081;
 pub const SERVER_RELEASES: &str = "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest";
-/// Qwen3 4B Instruct, Q4_K_M: the smallest size that holds tool calls reliably.
+/// Qwen2.5 3B Instruct, Q4_K_M: small enough to run on a laptop, and one of the
+/// few models this size that emits tool calls in the shape llama-server expects.
 pub const DEFAULT_MODEL_URL: &str =
-    "https://huggingface.co/Qwen/Qwen3-4B-Instruct-GGUF/resolve/main/Qwen3-4B-Instruct-Q4_K_M.gguf";
+    "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf";
 
 pub fn data_dir() -> PathBuf {
     dirs::data_dir().unwrap_or_default().join("bigcommerce-manager")
@@ -24,8 +25,22 @@ pub fn models_dir() -> PathBuf {
     data_dir().join("models")
 }
 
+/// A `llama-server` beside the app wins, then one on PATH (Homebrew installs
+/// it there). The app does not force its own copy on a machine that has one.
 pub fn server_binary() -> PathBuf {
-    data_dir().join("llama-server")
+    let bundled = data_dir().join("llama-server");
+    if bundled.exists() {
+        return bundled;
+    }
+    if let Some(path) = std::env::var_os("PATH") {
+        for dir in std::env::split_paths(&path) {
+            let candidate = dir.join("llama-server");
+            if candidate.is_file() {
+                return candidate;
+            }
+        }
+    }
+    bundled
 }
 
 pub fn model_path() -> PathBuf {
@@ -77,7 +92,7 @@ impl Model {
             .arg("--port").arg(SERVER_PORT.to_string())
             .arg("--host").arg("127.0.0.1")
             .arg("--jinja")
-            .arg("-c").arg("8192")
+            .arg("-c").arg("16384")
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .spawn()
@@ -142,4 +157,29 @@ pub async fn latest_server_asset() -> Result<(String, String), String> {
         .ok_or_else(|| format!("no {want} archive in release {tag}"))?;
     let url = asset.get("browser_download_url").and_then(Value::as_str).unwrap_or("").to_string();
     Ok((tag, url))
+}
+
+/// Is the app itself current? Compares against the repository's latest release.
+pub async fn update_check(app_version: &str) -> Value {
+    let url = "https://api.github.com/repos/akshatsinghkaushik/bigcommerce-manager/releases/latest";
+    let reply = reqwest::Client::new()
+        .get(url)
+        .header("user-agent", "bigcommerce-manager")
+        .send()
+        .await;
+    match reply {
+        Ok(r) if r.status().is_success() => {
+            let body: Value = r.json().await.unwrap_or(Value::Null);
+            let latest = body.get("tag_name").and_then(Value::as_str).unwrap_or("").trim_start_matches('v').to_string();
+            json!({
+                "app": { "current": app_version, "latest": latest, "updateAvailable": !latest.is_empty() && latest != app_version,
+                         "url": body.get("html_url").cloned().unwrap_or(Value::Null) },
+                "model": { "url": DEFAULT_MODEL_URL, "present": model_path().exists() },
+            })
+        }
+        Ok(r) => json!({ "app": { "current": app_version, "latest": null, "note": format!("release lookup answered {}", r.status()) },
+                         "model": { "url": DEFAULT_MODEL_URL, "present": model_path().exists() } }),
+        Err(e) => json!({ "app": { "current": app_version, "latest": null, "note": e.to_string() },
+                          "model": { "url": DEFAULT_MODEL_URL, "present": model_path().exists() } }),
+    }
 }
