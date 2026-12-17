@@ -159,6 +159,8 @@ account.
   reports, the network map, the video
 - [docs/maintaining.md](docs/maintaining.md): refreshing the map, the inventory
   and the changelog
+- [docs/app.md](docs/app.md): the desktop app, its local model, the chat agent,
+  and the tour GIF
 
 ## Safety
 
