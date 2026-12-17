@@ -53,3 +53,18 @@ without anyone remembering to look.
    the driver or a change worth knowing about.
 5. Update `docs/operations/` when a workflow is newly possible, and add a test
    in `tests/live.rs` for the ones worth guarding.
+
+## Releasing and signing
+
+Tag `v<version>` after bumping the four manifests (`Cargo.toml`,
+`app/src-tauri/Cargo.toml`, `app/src-tauri/tauri.conf.json`, `app/package.json`).
+CI builds Linux and Windows and publishes the bundles; macOS is built here with
+`app/scripts/build-macos.sh` and uploaded to the same release, because this
+account's runners refuse macOS jobs.
+
+The script signs when the keychain holds a `Developer ID Application` identity,
+and notarizes when `APPLE_ID`, `APPLE_PASSWORD` (an app-specific password) and
+`APPLE_TEAM_ID` are set. Without them the build is unsigned, and it prints that.
+
+Windows CI signs when the repository has `WINDOWS_CERT_PFX` (the base64 of a
+.pfx) and `WINDOWS_CERT_PASSWORD` secrets; without them the step is skipped.
