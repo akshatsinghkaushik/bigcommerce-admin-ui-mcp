@@ -10,6 +10,7 @@ one is not enough:
 | Reverse | what does granting this permission alone open? | [roles/matrix/reverse.md](roles/matrix/reverse.md) |
 | Action | what control does the modify half add to a page both roles open? | [roles/matrix/actions.md](roles/matrix/actions.md) |
 | Role | what can one real person with a curated set reach? | [roles/content-editor.md](roles/content-editor.md) |
+| Write | does the permission actually let the write through, and does delete remove it? | [roles/matrix/writes.md](roles/matrix/writes.md) |
 
 ## The rule
 
@@ -50,6 +51,14 @@ Measured, not inferred:
 - **Some names have no page on this store**: store logs, webhooks, form fields,
   data warehouses, the XML sitemap, single click apps. Recorded as unmeasurable
   here, not as inert.
+
+## The write probe runs weekly
+
+`scripts/write-probe.py` creates a record with the create permissions, deletes it
+with the delete permissions, and removes it again, on its own. A weekly launchd
+job (`com.akshat.bigcommerce-write-probe`, Tuesday 07:10) runs it and appends to
+`~/Library/Logs/bigcommerce-write-probe.log`, so this level of the map goes stale
+loudly instead of quietly.
 
 ## Regenerating it
 
