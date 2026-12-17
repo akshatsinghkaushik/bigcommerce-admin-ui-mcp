@@ -38,6 +38,17 @@ const mockInvoke = async (name, args = {}) => {
   }
   if (name === 'update_check') return { app: { current: '0.1.0', latest: null }, model: { present: true } };
   if (name === 'model_start') return { ok: true, message: 'already running', status: {} };
+  if (name === 'deps_status') {
+    return {
+      platform: 'macos-aarch64',
+      deps: [
+        { name: 'manager', ok: true, detail: '~/Library/Application Support/bigcommerce-manager/bigcommerce-manager' },
+        { name: 'chrome', ok: true, detail: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' },
+        { name: 'llama-server', ok: true, detail: '/opt/homebrew/bin/llama-server' },
+        { name: 'model', ok: false, detail: 'download the GGUF' },
+      ],
+    };
+  }
   return {};
 };
 

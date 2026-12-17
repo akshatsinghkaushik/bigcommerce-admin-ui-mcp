@@ -52,6 +52,11 @@ await snap();
 await page.waitForTimeout(1200);
 await snap();
 
+await page.click('#setup-btn');
+await page.waitForTimeout(500);
+await snap();
+await page.keyboard.press('Escape');
+await page.waitForTimeout(300);
 await page.click('#model-btn');
 await page.waitForTimeout(500);
 await snap();
