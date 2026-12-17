@@ -69,3 +69,7 @@ and notarizes when `APPLE_ID`, `APPLE_PASSWORD` (an app-specific password) and
 
 Windows CI signs when the repository has `WINDOWS_CERT_PFX` (the base64 of a
 .pfx) and `WINDOWS_CERT_PASSWORD` secrets; without them the step is skipped.
+
+After publishing, `gh workflow run windows-smoke -f tag=v<version>` installs the
+release on a `windows-latest` runner, starts it, and fails if the app exits
+within twenty seconds. It tests the published installer, not the tree.

@@ -114,7 +114,10 @@ at another GGUF URL and restart.
   `big-commerce-manager` and `/usr/bin/bigcommerce-manager-app` runs under Xvfb
   for 20 seconds without an error, and the `.AppImage` does the same for 25
   (2026-12-18).
-- Windows: the bundles build in CI; nothing here can run them.
+- Windows: the published 0.1.3 installer installs silently and the app stays
+  running for 20 seconds on a clean `windows-latest` runner
+  (`.github/workflows/windows-smoke.yml`, run by hand; installs to `C:\bcm` so
+  the test does not depend on where NSIS would choose).
 - Both suites pass against a signed-in store with the local model: every tool
   answers, and the chat completes the filter turn and a navigation turn.
 
