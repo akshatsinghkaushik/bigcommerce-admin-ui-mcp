@@ -242,7 +242,19 @@ TARGETS = [
     ("script", ["/manage/script-manager"]),
     ("log", ["/manage/settings-list"]),
     ("webdav", ["/manage/settings-list"]),
-    ("api", ["/manage/settings-list"]),
+    ("api", ["/manage/settings-list", "/manage/microapps/api-accounts-ui"]),
+    ("return", ["/manage/orders"]),
+    ("capture", ["/manage/orders"]),
+    ("approve selected", ["/manage/products/product-reviews"]),
+    ("inventory", ["/manage/microapps/inventory-locations-app", "/manage/microapps/inventory-settings-ui"]),
+    ("price list", ["/manage/products/pricelists"]),
+    ("redirect", ["/manage/microapps/redirects?page&limit&sort&direction"]),
+    ("mcp", ["/manage/microapps/ai-labs-ui/mcp-settings"]),
+    ("install applications", ["/manage/marketplace/apps/homepage", "/manage/marketplace/apps/my-apps"]),
+    ("launch applications", ["/manage/marketplace/apps/my-apps"]),
+    ("single click apps", ["/manage/marketplace/apps/homepage"]),
+    ("abandoned cart notification", ["/manage/abandoned-cart-emails"]),
+    ("high-risk", ["/manage/settings/users"]),
 ]
 
 # Always probed: the pages that need nothing, which is the baseline a permission

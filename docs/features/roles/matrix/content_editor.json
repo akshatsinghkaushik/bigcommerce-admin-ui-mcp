@@ -352,14 +352,14 @@
     },
     "/manage/microapps/tax": {
       "area": "settings",
-      "state": "redirected",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/products",
+      "state": "reached",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/microapps/tax",
       "actions": []
     },
     "/manage/storefront-manager/my-themes": {
       "area": "storefront",
       "state": "refused",
-      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/orders",
+      "landed": "https://store-g2h5i5tjyh.mybigcommerce.com/manage/storefront-manager/my-themes",
       "actions": []
     },
     "/manage/marketplace/apps/homepage": {
