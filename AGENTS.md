@@ -94,7 +94,8 @@ push the tag.
 ## Security
 
 - No credentials in the repository, ever. The test store's passwords live only
-  in chat or in mode-600 files outside the repo.
+  in chat or in mode-600 files outside the repo. A password that appears in a
+  chat or is echoed into a transcript is exposed: rotate it, do not reuse it.
 - The manager never signs in on its own; a human signs in once in the profile
   window it opens. It drives its own Chrome profile, not the user's browser.
 - Every call is audited, failures included. Publishing, deleting, charging or

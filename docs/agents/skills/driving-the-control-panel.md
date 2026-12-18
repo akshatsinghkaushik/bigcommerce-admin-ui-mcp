@@ -36,6 +36,9 @@ element ids change when a list reloads) and `bc_read` for prose.
 - **Role names as selectors.** `selector: "textbox"` resolves only when exactly
   one element in the frame tree has that role. `several textbox elements: ...`
   names the candidates; choose one by label.
+- **Focus in a shadow root.** The page reports a shadow host as the focused
+  element. The probe drills to the real active element, so click-then-type on a
+  component that renders its input in a shadow root still reaches the input.
 - **Dialogs.** An open shadow root is walked. A closed one is not: the dialog
   shows in a screenshot and nowhere else. Read the button centre from
   `bc_screenshot` and call `bc_click_at`.
