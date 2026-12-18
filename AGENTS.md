@@ -16,6 +16,8 @@ the server plus a local chat agent.
 | `src/inventory.rs`, `src/changelog.rs` | the page crawler and the docs changelog watcher |
 | `app/` | the Tauri app; `app/src-tauri/src/agent.rs` is the chat loop |
 | `docs/` | everything a person reads; `docs/agents/skills/` is for agents |
+| `docs/decisions/` | why a choice was made, one record each |
+| `scripts/sync-agents.sh` | generates every client's instructions and skill copies |
 | `knowledge/` | navmap and access-control, embedded with `include_str!` |
 
 ## Build and test
@@ -100,6 +102,22 @@ push the tag.
   window it opens. It drives its own Chrome profile, not the user's browser.
 - Every call is audited, failures included. Publishing, deleting, charging or
   emailing is confirmed with the user first; the system prompt enforces it.
+
+## Docs are part of the change
+
+A behaviour change is not finished until its docs move with it. The full
+checklist is in `docs/agents/skills/keeping-docs-current.md`; the short version:
+
+1. a line under `[Unreleased]` in `CHANGELOG.md` (the pre-commit hook refuses a
+   commit that touches `src/` without it);
+2. the doc that owns the topic, from the map in that skill;
+3. regenerate anything generated (`knowledge/`, `docs/features/`, the matrix),
+   never edit it by hand;
+4. an ADR in `docs/decisions/` only when you chose between approaches.
+
+Agent instructions have one source: `AGENTS.md` and `docs/agents/skills/*.md`.
+`scripts/sync-agents.sh` writes the per-client files and the hook re-runs it, so
+the copies cannot drift; edit the source, not a generated file.
 
 ## Where knowledge belongs
 

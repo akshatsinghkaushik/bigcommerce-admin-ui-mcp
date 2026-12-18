@@ -12,7 +12,9 @@
 | [media/](media/README.md) | sample GIFs of real operations, generated from run videos |
 | [app.md](app.md) | the desktop app: panes, chat agent, model management, tests |
 | [../AGENTS.md](../AGENTS.md) | instructions for an agent working in this repository |
-| [agents/skills/](agents/skills/) | repo skills: permission matrix, driving the panel, debugging a chat turn |
+| [agents/skills/](agents/skills/) | repo skills: permission matrix, driving the panel, debugging a chat turn, keeping docs current |
+| [decisions/](decisions/README.md) | why choices were made, one record each |
+| [../CHANGELOG.md](../CHANGELOG.md) | what changed, per release |
 
 The features inventory is generated, not hand written. Everything else here is
 prose that a person maintains.
