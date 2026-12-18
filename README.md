@@ -161,6 +161,10 @@ account.
   and the changelog
 - [docs/app.md](docs/app.md): the desktop app, its local model, the chat agent,
   and the tour GIF
+- [AGENTS.md](AGENTS.md): how to build, test and release here; the invariants
+  that are expensive to rediscover
+- [docs/agents/skills/](docs/agents/skills/): the permission matrix, driving the
+  control panel, debugging a chat turn
 
 ## Safety
 

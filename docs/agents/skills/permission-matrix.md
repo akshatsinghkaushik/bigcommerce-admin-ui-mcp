@@ -138,6 +138,10 @@ pass reached the customers page; the re-measure agreed with the forward pass.
 - **Do not add a configuration you cannot explain.** Each one should answer a
   question someone would ask: can a read-only products user edit? can an orders
   user refund without capture?
+- **Refs are pinned to the page.** Applying a permission set reloads the panel,
+  and every ref taken before the apply now fails with `stale_ref`. That failure
+  is the protection working: take a fresh `bc_page` instead of the pre-apply
+  listing.
 - **Restore the account afterwards.** The grid changes a real account's
   permissions. `--resume` skips a configuration that already has a result,
   including the curated one, so a partial run can leave the account on whatever

@@ -11,6 +11,8 @@
 | [maintaining.md](maintaining.md) | refreshing the map, the inventory and the changelog |
 | [media/](media/README.md) | sample GIFs of real operations, generated from run videos |
 | [app.md](app.md) | the desktop app: panes, chat agent, model management, tests |
+| [../AGENTS.md](../AGENTS.md) | instructions for an agent working in this repository |
+| [agents/skills/](agents/skills/) | repo skills: permission matrix, driving the panel, debugging a chat turn |
 
 The features inventory is generated, not hand written. Everything else here is
 prose that a person maintains.

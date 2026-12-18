@@ -5,3 +5,4 @@
 .DS_Store
 *.part
 app/src-tauri/bin/
+/src-tauri
